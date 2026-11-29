@@ -22,7 +22,9 @@
     yapfast = lib.callPackage ./pkgs/yapfast {};
     venture = lib.callPackage ./pkgs/venture {};
     cordial = lib.callPackage ./pkgs/cordial {};
+    skykeep = lib.callPackage ./pkgs/skykeep {};
     sysbar = lib.callPackage ./pkgs/sysbar {};
+    stud = lib.callPackage ./pkgs/stud {};
 
     tinywiibackupmanager = lib.callPackage ./pkgs/tinywiibackupmanager {};
     note-block-studio = lib.callPackage ./pkgs/note-block-studio {};
@@ -32,6 +34,7 @@
     quiver-launcher = lib.callPackage ./pkgs/quiver-launcher {};
     noisetorch-next = lib.callPackage ./pkgs/noisetorch-next {};
     pokemon-fulldex = lib.callPackage ./pkgs/pokemon-fulldex {};
+    freesmlauncher = lib.callPackage ./pkgs/freesmlauncher {};
     nintoolbox-gui = lib.callPackage ./pkgs/nintoolbox-gui {};
     beeper-nightly = lib.callPackage ./pkgs/beeper-nightly {};
     app-librescore = lib.callPackage ./pkgs/app-librescore {};
@@ -41,12 +44,14 @@
     ab-download-manager = lib.callPackage ./pkgs/abdm {};
     osu-tachyon = lib.callPackage ./pkgs/osu-tachyon {};
     openchamber = lib.callPackage ./pkgs/openchamber {};
+    wiicompiled = lib.callPackage ./pkgs/wiicompiled {};
     nintoolbox = lib.callPackage ./pkgs/nintoolbox {};
     oak-editor = lib.callPackage ./pkgs/oak-editor {};
     helixnotes = lib.callPackage ./pkgs/helixnotes {};
     moonplayer = lib.callPackage ./pkgs/moonplayer {};
     noisetorch = lib.callPackage ./pkgs/noisetorch {};
     streamnook = lib.callPackage ./pkgs/streamnook {};
+    multipath = lib.callPackage ./pkgs/multipath {};
     altersend = lib.callPackage ./pkgs/altersend {};
     genoffice = lib.callPackage ./pkgs/genoffice {};
     opentubex = lib.callPackage ./pkgs/opentubex {};
@@ -62,6 +67,7 @@
     hyprism = lib.callPackage ./pkgs/hyprism {};
     transit = lib.callPackage ./pkgs/transit {};
     zapfast = lib.callPackage ./pkgs/zapfast {};
+    shelter = lib.callPackage ./pkgs/shelter {};
     sonora = lib.callPackage ./pkgs/sonora {};
     sonixd = lib.callPackage ./pkgs/sonixd {};
     motrix = lib.callPackage ./pkgs/motrix {};
@@ -76,6 +82,7 @@
     xuan = lib.callPackage ./pkgs/xuan {};
     sfw = lib.callPackage ./pkgs/sfw {};
     orb = lib.callPackage ./pkgs/orb {};
+    hex = lib.callPackage ./pkgs/hex {};
     fx = lib.callPackage ./pkgs/fx {};
 
     keka-external-helper = lib.callPackage ./pkgs/keka-external-helper {};
@@ -196,9 +203,25 @@
     luxtorpeda-bin = lib.callPackage ./pkgs/luxtorpeda-bin {};
     boxtron-bin = lib.callPackage ./pkgs/boxtron-bin {};
 
-    proton-cachyos-arm-bin = lib.callPackage ./pkgs/proton-cachyos-bin {type = "arm";};
-    proton-cachyos-v1-bin = lib.callPackage ./pkgs/proton-cachyos-bin {type = "v1";};
-    proton-cachyos-v3-bin = lib.callPackage ./pkgs/proton-cachyos-bin {type = "v3";};
+    proton-cachyos-arm-bin = lib.callPackage ./pkgs/proton-cachyos-arm-bin {};
+    proton-cachyos-v1-bin = lib.callPackage ./pkgs/proton-cachyos-v1-bin {};
+    proton-cachyos-v3-bin = lib.callPackage ./pkgs/proton-cachyos-v3-bin {};
+
+    discord = lib.callPackage ./pkgs/discord {
+      inherit equicord shelter;
+    };
+    discord-ptb = lib.callPackage ./pkgs/discord {
+      pname = "discord-ptb";
+      inherit equicord shelter;
+    };
+    discord-canary = lib.callPackage ./pkgs/discord {
+      pname = "discord-canary";
+      inherit equicord shelter;
+    };
+    discord-development = lib.callPackage ./pkgs/discord {
+      pname = "discord-development";
+      inherit equicord shelter;
+    };
 
     openemu-meta = lib.callPackage ./pkgs/openemu-meta {
       inherit openemu openemu-silicon;
