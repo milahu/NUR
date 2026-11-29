@@ -1,19 +1,19 @@
 {
 "name":"ilya-fedin",
-"fetch_time":0.701,
-"eval_time":1.292,
+"fetch_time":0.37,
+"eval_time":1.011,
 "source":{
 "url":"https://github.com/ilya-fedin/nur-repository",
-"rev":"d4e17ab4d6ea461cec7006788adc0269acbc16d3",
-"sha256":"02xia7061yf4j2flax45a425709hzln3r98pafd277mccs0w3bs9",
+"rev":"322c0228464e95a59bf1a6c1a3856240da3d56dd",
+"sha256":"0m47fgh58ahg4grr9vax04vg46nac85ah7p9w91p6mml7r2sa2xi",
 "date":null
 },
-"source_storepath":"/nix/store/sw9k2yzgv8zg6p85gnpz0qkbnmplrby4-source",
-"nixpkgs_storepath":"/nix/store/pnaxjrf9985fmjbb70w7b3x5m4xx6rls-source",
-"nur_combined_rev":"a23b6a1284fd231984b78f67d2d13953995bf38e",
+"source_storepath":"/nix/store/n6kr5ln8qqsshzz3zf8qbhd5cf2qc3x0-source",
+"nixpkgs_storepath":"/nix/store/k6z0knvjwgivqmaj3c0g98zpw7na5vig-source",
+"nur_combined_rev":"4801d5fa31d028b2e059816ad4c7ef56554ad185",
 "packages":{
 "airsane":{
-"drvPath":"/nix/store/wpwrwlb2sf73j88r1g5war6w3cp3f5xh-airsane-0.4.16.drv",
+"drvPath":"/nix/store/0qh9j5diiq1p71g60565kz4yvp95mq63-airsane-0.4.16.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -132,7 +132,7 @@
 "version":"0.4.16"
 },
 "exo2":{
-"drvPath":"/nix/store/swqqx6yh81pm8xpksgc7n8b8ca7sgg7h-exo2.drv",
+"drvPath":"/nix/store/f3f5lyvaz77f9mri0dzmlcww5n3qra62-exo2.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -195,7 +195,7 @@
 "version":"3.26.6"
 },
 "nixos-collect-garbage":{
-"drvPath":"/nix/store/6b1wrs2hzbhsc0p36zl3xcijalpp7cnh-nixos-collect-garbage.drv",
+"drvPath":"/nix/store/pdbswf8vq30czlmgpv9xv9fy245vm7xk-nixos-collect-garbage.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -249,7 +249,7 @@
 "version":""
 },
 "qt6ct":{
-"drvPath":"/nix/store/jn9f0sni29ad2j9z19yw5nxb297jcqgj-qt6ct-0.11.drv",
+"drvPath":"/nix/store/kgnipi5n320d345hjfqai9x1gqvxz6i0-qt6ct-0.11.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -323,7 +323,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/pnaxjrf9985fmjbb70w7b3x5m4xx6rls-source/pkgs/tools/misc/qt6ct/default.nix",
+"file":"/nix/store/k6z0knvjwgivqmaj3c0g98zpw7na5vig-source/pkgs/tools/misc/qt6ct/default.nix",
 "line":46
 },
 "name":"qt6ct-0.11",
@@ -396,7 +396,7 @@
 "version":"0.11"
 },
 "sambaWithMDNS":{
-"drvPath":"/nix/store/6j0a130f5ghma1a8my3yidxjk756yxbl-samba-4.25.1.drv",
+"drvPath":"/nix/store/kr96zzxp389v0g30wy6880hv8i77smfa-samba-4.25.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -453,7 +453,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/pnaxjrf9985fmjbb70w7b3x5m4xx6rls-source/pkgs/servers/samba/4.x.nix",
+"file":"/nix/store/k6z0knvjwgivqmaj3c0g98zpw7na5vig-source/pkgs/servers/samba/4.x.nix",
 "line":381
 },
 "name":"samba-4.25.1",
@@ -543,7 +543,7 @@
 "version":"4.25.1"
 },
 "termbin":{
-"drvPath":"/nix/store/2qydh3ydpgwpwlr8n3kysv0xrz16hnhd-tb.drv",
+"drvPath":"/nix/store/gxyw2ccn4cncwfqvr9ib01mq788p01fh-tb.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -597,7 +597,7 @@
 "version":""
 },
 "ttf-croscore":{
-"drvPath":"/nix/store/26cgq5qghfqgghpi2jcrfyi7yq0sn4fv-google-fonts-0-unstable-2026-03-13.drv",
+"drvPath":"/nix/store/lm8ks9qcs2qs7m8inwzs34jq95jj331d-google-fonts-0-unstable-2026-11-08.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -666,9 +666,30 @@
 "url":"https://spdx.org/licenses/Ubuntu-font-1.0.html"
 }
 ],
-"maintainers":[],
-"name":"google-fonts-0-unstable-2026-03-13",
-"nonTeamMaintainers":[],
+"maintainers":[
+{
+"email":"ozkaya.ogzhn@gmail.com",
+"github":"ozozka",
+"githubId":53692091,
+"matrix":"@oguzhanozkaya:matrix.org",
+"name":"O\u011fuzhan \u00d6zkaya"
+}
+],
+"maintainersPosition":{
+"column":5,
+"file":"/nix/store/k6z0knvjwgivqmaj3c0g98zpw7na5vig-source/pkgs/by-name/go/google-fonts/package.nix",
+"line":95
+},
+"name":"google-fonts-0-unstable-2026-11-08",
+"nonTeamMaintainers":[
+{
+"email":"ozkaya.ogzhn@gmail.com",
+"github":"ozozka",
+"githubId":53692091,
+"matrix":"@oguzhanozkaya:matrix.org",
+"name":"O\u011fuzhan \u00d6zkaya"
+}
+],
 "outputsToInstall":[
 "out"
 ],
@@ -753,13 +774,8 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"<nixpkgs> + /pkgs/by-name/go/google-fonts/package.nix:73",
-"problems":{
-"maintainerless":{
-"kind":"maintainerless",
-"message":"This package has no declared maintainer, i.e. an empty `meta.maintainers` and `meta.teams` attribute."
-}
-},
+"position":"<nixpkgs> + /pkgs/by-name/go/google-fonts/package.nix:86",
+"problems":{},
 "sourceProvenance":[
 {
 "isSource":false,
@@ -769,7 +785,7 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"google-fonts-0-unstable-2026-03-13",
+"name":"google-fonts-0-unstable-2026-11-08",
 "outputName":"out",
 "outputs":{
 "adobeBlank":null,
@@ -777,7 +793,7 @@
 },
 "pname":"google-fonts",
 "system":"x86_64-linux",
-"version":"0-unstable-2026-03-13"
+"version":"0-unstable-2026-11-08"
 }
 }
 }
