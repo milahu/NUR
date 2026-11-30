@@ -5,7 +5,6 @@
   rust,
   fetchFromGitHub,
   bpf-linker,
-  llvmPackages_23,
   cmake,
   gitMinimal,
   iproute2,
@@ -16,14 +15,15 @@
   versionCheckHook,
   aws-lc,
   pkg-config,
+  removeReferencesTo,
   sqlite,
   rust-jemalloc-sys,
   withTool ? true,
 }:
 let
-  rustPrebuilt = rust.packages.prebuilt;
+  rustPrebuilt = rust.packages.stable;
   sysroot = symlinkJoin {
-    name = "rustc-bootstrap-with-libsrc";
+    name = "rustc-sysroot-with-libsrc";
     paths = [ rustPrebuilt.rustc-unwrapped ];
     postBuild = ''
       mkdir -p $out/lib/rustlib/src/rust
@@ -31,9 +31,11 @@ let
     '';
   };
   rustcWithLibSrc = rustPrebuilt.rustc.override { inherit sysroot; };
-  bpf-linker-using-llvm = bpf-linker.override {
-    llvmPackagesForLinker = llvmPackages_23;
-  };
+  bpf-linker-using-llvm = bpf-linker
+  # .override {
+  #   llvmPackagesForLinker = llvmPackages_23;
+  # }
+  ;
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "honk-core";
@@ -74,6 +76,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       bpf-linker-using-llvm
       rustcWithLibSrc
       rustPrebuilt.cargo
+      removeReferencesTo
     ];
 
     env.RUSTC_BOOTSTRAP = "1";
@@ -107,6 +110,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
       runHook preInstall
 
       install -Dm444 crates/honk-ebpf/target/bpfel-unknown-none/release/honk-ebpf $out/honk-ebpf
+
+      remove-references-to -t ${sysroot} -t ${rustPlatform.rustLibSrc} $out/honk-ebpf
 
       runHook postInstall
     '';
@@ -207,6 +212,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
       extraArgs = [
         "--use-github-releases"
         "--version=unstable"
+        "--version-regex"
+        "^v(.+)$"
         "--subpackage"
         "honk-ebpf"
       ];

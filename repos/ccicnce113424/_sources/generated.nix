@@ -209,15 +209,15 @@
   };
   nix-auth = {
     pname = "nix-auth";
-    version = "3941735859d6d5c39df0883b2ae28d2d62a7f306";
+    version = "1440f2cbc5f4e39f315a636f3a795c45db4f2104";
     src = fetchFromGitHub {
       owner = "numtide";
       repo = "nix-auth";
-      rev = "3941735859d6d5c39df0883b2ae28d2d62a7f306";
+      rev = "1440f2cbc5f4e39f315a636f3a795c45db4f2104";
       fetchSubmodules = false;
-      sha256 = "sha256-Kgdi2mx1KHKgZDaLT978TR6VIhYOxPzfsMFk0cg1Fog=";
+      sha256 = "sha256-T15TxviCde2TXZvFO5rYbXGLLCqHn9Bp+MmAe2CATCA=";
     };
-    date = "2026-11-28";
+    date = "2026-11-29";
   };
   ntfsprogs-plus = {
     pname = "ntfsprogs-plus";
@@ -233,23 +233,23 @@
   };
   open-orpheus-dev = {
     pname = "open-orpheus-dev";
-    version = "8427a2dab5c9822a00f082171204981ec6584d46";
+    version = "77fae70dda83fd8f5be6b60305f6536b44e37b1f";
     src = fetchFromGitHub {
       owner = "YUCLing";
       repo = "open-orpheus";
-      rev = "8427a2dab5c9822a00f082171204981ec6584d46";
+      rev = "77fae70dda83fd8f5be6b60305f6536b44e37b1f";
       fetchSubmodules = true;
-      sha256 = "sha256-SRi1MKALlEikLMDA8nW2eq7YtoClqJ/YvAb0rRMRyCw=";
+      sha256 = "sha256-zC9HrTHsWGQxQigI5Z0U8+LJicX5NLguVlnV9Nj17yE=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-SRi1MKALlEikLMDA8nW2eq7YtoClqJ_YvAb0rRMRyCw=/Cargo.lock";
+      lockFile = ./. + "/sha256-zC9HrTHsWGQxQigI5Z0U8+LJicX5NLguVlnV9Nj17yE=/Cargo.lock";
       outputHashes = {
         "font-kit-0.14.3" = "sha256-1/5w7y6XhNNg7jRZmJazM188v6vWkdYHn+94WqmJpMg=";
         "freetype-sys-0.23.0" = "sha256-erVVW/EX4ijAR5vIXLAAO4CE+PU9t3qGPj1Mp7/EV9I=";
         "avs3a-0.1.0" = "sha256-OcI39YMDhcBpP6Tij11rATcKtp+mVrXHsjy8gRSm3eI=";
       };
     };
-    date = "2026-11-28";
+    date = "2026-11-30";
   };
   pilinara = {
     pname = "pilinara";
@@ -380,16 +380,16 @@
   };
   splayer-next-dev = {
     pname = "splayer-next-dev";
-    version = "f27374a9ebce3d64d9f283e613b403938f78e694";
+    version = "5c6138e4f59d48188b312661c019174a579fa9e3";
     src = fetchFromGitHub {
       owner = "SPlayer-Dev";
       repo = "SPlayer-Next";
-      rev = "f27374a9ebce3d64d9f283e613b403938f78e694";
+      rev = "5c6138e4f59d48188b312661c019174a579fa9e3";
       fetchSubmodules = false;
-      sha256 = "sha256-EMf08bEvh1n5Oomz6us7Hb5vjSBocgQbjb0xIZ4pCc8=";
+      sha256 = "sha256-jFywWaXM0ek8MGrh14D2Ag5NMciazwDoxJlQquUHz3I=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-EMf08bEvh1n5Oomz6us7Hb5vjSBocgQbjb0xIZ4pCc8=/Cargo.lock";
+      lockFile = ./. + "/sha256-jFywWaXM0ek8MGrh14D2Ag5NMciazwDoxJlQquUHz3I=/Cargo.lock";
       outputHashes = {
         "ffmpeg_audio-0.4.0" = "sha256-sUDVvR61i+ZKfB3TlifQfiWYJ9F9rzCHP++p7ZkvYhc=";
       };
