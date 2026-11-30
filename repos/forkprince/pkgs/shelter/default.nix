@@ -4,23 +4,23 @@
   pnpmConfigHook,
   fetchPnpmDeps,
   stdenvNoCC,
-  pnpm_10,
+  pnpm_12,
   nodejs,
   lib,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "shelter";
-  version = "0-unstable-2026-09-16";
+  version = "0-unstable-2026-11-09";
   src = fetchFromGitHub {
     owner = "uwu";
     repo = "shelter";
-    rev = "0397ffe539fce088f8cab25cc086055d4a5feb71";
-    hash = "sha256-Qagye5ksJyvoOIpoozfWmHTO8Or2F7KWOyXQgbK2vVY=";
+    rev = "17aca708bb170d3448f9cbc8ecaaed02699224e1";
+    hash = "sha256-oGIkNcftR0cC7Xf17sv6ivctoGqbAhuaupTSpHK0ERc=";
   };
 
   nativeBuildInputs = [
     pnpmConfigHook
-    pnpm_10
+    pnpm_12
     nodejs
   ];
 
@@ -29,9 +29,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-d8GGz/2aCv2YV6CIxs1vkUfjYrhzsc8LyJX2sXgelig=";
-    pnpm = pnpm_10;
-    fetcherVersion = 4;
+    hash = "sha256-/ENTuIJXMah0/ItsWfVFZcxaGdmEvNE21COuK1fQ7Ss=";
+    pnpm = pnpm_12;
+    fetcherVersion = 5;
   };
 
   buildPhase = ''
