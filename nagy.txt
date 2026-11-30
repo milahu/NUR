@@ -406,11 +406,11 @@ error:
    825|           )
 
 … while calling anonymous lambda
-  at <nixpkgs> + /lib/types.nix:1439:20:
-  1438|               if lazy then
-  1439|                 n: v: v.optionalValue.value or elemType.emptyValue.value or v.mergedValue
+  at <nixpkgs> + /lib/types.nix:1498:20:
+  1497|               if lazy then
+  1498|                 n: v: v.optionalValue.value or elemType.emptyValue.value or v.mergedValue
       |                    ^
-  1440|               else
+  1499|               else
 
 … while evaluating the attribute 'optionalValue.value'
   at <nixpkgs> + /lib/modules.nix:1494:5:
@@ -634,19 +634,19 @@ error:
    347|
 
 … while calling the 'import' builtin
-  at ./modules/emacs.nix:304:8:
-   303|     nixpkgs.overlays = lib.mkIf cfg.useEmacsOverlay [
-   304|       (import (
+  at ./modules/emacs.nix:311:8:
+   310|     nixpkgs.overlays = lib.mkIf cfg.useEmacsOverlay [
+   311|       (import (
       |        ^
-   305|         flakes.emacs-overlay or (builtins.fetchTarball {
+   312|         flakes.emacs-overlay or (builtins.fetchTarball {
 
 … while realising the context of a path
 
 … while calling the 'fetchTarball' builtin
-  at ./modules/emacs.nix:305:34:
-   304|       (import (
-   305|         flakes.emacs-overlay or (builtins.fetchTarball {
+  at ./modules/emacs.nix:312:34:
+   311|       (import (
+   312|         flakes.emacs-overlay or (builtins.fetchTarball {
       |                                  ^
-   306|           # updated 2026-11-14
+   313|           # updated 2026-11-14
 
 error: access to URI 'https://github.com/nix-community/emacs-overlay/archive/f66d69338c96b2579c462574a1f02691afbc10ec.tar.gz' is forbidden in restricted mode
