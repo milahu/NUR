@@ -13,22 +13,22 @@ let
   sources = {
     x86_64-linux = {
       asset = "magpie-cli-linux-amd64";
-      hash = "sha256-4517h43qfrzDfIdcpNTXlHxKouVIZ6I4ztrpkNiowGs=";
+      hash = "sha256-fB6dM/GNe1Gt4R2/QpBat2W147AelhZNkSIVHRWvIBc=";
     };
     aarch64-linux = {
       asset = "magpie-cli-linux-arm64";
-      hash = "sha256-XV3SgHg7R/JUQSA9Pgks3+l3Msrr5LMiOoqgVUzmFkU=";
+      hash = "sha256-mW4P1Tm1zxhtuizUCRAiKb3WaI1A79VBPz8zvyD0QmA=";
     };
     aarch64-darwin = {
       asset = "magpie-cli-darwin-arm64";
-      hash = "sha256-IS20pDITBViKhapiAHDXdTaFDLyJpo0LM5rmiIQykcA=";
+      hash = "sha256-Ns3KxRj+rm/ASp+BoT+KsdAAh+Hx/BdUQ5GYGIB1i58=";
     };
   };
   source = sources.${stdenvNoCC.hostPlatform.system};
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "magpie";
-  version = "0.1.5068";
+  version = "0.1.5146";
 
   src = fetchurl {
     url = "https://github.com/yetone/magpie-releases/releases/download/v${finalAttrs.version}/${source.asset}";
