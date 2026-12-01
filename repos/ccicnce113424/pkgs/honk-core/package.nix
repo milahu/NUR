@@ -15,22 +15,21 @@
   versionCheckHook,
   aws-lc,
   pkg-config,
-  removeReferencesTo,
   sqlite,
   rust-jemalloc-sys,
   withTool ? true,
 }:
 let
-  rustPrebuilt = rust.packages.stable;
+  rustPackages = rust.packages.stable;
   sysroot = symlinkJoin {
     name = "rustc-sysroot-with-libsrc";
-    paths = [ rustPrebuilt.rustc-unwrapped ];
+    paths = [ rustPackages.rustc-unwrapped ];
     postBuild = ''
       mkdir -p $out/lib/rustlib/src/rust
       ln -s ${rustPlatform.rustLibSrc} $out/lib/rustlib/src/rust/library
     '';
   };
-  rustcWithLibSrc = rustPrebuilt.rustc.override { inherit sysroot; };
+  rustcWithLibSrc = rustPackages.rustc.override { inherit sysroot; };
   bpf-linker-using-llvm = bpf-linker
   # .override {
   #   llvmPackagesForLinker = llvmPackages_23;
@@ -75,14 +74,34 @@ rustPlatform.buildRustPackage (finalAttrs: {
       rustPlatform.cargoSetupHook
       bpf-linker-using-llvm
       rustcWithLibSrc
-      rustPrebuilt.cargo
-      removeReferencesTo
+      rustPackages.cargo
     ];
 
-    env.RUSTC_BOOTSTRAP = "1";
+    # `-Z build-std` compiles core under <sysroot>/lib/rustlib/src/rust/library,
+    # and path dependencies such as compiler-builtins are canonicalised to
+    # rustLibSrc. Both prefixes reach panic locations / debug info, so remap
+    # them to one stable tree. Use NIX_RUSTFLAGS, which the nixpkgs rustc
+    # wrapper appends: RUSTFLAGS would replace cargo's target-specific
+    # rustflags (here `-C debuginfo=2 -C link-arg=--btf`), and it is
+    # whitespace-split without shell unquoting.
+    env = {
+      NIX_RUSTFLAGS = lib.concatStringsSep " " [
+        "--remap-path-prefix=${sysroot}=/rustc"
+        "--remap-path-prefix=${rustPlatform.rustLibSrc}=/rustc/lib/rustlib/src/rust/library"
+      ];
+      RUSTC_BOOTSTRAP = "1";
+    };
 
+    # `-Z build-std` resolves the standard library's dependencies through the
+    # app-level vendored-sources directory, so expose the rust-src vendor
+    # subset there. Symlink instead of copying the 2.4G compiler vendor tree;
+    # library/vendor already contains exactly the crates std locks.
     postPatch = ''
-      cp -a ${rustPlatform.rustVendorSrc}/. "$cargoDepsCopy/source-registry-0/"
+      for crate in ${rustPlatform.rustLibSrc}/vendor/*; do
+        name=$(basename "$crate")
+        [ -e "$cargoDepsCopy/source-registry-0/$name" ] ||
+          ln -s "$crate" "$cargoDepsCopy/source-registry-0/$name"
+      done
     '';
 
     buildPhase = ''
@@ -110,8 +129,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
       runHook preInstall
 
       install -Dm444 crates/honk-ebpf/target/bpfel-unknown-none/release/honk-ebpf $out/honk-ebpf
-
-      remove-references-to -t ${sysroot} -t ${rustPlatform.rustLibSrc} $out/honk-ebpf
 
       runHook postInstall
     '';

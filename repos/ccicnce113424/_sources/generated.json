@@ -327,7 +327,7 @@
     },
     "nix-auth": {
         "cargoLock": null,
-        "date": "2026-11-29",
+        "date": "2026-11-30",
         "extract": null,
         "name": "nix-auth",
         "passthru": null,
@@ -339,12 +339,12 @@
             "name": null,
             "owner": "numtide",
             "repo": "nix-auth",
-            "rev": "1440f2cbc5f4e39f315a636f3a795c45db4f2104",
-            "sha256": "sha256-T15TxviCde2TXZvFO5rYbXGLLCqHn9Bp+MmAe2CATCA=",
+            "rev": "0d889acc18be7298c1b04eb0cda357dd292143cf",
+            "sha256": "sha256-4Zq9AcyxVx44/ACzZ5gxw6L+qikcoe+qnW2sFf6Dzbw=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "1440f2cbc5f4e39f315a636f3a795c45db4f2104"
+        "version": "0d889acc18be7298c1b04eb0cda357dd292143cf"
     },
     "ntfsprogs-plus": {
         "cargoLock": null,
@@ -370,7 +370,7 @@
     "open-orpheus-dev": {
         "cargoLock": {
             "Cargo.lock": [
-                "sha256-zC9HrTHsWGQxQigI5Z0U8+LJicX5NLguVlnV9Nj17yE=/Cargo.lock",
+                "sha256-ZSVuPwdcoH_uPAXtrO1c1m2UB4zv2qtMCzw20NLCx+0=/Cargo.lock",
                 {
                     "avs3a-0.1.0": "sha256-OcI39YMDhcBpP6Tij11rATcKtp+mVrXHsjy8gRSm3eI=",
                     "font-kit-0.14.3": "sha256-1/5w7y6XhNNg7jRZmJazM188v6vWkdYHn+94WqmJpMg=",
@@ -390,12 +390,12 @@
             "name": null,
             "owner": "YUCLing",
             "repo": "open-orpheus",
-            "rev": "77fae70dda83fd8f5be6b60305f6536b44e37b1f",
-            "sha256": "sha256-zC9HrTHsWGQxQigI5Z0U8+LJicX5NLguVlnV9Nj17yE=",
+            "rev": "6b56af959500645d9ad0516e60f5aad5653bc0d6",
+            "sha256": "sha256-ZSVuPwdcoH/uPAXtrO1c1m2UB4zv2qtMCzw20NLCx+0=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "77fae70dda83fd8f5be6b60305f6536b44e37b1f"
+        "version": "6b56af959500645d9ad0516e60f5aad5653bc0d6"
     },
     "pilinara": {
         "cargoLock": null,
@@ -445,7 +445,7 @@
     },
     "pipewire-bluez5-lhdc-git": {
         "cargoLock": null,
-        "date": "2026-11-27",
+        "date": "2026-12-01",
         "extract": null,
         "name": "pipewire-bluez5-lhdc-git",
         "passthru": null,
@@ -455,13 +455,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "1ea436cf496562e2205eaa8f18e3149bb0006cc6",
-            "sha256": "sha256-UZKXY1c4lSUo8KFriTtcYdQ9xadLgj1As6wqur76vi8=",
+            "rev": "b7779e872204118dc33f960c87959e542e5e52fb",
+            "sha256": "sha256-0RS2FP3OGJOdfxC87ursoASKyApbkcPqC79w7NbRKZg=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://gitlab.freedesktop.org/pipewire/pipewire.git"
         },
-        "version": "1ea436cf496562e2205eaa8f18e3149bb0006cc6"
+        "version": "b7779e872204118dc33f960c87959e542e5e52fb"
     },
     "pipewire-bluez5-lhdc-jd-git": {
         "cargoLock": null,
@@ -553,7 +553,7 @@
     "rayburst-beta": {
         "cargoLock": {
             "src-tauri/Cargo.lock": [
-                "sha256-Md0NOlT0cNcY0pToEaXVpHa_DdhcjbTwhYJB432Geyw=/src-tauri/Cargo.lock",
+                "sha256-qHycDe5Y+vC1493vvN7eOHZBkBCObSm3D7jtgmyavg4=/src-tauri/Cargo.lock",
                 {}
             ]
         },
@@ -569,12 +569,38 @@
             "name": null,
             "owner": "AnInsomniacy",
             "repo": "rayburst",
-            "rev": "v4.1.3",
-            "sha256": "sha256-Md0NOlT0cNcY0pToEaXVpHa/DdhcjbTwhYJB432Geyw=",
+            "rev": "v4.1.4-beta.1",
+            "sha256": "sha256-qHycDe5Y+vC1493vvN7eOHZBkBCObSm3D7jtgmyavg4=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v4.1.3"
+        "version": "v4.1.4-beta.1"
+    },
+    "reboot-to-windows": {
+        "cargoLock": {
+            "Cargo.lock": [
+                "sha256-vtWrkPPYWMMri2mcTXtAhA94HaI00b8QMwteDjMkdKg=/Cargo.lock",
+                {}
+            ]
+        },
+        "date": "2026-11-30",
+        "extract": null,
+        "name": "reboot-to-windows",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "ccicnce113424",
+            "repo": "reboot-to-windows",
+            "rev": "eb3e55b9db93beeaf3cf4f04228eec53ae29e028",
+            "sha256": "sha256-vtWrkPPYWMMri2mcTXtAhA94HaI00b8QMwteDjMkdKg=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "eb3e55b9db93beeaf3cf4f04228eec53ae29e028"
     },
     "splayer-kde-bar-lyc": {
         "cargoLock": null,
@@ -602,13 +628,13 @@
     "splayer-next-dev": {
         "cargoLock": {
             "Cargo.lock": [
-                "sha256-jFywWaXM0ek8MGrh14D2Ag5NMciazwDoxJlQquUHz3I=/Cargo.lock",
+                "sha256-RK_SapU4CtfIpzmfz7zHp9xVGMs+Xaz_zGeht5FmtNE=/Cargo.lock",
                 {
                     "ffmpeg_audio-0.4.0": "sha256-sUDVvR61i+ZKfB3TlifQfiWYJ9F9rzCHP++p7ZkvYhc="
                 }
             ]
         },
-        "date": "2026-11-29",
+        "date": "2026-12-01",
         "extract": null,
         "name": "splayer-next-dev",
         "passthru": null,
@@ -620,12 +646,12 @@
             "name": null,
             "owner": "SPlayer-Dev",
             "repo": "SPlayer-Next",
-            "rev": "5c6138e4f59d48188b312661c019174a579fa9e3",
-            "sha256": "sha256-jFywWaXM0ek8MGrh14D2Ag5NMciazwDoxJlQquUHz3I=",
+            "rev": "366e6758495730185f43ea2e2cbf76cbe1c5ee62",
+            "sha256": "sha256-RK/SapU4CtfIpzmfz7zHp9xVGMs+Xaz/zGeht5FmtNE=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "5c6138e4f59d48188b312661c019174a579fa9e3"
+        "version": "366e6758495730185f43ea2e2cbf76cbe1c5ee62"
     },
     "svt-av1-essential": {
         "cargoLock": null,
@@ -668,27 +694,6 @@
             "type": "github"
         },
         "version": "v4.3.1"
-    },
-    "uosc-danmaku": {
-        "cargoLock": null,
-        "date": null,
-        "extract": null,
-        "name": "uosc-danmaku",
-        "passthru": null,
-        "pinned": false,
-        "src": {
-            "deepClone": false,
-            "fetchSubmodules": false,
-            "leaveDotGit": false,
-            "name": null,
-            "owner": "Tony15246",
-            "repo": "uosc_danmaku",
-            "rev": "v2.1.0",
-            "sha256": "sha256-07J+kNj8wkoLn0bWbER1/xoiT1+60sAziKGivy1/X04=",
-            "sparseCheckout": [],
-            "type": "github"
-        },
-        "version": "v2.1.0"
     },
     "uosc-danmaku-git": {
         "cargoLock": null,
@@ -735,10 +740,10 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-7QQ4tHidOYf8p8yEQ4eztpkW8H4G7PeU2TOjd/KqZZ8=",
+            "sha256": "sha256-Epy6SMrod03zB8Uh2lhi4UMPTDxxDgoACRIsu8/OYEk=",
             "type": "url",
-            "url": "https://github.com/waywallen/waywallen-display/releases/download/v0.4.8/waywallen-kde-0.4.8-x86_64.zip"
+            "url": "https://github.com/waywallen/waywallen-display/releases/download/v0.4.9/waywallen-kde-0.4.9-x86_64.zip"
         },
-        "version": "0.4.8"
+        "version": "0.4.9"
     }
 }

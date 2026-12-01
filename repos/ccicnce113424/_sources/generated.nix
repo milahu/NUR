@@ -209,15 +209,15 @@
   };
   nix-auth = {
     pname = "nix-auth";
-    version = "1440f2cbc5f4e39f315a636f3a795c45db4f2104";
+    version = "0d889acc18be7298c1b04eb0cda357dd292143cf";
     src = fetchFromGitHub {
       owner = "numtide";
       repo = "nix-auth";
-      rev = "1440f2cbc5f4e39f315a636f3a795c45db4f2104";
+      rev = "0d889acc18be7298c1b04eb0cda357dd292143cf";
       fetchSubmodules = false;
-      sha256 = "sha256-T15TxviCde2TXZvFO5rYbXGLLCqHn9Bp+MmAe2CATCA=";
+      sha256 = "sha256-4Zq9AcyxVx44/ACzZ5gxw6L+qikcoe+qnW2sFf6Dzbw=";
     };
-    date = "2026-11-29";
+    date = "2026-11-30";
   };
   ntfsprogs-plus = {
     pname = "ntfsprogs-plus";
@@ -233,16 +233,16 @@
   };
   open-orpheus-dev = {
     pname = "open-orpheus-dev";
-    version = "77fae70dda83fd8f5be6b60305f6536b44e37b1f";
+    version = "6b56af959500645d9ad0516e60f5aad5653bc0d6";
     src = fetchFromGitHub {
       owner = "YUCLing";
       repo = "open-orpheus";
-      rev = "77fae70dda83fd8f5be6b60305f6536b44e37b1f";
+      rev = "6b56af959500645d9ad0516e60f5aad5653bc0d6";
       fetchSubmodules = true;
-      sha256 = "sha256-zC9HrTHsWGQxQigI5Z0U8+LJicX5NLguVlnV9Nj17yE=";
+      sha256 = "sha256-ZSVuPwdcoH/uPAXtrO1c1m2UB4zv2qtMCzw20NLCx+0=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-zC9HrTHsWGQxQigI5Z0U8+LJicX5NLguVlnV9Nj17yE=/Cargo.lock";
+      lockFile = ./. + "/sha256-ZSVuPwdcoH_uPAXtrO1c1m2UB4zv2qtMCzw20NLCx+0=/Cargo.lock";
       outputHashes = {
         "font-kit-0.14.3" = "sha256-1/5w7y6XhNNg7jRZmJazM188v6vWkdYHn+94WqmJpMg=";
         "freetype-sys-0.23.0" = "sha256-erVVW/EX4ijAR5vIXLAAO4CE+PU9t3qGPj1Mp7/EV9I=";
@@ -281,17 +281,17 @@
   };
   pipewire-bluez5-lhdc-git = {
     pname = "pipewire-bluez5-lhdc-git";
-    version = "1ea436cf496562e2205eaa8f18e3149bb0006cc6";
+    version = "b7779e872204118dc33f960c87959e542e5e52fb";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/pipewire/pipewire.git";
-      rev = "1ea436cf496562e2205eaa8f18e3149bb0006cc6";
+      rev = "b7779e872204118dc33f960c87959e542e5e52fb";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-UZKXY1c4lSUo8KFriTtcYdQ9xadLgj1As6wqur76vi8=";
+      sha256 = "sha256-0RS2FP3OGJOdfxC87ursoASKyApbkcPqC79w7NbRKZg=";
     };
-    date = "2026-11-27";
+    date = "2026-12-01";
   };
   pipewire-bluez5-lhdc-jd-git = {
     pname = "pipewire-bluez5-lhdc-jd-git";
@@ -349,20 +349,38 @@
   };
   rayburst-beta = {
     pname = "rayburst-beta";
-    version = "v4.1.3";
+    version = "v4.1.4-beta.1";
     src = fetchFromGitHub {
       owner = "AnInsomniacy";
       repo = "rayburst";
-      rev = "v4.1.3";
+      rev = "v4.1.4-beta.1";
       fetchSubmodules = false;
-      sha256 = "sha256-Md0NOlT0cNcY0pToEaXVpHa/DdhcjbTwhYJB432Geyw=";
+      sha256 = "sha256-qHycDe5Y+vC1493vvN7eOHZBkBCObSm3D7jtgmyavg4=";
     };
     cargoLock."src-tauri/Cargo.lock" = {
-      lockFile = ./. + "/sha256-Md0NOlT0cNcY0pToEaXVpHa_DdhcjbTwhYJB432Geyw=/src-tauri/Cargo.lock";
+      lockFile = ./. + "/sha256-qHycDe5Y+vC1493vvN7eOHZBkBCObSm3D7jtgmyavg4=/src-tauri/Cargo.lock";
       outputHashes = {
         
       };
     };
+  };
+  reboot-to-windows = {
+    pname = "reboot-to-windows";
+    version = "eb3e55b9db93beeaf3cf4f04228eec53ae29e028";
+    src = fetchFromGitHub {
+      owner = "ccicnce113424";
+      repo = "reboot-to-windows";
+      rev = "eb3e55b9db93beeaf3cf4f04228eec53ae29e028";
+      fetchSubmodules = false;
+      sha256 = "sha256-vtWrkPPYWMMri2mcTXtAhA94HaI00b8QMwteDjMkdKg=";
+    };
+    cargoLock."Cargo.lock" = {
+      lockFile = ./. + "/sha256-vtWrkPPYWMMri2mcTXtAhA94HaI00b8QMwteDjMkdKg=/Cargo.lock";
+      outputHashes = {
+        
+      };
+    };
+    date = "2026-11-30";
   };
   splayer-kde-bar-lyc = {
     pname = "splayer-kde-bar-lyc";
@@ -380,21 +398,21 @@
   };
   splayer-next-dev = {
     pname = "splayer-next-dev";
-    version = "5c6138e4f59d48188b312661c019174a579fa9e3";
+    version = "366e6758495730185f43ea2e2cbf76cbe1c5ee62";
     src = fetchFromGitHub {
       owner = "SPlayer-Dev";
       repo = "SPlayer-Next";
-      rev = "5c6138e4f59d48188b312661c019174a579fa9e3";
+      rev = "366e6758495730185f43ea2e2cbf76cbe1c5ee62";
       fetchSubmodules = false;
-      sha256 = "sha256-jFywWaXM0ek8MGrh14D2Ag5NMciazwDoxJlQquUHz3I=";
+      sha256 = "sha256-RK/SapU4CtfIpzmfz7zHp9xVGMs+Xaz/zGeht5FmtNE=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-jFywWaXM0ek8MGrh14D2Ag5NMciazwDoxJlQquUHz3I=/Cargo.lock";
+      lockFile = ./. + "/sha256-RK_SapU4CtfIpzmfz7zHp9xVGMs+Xaz_zGeht5FmtNE=/Cargo.lock";
       outputHashes = {
         "ffmpeg_audio-0.4.0" = "sha256-sUDVvR61i+ZKfB3TlifQfiWYJ9F9rzCHP++p7ZkvYhc=";
       };
     };
-    date = "2026-11-29";
+    date = "2026-12-01";
   };
   svt-av1-essential = {
     pname = "svt-av1-essential";
@@ -416,17 +434,6 @@
       rev = "v4.3.1";
       fetchSubmodules = false;
       sha256 = "sha256-GmTXVO6otyhUtpvlwwWn4eWWwcvS7ba86vn+AN0qovk=";
-    };
-  };
-  uosc-danmaku = {
-    pname = "uosc-danmaku";
-    version = "v2.1.0";
-    src = fetchFromGitHub {
-      owner = "Tony15246";
-      repo = "uosc_danmaku";
-      rev = "v2.1.0";
-      fetchSubmodules = false;
-      sha256 = "sha256-07J+kNj8wkoLn0bWbER1/xoiT1+60sAziKGivy1/X04=";
     };
   };
   uosc-danmaku-git = {
@@ -451,10 +458,10 @@
   };
   waywallen-display-bin = {
     pname = "waywallen-display-bin";
-    version = "0.4.8";
+    version = "0.4.9";
     src = fetchurl {
-      url = "https://github.com/waywallen/waywallen-display/releases/download/v0.4.8/waywallen-kde-0.4.8-x86_64.zip";
-      sha256 = "sha256-7QQ4tHidOYf8p8yEQ4eztpkW8H4G7PeU2TOjd/KqZZ8=";
+      url = "https://github.com/waywallen/waywallen-display/releases/download/v0.4.9/waywallen-kde-0.4.9-x86_64.zip";
+      sha256 = "sha256-Epy6SMrod03zB8Uh2lhi4UMPTDxxDgoACRIsu8/OYEk=";
     };
   };
 }
