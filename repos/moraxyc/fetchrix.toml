@@ -52,6 +52,15 @@ fetch = { type = "github", repo = "badrisnarayanan/antigravity-claude-proxy", re
 kind = "npm-deps"
 strategy = "lockfile"
 
+[packages.arcmd]
+version = { source = "github-release", repo = "Ciao1019/ArcMD" }
+transform = ["strip-v"]
+fetch = { type = "github", repo = "Ciao1019/ArcMD", rev = "{version}" }
+
+[packages.arcmd.derive.vendorHash]
+strategy = "fod"
+attr = ".#arcmd.goModules"
+
 [packages.artex]
 version = { source = "git", url = "https://github.com/RuoJi6/ARTEX.git", unstable = { } }
 transform = ["strip-v"]
@@ -692,6 +701,16 @@ strategy = "lockfile"
 [packages.sable-next.derive.pnpmDepsHash]
 strategy = "fod"
 attr = ".#sable-next-unwrapped.pnpmDeps"
+
+[packages.self-cliproxy-antigravity]
+version = { source = "git", url = "https://github.com/Moraxyc/cliproxy-antigravity.git", unstable = { stable = { source = "github-release", repo = "adeebahmad01/cliproxy-antigravity" } } }
+transform = ["strip-v"]
+fetch = { type = "github", repo = "Moraxyc/cliproxy-antigravity", rev = "{version}" }
+
+[packages.self-cliproxy-antigravity.derive.vendorHash]
+strategy = "fod"
+attr = ".#self-cliproxy-antigravity.goModules"
+
 
 [packages.shard]
 version = { source = "git", url = "https://github.com/Th0rgal/shard.git", unstable = { stable = { source = "github-release", repo = "Th0rgal/shard" } } }
