@@ -16,7 +16,7 @@ let
 in
 buildGo127Module (finalAttrs: {
   pname = "venator";
-  version = "0.1.0a4-unstable-2026-11-28";
+  version = "0.1.0a5-unstable-2026-11-30";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -24,11 +24,11 @@ buildGo127Module (finalAttrs: {
   src = fetchFromCodeberg {
     owner = "matrix-venator";
     repo = "venator";
-    rev = "192d06bf0d4c65c4e2fd62cb53f8d81623756149";
-    hash = "sha256-xlrK/QuMzUKobFcmJLCi1gaCSga844TC4DJjPiLzFVA=";
+    rev = "803c84f698c6be38504a5e0baff84cd56ce566cb";
+    hash = "sha256-2q9Le6yrOM+0vMNmtDrJk73Z9J66AgROMthAJYcGd/k=";
   };
 
-  vendorHash = "sha256-9LALzVHf8yqOS/tCIC9eliVHj1eF8NXpLoKCIB4r2a4=";
+  vendorHash = "sha256-f5xh8/yLMf5PJvz1cwCJPrMU+kSvEddy7oUlWu76/3E=";
 
   preBuild = lib.optionalString withDocs ''
     if [ -d vendor ]; then
