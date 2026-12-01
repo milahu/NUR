@@ -1,90 +1,81 @@
 error:
-
-  at ./default.nix:3:21:
-
-     2|                     with import <nixpkgs> {};
-     3|                     import ./evalRepo.nix {
-      |                     ^
-     4|                         name = "pschuprikov";
-
 … while calling anonymous lambda
-
-  at ./evalRepo.nix:1:1:
-
-     1| { name
-      | ^
-     2| , url
-
-… from call site
-
-  at ./evalRepo.nix:33:11:
-
-    32|     might result in infinite recursion when used with NixOS modules.
-    33|   '' else expr (builtins.intersectAttrs args passedArgs)
-      |           ^
-    34|
-
-… while calling anonymous lambda
-
   at ./default.nix:3:4:
-
      2|   mvn2nix = import (fetchTarball "https://github.com/fzakaria/mvn2nix/archive/master.tar.gz") {};
      3| in { pkgs ? import <nixpkgs> { } }:
       |    ^
      4| let
 
 … from call site
-
   at ./default.nix:11:11:
-
     10|
     11|   scope = lib.makeScope pkgs.newScope (self: rec {
       |           ^
     12|     # The `lib`, `modules`, and `overlay` names are special
 
 … while calling 'makeScope'
-
-  at <nixpkgs> + /lib/customisation.nix:633:15:
-
-   632|   makeScope =
-   633|     newScope: f:
+  at <nixpkgs> + /lib/customisation.nix:629:15:
+   628|   makeScope =
+   629|     newScope: f:
       |               ^
-   634|     let
+   630|     let
+
+… in the left operand of the update (//) operator
+  at <nixpkgs> + /lib/customisation.nix:634:10:
+   633|       }
+   634|       // f self
+      |          ^
+   635|       // {
 
 … from call site
-
-  at <nixpkgs> + /lib/customisation.nix:635:14:
-
-   634|     let
-   635|       self = f self // {
-      |              ^
-   636|         newScope = scope: newScope (self // scope);
+  at <nixpkgs> + /lib/customisation.nix:634:10:
+   633|       }
+   634|       // f self
+      |          ^
+   635|       // {
 
 … while calling anonymous lambda
-
   at ./default.nix:11:40:
-
     10|
     11|   scope = lib.makeScope pkgs.newScope (self: rec {
       |                                        ^
     12|     # The `lib`, `modules`, and `overlay` names are special
 
-… from call site
-
-  at ./default.nix:235:8:
-
-   234|     hprotoc = pkgs.haskellPackages.callPackage ./pkgs/hprotoc { };
-   235|   } // lib.optionalAttrs (!(pkgs ? buildMavenRepositoryFromLockFile)) mvn2nix);
+… in the right operand of the update (//) operator
+  at ./default.nix:236:8:
+   235|     hprotoc = pkgs.haskellPackages.callPackage ./pkgs/hprotoc { };
+   236|   } // lib.optionalAttrs (!(pkgs ? buildMavenRepositoryFromLockFile)) mvn2nix);
       |        ^
-   236| in scope.packages scope
+   237| in scope.packages scope
+
+… from call site
+  at ./default.nix:236:8:
+   235|     hprotoc = pkgs.haskellPackages.callPackage ./pkgs/hprotoc { };
+   236|   } // lib.optionalAttrs (!(pkgs ? buildMavenRepositoryFromLockFile)) mvn2nix);
+      |        ^
+   237| in scope.packages scope
 
 … while calling 'optionalAttrs'
-
-  at <nixpkgs> + /lib/attrsets.nix:1478:25:
-
-  1477|   */
-  1478|   optionalAttrs = cond: as: if cond then as else { };
+  at <nixpkgs> + /lib/attrsets.nix:1479:25:
+  1478|   */
+  1479|   optionalAttrs = cond: as: if cond then as else { };
       |                         ^
-  1479|
+  1480|
+
+… while calling the 'import' builtin
+  at ./default.nix:2:13:
+     1| let
+     2|   mvn2nix = import (fetchTarball "https://github.com/fzakaria/mvn2nix/archive/master.tar.gz") {};
+      |             ^
+     3| in { pkgs ? import <nixpkgs> { } }:
+
+… while realising the context of a path
+
+… while calling the 'fetchTarball' builtin
+  at ./default.nix:2:21:
+     1| let
+     2|   mvn2nix = import (fetchTarball "https://github.com/fzakaria/mvn2nix/archive/master.tar.gz") {};
+      |                     ^
+     3| in { pkgs ? import <nixpkgs> { } }:
 
 error: access to URI 'https://github.com/fzakaria/mvn2nix/archive/master.tar.gz' is forbidden in restricted mode

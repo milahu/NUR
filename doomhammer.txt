@@ -1,10 +1,10 @@
 error:
 … while evaluating attribute 'goModules' of derivation 'awl-v0.20.0'
-  at <nixpkgs> + /pkgs/build-support/go/module.nix:79:7:
-    78|         ;
-    79|       goModules =
+  at <nixpkgs> + /pkgs/build-support/go/module.nix:74:7:
+    73|         ;
+    74|       goModules =
       |       ^
-    80|         if (finalAttrs.vendorHash == null) then
+    75|         if (finalAttrs.vendorHash == null) then
 
 … while calling the 'derivationStrict' builtin
   at «nix-internal»/derivation-internal.nix:37:12:
@@ -17,11 +17,11 @@ error:
   whose name attribute is located at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:651:11
 
 … while evaluating attribute 'preBuild' of derivation 'awl-v0.20.0-go-modules'
-  at <nixpkgs> + /pkgs/build-support/go/module.nix:112:13:
-   111|             postPatch = finalAttrs.postPatch or "";
-   112|             preBuild = finalAttrs.preBuild or "";
+  at <nixpkgs> + /pkgs/build-support/go/module.nix:110:13:
+   109|             postPatch = finalAttrs.postPatch or "";
+   110|             preBuild = finalAttrs.preBuild or "";
       |             ^
-   113|             postBuild = finalAttrs.modPostBuild or "";
+   111|             postBuild = finalAttrs.modPostBuild or "";
 
 … while evaluating the attribute 'preBuild'
   at ./pkgs/awl/default.nix:16:3:
@@ -119,4 +119,4 @@ error:
 
 … while realising the context of path '/nix/store/39a17pspb6bckf5y1j1vims15lczcj1s-source/pubspec.lock'
 
-error: path '/nix/store/m6q5dv499l5150jixpbbrb9hwshp0r0m-source.drv' is not valid
+error: path '/nix/store/w1nm40vszcsrd4fl7wia5qq6l6x5wlk3-source.drv' is not valid

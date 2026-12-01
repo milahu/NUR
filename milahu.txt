@@ -1,0 +1,206 @@
+evaluation warning: fontforge-20251009 was overridden with `version` but not `src` at ./default.nix:1071:5.
+
+             This is most likely not what you want. In order to properly change the version of a package, override
+             both the `version` and `src` attributes:
+
+             hello.overrideAttrs (oldAttrs: rec {
+               version = "1.0.0";
+               src = pkgs.fetchurl {
+                 url = "mirror://gnu/hello/hello-${version}.tar.gz";
+                 hash = "...";
+               };
+             })
+
+             (To silence this warning, set `__intentionallyOverridingVersion = true` in your `overrideAttrs` call.)
+evaluation warning: dontRecurseIntoAttrs has been removed from pkgs, use `lib.dontRecurseIntoAttrs` instead
+evaluation warning: Explicitly setting `__structuredAttrs = true;` for Python package pdf-toc-1.2.0 is redundant
+evaluation warning: Explicitly setting `__structuredAttrs = true;` for Python package python3.14-fpgen-1.3.0 is redundant
+evaluation warning: Explicitly setting `__structuredAttrs = true;` for Python package python3.14-fpgen-1.3.0 is redundant
+evaluation warning: stdenv.isLinux is deprecated, use stdenv.hostPlatform.isLinux instead
+evaluation warning: wine-11.0 was overridden with `version` but not `src` at ./pkgs/applications/emulators/wine/nocheckowner.nix:18:3.
+
+             This is most likely not what you want. In order to properly change the version of a package, override
+             both the `version` and `src` attributes:
+
+             hello.overrideAttrs (oldAttrs: rec {
+               version = "1.0.0";
+               src = pkgs.fetchurl {
+                 url = "mirror://gnu/hello/hello-${version}.tar.gz";
+                 hash = "...";
+               };
+             })
+
+             (To silence this warning, set `__intentionallyOverridingVersion = true` in your `overrideAttrs` call.)
+evaluation warning: stdenv.isDarwin is deprecated, use stdenv.hostPlatform.isDarwin instead
+evaluation warning: 'xxHash' has been renamed to 'xxhash'
+evaluation warning: 'wineWowPackages' is deprecated as it is no longer preferred by upstream. Use wineWow64Packages instead
+evaluation warning: The xorg package set has been deprecated, 'xorg.libX11' has been renamed to 'libx11'
+evaluation warning: The xorg package set has been deprecated, 'xorg.libXrandr' has been renamed to 'libxrandr'
+evaluation warning: The xorg package set has been deprecated, 'xorg.libXcursor' has been renamed to 'libxcursor'
+evaluation warning: The xorg package set has been deprecated, 'xorg.libXinerama' has been renamed to 'libxinerama'
+evaluation warning: The xorg package set has been deprecated, 'xorg.libXi' has been renamed to 'libxi'
+evaluation warning: The xorg package set has been deprecated, 'xorg.libXxf86vm' has been renamed to 'libxxf86vm'
+evaluation warning: The xorg package set has been deprecated, 'xorg.xorgproto' has been renamed to 'xorgproto'
+evaluation warning: The xorg package set has been deprecated, 'xorg.libXtst' has been renamed to 'libxtst'
+warning: found empty hash, assuming 'sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='
+evaluation warning: stdenv.is64bit is deprecated, use stdenv.hostPlatform.is64bit instead
+evaluation warning: stdenv.isCygwin is deprecated, use stdenv.hostPlatform.isCygwin instead
+warning: found empty hash, assuming 'sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='
+evaluation warning: /nix/store/nfq26mbssf4h7424xknhfba6ypc7vpr9-Microsoft.WindowsDesktop.App.Ref-9.0.6 is not allowed without 'allowSdkPackages'
+evaluation warning: Package 'texlive-combined-small-2025-final' in <nixpkgs> + /pkgs/tools/typesetting/tex/texlive/default.nix:624 has the following problem: removal: texlive.combined schemes are deprecated and will be removed from Nixpkgs 27.05. Please switch to texliveSmall or another top level scheme. See https://nixos.org/manual/nixpkgs/unstable#sec-problems
+trace: patchright-python: TODO add hash to patchrightPythonSrcHashByVersion:
+  patchrightPythonSrcHashByVersion = {
+    "1.64.0" = "TODO_hash";
+  };
+
+trace: patchright: TODO add hash to patchrightNpmDepsHashByVersion:
+  patchrightNpmDepsHashByVersion = {
+    "1.64.0" = "TODO_hash";
+  };
+
+trace: patchright: TODO add hash to patchrightSrcHashByVersion:
+  patchrightSrcHashByVersion = {
+    "1.64.0" = "TODO_hash";
+  };
+
+warning: found empty hash, assuming 'sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='
+trace: patchright: TODO add hash to playwrightNpmDepsHashByVersion:
+  playwrightNpmDepsHashByVersion = {
+    "1.64.0" = "TODO_hash";
+  };
+
+warning: found empty hash, assuming 'sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='
+evaluation warning: The xorg package set has been deprecated, 'xorg.libXft' has been renamed to 'libxft'
+evaluation warning: The xorg package set has been deprecated, 'xorg.libXcomposite' has been renamed to 'libxcomposite'
+error:
+… while querying the derivation named 'tagspaces-6.14.3'
+
+… while calling the 'derivationStrict' builtin
+  at «nix-internal»/derivation-internal.nix:37:12:
+    36|
+    37|   strict = derivationStrict drvAttrs;
+      |            ^
+    38|
+
+… while evaluating derivation 'tagspaces-6.14.3'
+  whose name attribute is located at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:651:11
+
+… while evaluating attribute 'buildPhase' of derivation 'tagspaces-6.14.3'
+  at ./pkgs/by-name/ta/tagspaces/package.nix:207:3:
+   206|
+   207|   buildPhase = ''
+      |   ^
+   208|     runHook preBuild
+
+… while calling the 'derivationStrict' builtin
+  at «nix-internal»/derivation-internal.nix:37:12:
+    36|
+    37|   strict = derivationStrict drvAttrs;
+      |            ^
+    38|
+
+… while evaluating the derivation attribute 'name'
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:651:11:
+   650|         derivationArg = removeAttrs attrs removedOrReplacedAttrNames // {
+   651|           ${if (attrs ? name || (attrs ? pname && attrs ? version)) then "name" else null} =
+      |           ^
+   652|             let
+
+… while evaluating the `name` attribute passed to builtins.derivationStrict
+
+… from call site
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:682:13:
+   681|             in
+   682|             sanitizeDerivationName (
+      |             ^
+   683|               if attrs ? name then
+
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/strings.nix:2966:5:
+  2965|     in
+  2966|     string:
+      |     ^
+  2967|     # First detect the common case of already valid strings, to speed those up
+
+… while evaluating a branch condition
+  at <nixpkgs> + /lib/strings.nix:2968:5:
+  2967|     # First detect the common case of already valid strings, to speed those up
+  2968|     if stringLength string <= 207 && okRegex string != null then
+      |     ^
+  2969|       unsafeDiscardStringContext string
+
+… in the left operand of the AND (&&) operator
+  at <nixpkgs> + /lib/strings.nix:2968:35:
+  2967|     # First detect the common case of already valid strings, to speed those up
+  2968|     if stringLength string <= 207 && okRegex string != null then
+      |                                   ^
+  2969|       unsafeDiscardStringContext string
+
+… in the argument of the not operator
+  at <nixpkgs> + /lib/strings.nix:2968:28:
+  2967|     # First detect the common case of already valid strings, to speed those up
+  2968|     if stringLength string <= 207 && okRegex string != null then
+      |                            ^
+  2969|       unsafeDiscardStringContext string
+
+… while calling the 'lessThan' builtin
+  at <nixpkgs> + /lib/strings.nix:2968:28:
+  2967|     # First detect the common case of already valid strings, to speed those up
+  2968|     if stringLength string <= 207 && okRegex string != null then
+      |                            ^
+  2969|       unsafeDiscardStringContext string
+
+… while calling the 'stringLength' builtin
+  at <nixpkgs> + /lib/strings.nix:2968:8:
+  2967|     # First detect the common case of already valid strings, to speed those up
+  2968|     if stringLength string <= 207 && okRegex string != null then
+      |        ^
+  2969|       unsafeDiscardStringContext string
+
+… while evaluating the attribute 'name'
+  at <nixpkgs> + /pkgs/build-support/trivial-builders/default.nix:87:17:
+    86|         enableParallelBuilding = true;
+    87|         inherit name;
+      |                 ^
+    88|         buildCommand = lib.toFunction buildCommand finalAttrs;
+
+… in the left operand of the update (//) operator
+  at ./pkgs/by-name/ta/tagspaces/package.nix:157:16:
+   156|     npmRoot = "${finalAttrs.src}/release/app";
+   157|     package = (lib.importJSON "${finalAttrs.src}/release/app/package.json") // {
+      |                ^
+   158|       optionalDependencies = { };
+
+… from call site
+  at ./pkgs/by-name/ta/tagspaces/package.nix:157:16:
+   156|     npmRoot = "${finalAttrs.src}/release/app";
+   157|     package = (lib.importJSON "${finalAttrs.src}/release/app/package.json") // {
+      |                ^
+   158|       optionalDependencies = { };
+
+… while calling 'importJSON'
+  at <nixpkgs> + /lib/trivial.nix:794:16:
+   793|   */
+   794|   importJSON = path: fromJSON (readFile path);
+      |                ^
+   795|
+
+… while calling the 'fromJSON' builtin
+  at <nixpkgs> + /lib/trivial.nix:794:22:
+   793|   */
+   794|   importJSON = path: fromJSON (readFile path);
+      |                      ^
+   795|
+
+… while evaluating the first argument passed to builtins.fromJSON
+
+… while calling the 'readFile' builtin
+  at <nixpkgs> + /lib/trivial.nix:794:32:
+   793|   */
+   794|   importJSON = path: fromJSON (readFile path);
+      |                                ^
+   795|
+
+… while realising the context of path '/nix/store/3v5sn72m22vvf0vaf931hwiq1w0mn4qp-source/release/app/package.json'
+
+error: path '/nix/store/qy9zarvslqm7gn4f3rhrmzmlz3anb7bd-source.drv' is not valid
