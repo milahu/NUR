@@ -106,6 +106,14 @@
       hash = "sha256-9xZjuK4oD/5A1ElXNtTbDmpoGNz/poWnGjTdzSX+AzE=";
     };
   };
+  lceda-pro-linux-x64 = {
+    pname = "lceda-pro-linux-x64";
+    version = "4.1.117";
+    src = fetchurl {
+      url = "https://image.lceda.cn/files/lceda-pro-linux-x64-4.1.117.zip";
+      hash = "sha256-EzioIbcfT5Ika4fl9HCj/1PZYKcU4dg/uGAN9tVUi9s=";
+    };
+  };
   navdash = {
     pname = "navdash";
     version = "v0.7.1";
@@ -118,18 +126,18 @@
   };
   nexttodo-linux-arm64 = {
     pname = "nexttodo-linux-arm64";
-    version = "0.1.429";
+    version = "0.1.473";
     src = fetchurl {
-      url = "https://gh-proxy.com/https://github.com/JunieXD/NextTodo/releases/download/v0.1.429/nexttodo-linux-arm64";
-      hash = "sha256-RWOT2geFX40gPZ32qIaYNOrhJyb0CSr/aYEbBx+KihA=";
+      url = "https://gh-proxy.com/https://github.com/JunieXD/NextTodo/releases/download/v0.1.473/nexttodo-linux-arm64";
+      hash = "sha256-WyKhHb2LAMGjvNXnD3lRE4uxKGKtByOu5AJ/W7OJIqo=";
     };
   };
   nexttodo-linux-x64 = {
     pname = "nexttodo-linux-x64";
-    version = "0.1.429";
+    version = "0.1.473";
     src = fetchurl {
-      url = "https://gh-proxy.com/https://github.com/JunieXD/NextTodo/releases/download/v0.1.429/nexttodo-linux-x64";
-      hash = "sha256-h0LuyMkTMHC3S1qJD2olV4KPpMBO2S0fOrdxIKpfi+8=";
+      url = "https://gh-proxy.com/https://github.com/JunieXD/NextTodo/releases/download/v0.1.473/nexttodo-linux-x64";
+      hash = "sha256-L6N4EHCyv75OFx0s3TgNIcMV61OTPnJy/r95bb9mc1A=";
     };
   };
   nexus-media = {
@@ -222,12 +230,12 @@
   };
   telegramify-markdown = {
     pname = "telegramify-markdown";
-    version = "v1.4.1";
+    version = "pypi_1.4.4";
     src = fetchFromGitHub {
       owner = "sudoskys";
       repo = "telegramify-markdown";
-      tag = "v1.4.1";
-      hash = "sha256-6MJ4mEIcDm78vPz4t8CCpaa1+04XQQvKkKzT4qiv3+w=";
+      tag = "pypi_1.4.4";
+      hash = "sha256-574OlUnFvOGIn7E2DkAII5lDEzAMMhw5OrzRB0CqOxk=";
     };
   };
   torrentool = {
@@ -279,10 +287,10 @@
   };
   zcode = {
     pname = "zcode";
-    version = "4.0.0";
+    version = "4.1.2";
     src = fetchurl {
-      url = "https://cdn-zcode.z.ai/zcode/electron/releases/4.0.0/linux-x64/ZCode-4.0.0-linux-x64.deb";
-      hash = "sha256-QC8O6g49+iPjF2UlrgjQ9BAc7WTdu+d8iK3ofFOrJWo=";
+      url = "https://cdn-zcode.z.ai/zcode/electron/releases/4.1.2/linux-x64/ZCode-4.1.2-linux-x64.deb";
+      hash = "sha256-ZJm9jSbqh8qTcrPmj9US8P1R/SEOPu+XmmDlycVcnzQ=";
     };
   };
   zhconv-rs = {
