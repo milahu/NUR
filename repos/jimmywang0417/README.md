@@ -1,10 +1,46 @@
 # nur-packages
 
+[![Cachix 发布状态](https://github.com/JimmyWang0417/nur-packages/actions/workflows/cachix.yml/badge.svg?branch=main)](https://github.com/JimmyWang0417/nur-packages/actions/workflows/cachix.yml)
+
 JimmyWang0417 的 NUR 仓库。nixpkgs 固定在 `github:NixOS/nixpkgs/nixos-26.05`。完整调用约定在 [docs/接口.md](docs/接口.md)。
 
 主题包和每日更新都在本仓库。调用方只引用输出。
 
 `nixpkgs.config.allowUnfree` 必须为真，否则 `typora` 在求值时会被 nixpkgs 拒绝。
+
+## 使用 Cachix 二进制缓存
+
+公开缓存 `jimmywang0417-nur` 提供可再分发的 `x86_64-linux` 构建。 [打开 Cachix 缓存](https://app.cachix.org/cache/jimmywang0417-nur)
+
+安装 Cachix CLI 后，可以启用缓存并试构建 `breath-wallpapers`。 [Cachix 使用文档](https://docs.cachix.org/using-a-cache)
+
+```bash
+cachix use jimmywang0417-nur
+nix --extra-experimental-features 'nix-command flakes' build --no-link \
+  'github:JimmyWang0417/nur-packages#breath-wallpapers'
+```
+
+Nix 在 store 路径一致时直接下载构建产物。直接使用本仓库的 flake 会采用仓库锁定的 nixpkgs。通过 NUR 使用时，调用方的 nixpkgs 版本和软件包参数也会影响缓存命中。
+
+<details>
+<summary>NixOS 声明式配置</summary>
+
+把以下设置加入 NixOS 配置，再重建系统。
+
+```nix
+{
+  nix.settings = {
+    extra-substituters = [ "https://jimmywang0417-nur.cachix.org" ];
+    extra-trusted-public-keys = [
+      "jimmywang0417-nur.cachix.org-1:UmJMipmIcJixTilmupezIAoU9BcPIrpIlVLPKXB1WWM="
+    ];
+  };
+}
+```
+
+</details>
+
+推送到 `main` 或自动更新成功后，GitHub Actions 会发布构建。维护者可通过仓库变量 `CACHIX_CACHE_NAME` 指定缓存，上传凭据保存在仓库密钥 `CACHIX_AUTH_TOKEN`。 [查看发布工作流](.github/workflows/cachix.yml)
 
 ## 已打包
 
@@ -15,8 +51,7 @@ JimmyWang0417 的 NUR 仓库。nixpkgs 固定在 `github:NixOS/nixpkgs/nixos-26.
 | `animeko` | 6.4.0 | [open-ani/animeko](https://github.com/open-ani/animeko/releases/tag/v6.4.0) v6.4.0 官方 AppImage | 不采用 AUR `animeko-appimage` 的 PKGBUILD。`fetchurl` 固定哈希，`wrapType2` 提供 `animeko`，桌面项用 `makeDesktopItem`，图标取自 AppImage | 可以，`pkgs.animeko` |
 | `botmux` | 3.59.15 | [deepcoldy/botmux](https://github.com/deepcoldy/botmux/releases/tag/v3.59.15) | `fetchurl` 安装官方 ELF，并把 `tmux` 放进 `PATH` | 可以，`pkgs.botmux` |
 | `claude-cage` | 0.1.8 | [Lee-xeo/Claude-Cage](https://github.com/Lee-xeo/Claude-Cage/releases/tag/v0.1.8) 官方 `Cage-0.1.8-linux-amd64.deb` | AUR `claude-cage-bin` 仍是 0.1.7rc.1。这里 `fetchurl` 固定 0.1.8，解包官方 deb，并把 QEMU、OpenSSH、git 放进 `PATH` | 可以，`pkgs.claude-cage`。每周 `github-asset` 更新也在本仓库 |
-| `cc-switch` | 4.0.36 | [farion1231/cc-switch](https://github.com/farion1231/cc-switch/releases/tag/v4.0.36) 官方 `CC-Switch-v4.0.36-Linux-x86_64.deb` | 本机 AUR `cc-switch-bin` 是 4.0.32，锁定的 nixpkgs-unstable 是 3.16.5。这里 `fetchurl` 固定当前官方 4.0.36，解包官方 deb | 可以，`pkgs.cc-switch`。每周 `github-asset` 更新也在本仓库 |
-| `cc-switch-no-quick-panel` | 4.0.39 | [farion1231/cc-switch 源码](https://github.com/farion1231/cc-switch/tree/v4.0.39) | 保留 Linux 原生托盘菜单，移除「打开快捷面板」菜单项 | `pkgs.cc-switch-no-quick-panel`，按需替换 `pkgs.cc-switch` |
+| `cc-switch` | 4.0.40 | [farion1231/cc-switch 源码](https://github.com/farion1231/cc-switch/tree/v4.0.40) | 在 Linux 的窗口与终端设置里随时开关托盘快捷面板 | `pkgs.cc-switch` |
 | `qoder-cn` | 0.5.16 | [Qoder CN](https://qoder.com.cn) 官方 `Qoder-CN-linux-amd64.deb` | nixpkgs 和 NUR 都没有跟上的包。NUR `Sittymin.qoder-cn` 仍是 0.2.2。这里 `fetchurl` 固定 0.5.16，解包官方 deb | 可以，需要 `allowUnfree`。系统安装这个。每日 `http-version` 更新也在本仓库 |
 | `qoder` | 0.5.16 | [Qoder](https://qoder.com) 官方 `Qoder-linux-amd64.deb` | 国际版，和 `qoder-cn` 不是同一个 deb。nixpkgs 和 NUR 都没有这份 | 可以，需要 `allowUnfree`。不作为系统默认安装。每日 `http-version` 读 `latest-linux.yml` |
 | `trae-cn` | 2.3.105403 | [Trae CN](https://www.trae.com.cn/) 官方 `TRAE_CN-linux-x64.deb`，应用版本 3.4.22 | 国际版继续用 NUR `lonerOrz.trae`，这里不复制。版本号是 CDN 构建号 | 可以，需要 `allowUnfree`。系统安装这个。每日 `http-version` 读中国版清单 |
