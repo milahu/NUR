@@ -6,20 +6,23 @@
 , git
 , gcc
 , stdenv
+, stdenvNoCC
 }:
 
 let
   py = python3;
   sp = py.sitePackages;
 
-  # Load plugins
-  plugins = import ./plugins.nix {
-    inherit lib stdenv python3 fetchFromGitHub git;
-  };
+  version = "0.12.1";
 
-  finalPackage = py.pkgs.buildPythonApplication (finalAttrs: {
-    pname = "kalico";
-    version = "0.12.1";
+  # Kalico's firmware build expects src/extras/{Kconfig,Makefile} to already
+  # exist. It normally generates them by running scripts/find-firmware-extras.sh
+  # through a /bin/bash shebang, which does not work on NixOS and cannot write
+  # to the read-only store source that klipper-genconf builds from. Generate
+  # them once here and drop the make-time hook.
+  src = stdenvNoCC.mkDerivation {
+    pname = "kalico-source";
+    inherit version;
 
     src = fetchFromGitHub {
       owner = "KalicoCrew";
@@ -27,6 +30,30 @@ let
       rev = "488b45d5511ef76826d0b0ba64da3793d2f2dc45"; # v2026.11.00
       hash = "sha256-idDVNr6fHMRbRtJIQYcFNiiSpTrMk7ccFMYmSnPQ0TQ=";
     };
+
+    dontConfigure = true;
+    dontBuild = true;
+
+    installPhase = ''
+      runHook preInstall
+      cp -a . $out
+      chmod -R u+w $out
+      cd $out
+      bash scripts/find-firmware-extras.sh
+      sed -i '/find-firmware-extras\.sh/d' Makefile
+      runHook postInstall
+    '';
+  };
+
+  # Load plugins
+  plugins = import ./plugins {
+    inherit lib stdenv python3 fetchFromGitHub git;
+  };
+
+  finalPackage = py.pkgs.buildPythonApplication (finalAttrs: {
+    pname = "kalico";
+    inherit version;
+    inherit src;
 
     format = "pyproject";
 
@@ -52,8 +79,12 @@ let
 where = ["."]
 include = ["klippy*"]
 
+# klippy loads these data files from its package directory at runtime
+# (e.g. temperature_sensors.cfg), so they must be part of the wheel.
 [tool.setuptools.package-data]
 "klippy.chelper" = ["*.c", "*.h"]
+"klippy.extras" = ["*.cfg"]
+"klippy.extras.display" = ["*.cfg"]
 TOML
 
       # Keep the prebuilt c_helper.so portable and reproducible instead of
