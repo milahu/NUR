@@ -89,7 +89,11 @@ lib.makeScope pkgs.newScope (
 
     gaze-kcm = self.callPackage ./gaze-kcm/package.nix { };
 
-    gxvk-w32 = pkgs.pkgsCross.mingw-msvcrt-i686.callPackage ./gxvk/package.nix { };
+    gxvk-w32 = pkgs.pkgsCross.mingw-msvcrt-i686.callPackage ./gxvk/package.nix {
+      # Update scripts run on the host; the cross set's nix-update pulls a
+      # nix-prefetch-git that refuses to evaluate for i686-windows.
+      inherit (pkgs) nix-update-script;
+    };
 
     honk-core = self.callPackage ./honk-core/package.nix { };
 
@@ -217,6 +221,10 @@ lib.makeScope pkgs.newScope (
     reboot-to-windows = self.callPackage ./reboot-to-windows rec {
       sources = fetchedSrc.reboot-to-windows;
       version = unstableVersion sources 0;
+    };
+
+    rustLibVendorSrc = self.callPackage ./rust-lib-vendor-src/rust-lib-vendor-src.nix {
+      inherit (pkgs.rustPlatform) rustLibSrc;
     };
 
     shijima-qt = self.callPackage ./shijima-qt { };

@@ -55,21 +55,21 @@
   };
   fast-nix-gc = {
     pname = "fast-nix-gc";
-    version = "7e0e446e3dcb1c9454685f8d346e13e456e7fa84";
+    version = "387951197d3a9ad4900bf330fb543248b9f9a0a7";
     src = fetchFromGitHub {
       owner = "Mic92";
       repo = "fast-nix-gc";
-      rev = "7e0e446e3dcb1c9454685f8d346e13e456e7fa84";
+      rev = "387951197d3a9ad4900bf330fb543248b9f9a0a7";
       fetchSubmodules = false;
-      sha256 = "sha256-JX00SVX791kyU+WIUkRRZNHymQt8rrkWxAUCqzHRCys=";
+      sha256 = "sha256-JPUQCgDBC/4mem3VK7+oUmsBAbeVhMaz4vqhW8rED2s=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-JX00SVX791kyU+WIUkRRZNHymQt8rrkWxAUCqzHRCys=/Cargo.lock";
+      lockFile = ./. + "/sha256-JPUQCgDBC_4mem3VK7+oUmsBAbeVhMaz4vqhW8rED2s=/Cargo.lock";
       outputHashes = {
         "harmonia-file-core-3.1.0" = "sha256-YklzRujFo5lvFsdLoedE6OL6OvSwNk/nfwlGxulyTS4=";
       };
     };
-    date = "2026-11-26";
+    date = "2026-12-01";
   };
   flake-linter = {
     pname = "flake-linter";
@@ -233,23 +233,23 @@
   };
   open-orpheus-dev = {
     pname = "open-orpheus-dev";
-    version = "6b56af959500645d9ad0516e60f5aad5653bc0d6";
+    version = "82fa9d985743e5b1fb2ef5120db46e324fb9fe5e";
     src = fetchFromGitHub {
       owner = "YUCLing";
       repo = "open-orpheus";
-      rev = "6b56af959500645d9ad0516e60f5aad5653bc0d6";
+      rev = "82fa9d985743e5b1fb2ef5120db46e324fb9fe5e";
       fetchSubmodules = true;
-      sha256 = "sha256-ZSVuPwdcoH/uPAXtrO1c1m2UB4zv2qtMCzw20NLCx+0=";
+      sha256 = "sha256-1H9Jhf4wrPq+t7PUN2KmHWfDqUflYjGJCzX5yTTdkEQ=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-ZSVuPwdcoH_uPAXtrO1c1m2UB4zv2qtMCzw20NLCx+0=/Cargo.lock";
+      lockFile = ./. + "/sha256-1H9Jhf4wrPq+t7PUN2KmHWfDqUflYjGJCzX5yTTdkEQ=/Cargo.lock";
       outputHashes = {
         "font-kit-0.14.3" = "sha256-1/5w7y6XhNNg7jRZmJazM188v6vWkdYHn+94WqmJpMg=";
         "freetype-sys-0.23.0" = "sha256-erVVW/EX4ijAR5vIXLAAO4CE+PU9t3qGPj1Mp7/EV9I=";
         "avs3a-0.1.0" = "sha256-OcI39YMDhcBpP6Tij11rATcKtp+mVrXHsjy8gRSm3eI=";
       };
     };
-    date = "2026-11-30";
+    date = "2026-12-02";
   };
   pilinara = {
     pname = "pilinara";
@@ -281,17 +281,17 @@
   };
   pipewire-bluez5-lhdc-git = {
     pname = "pipewire-bluez5-lhdc-git";
-    version = "b7779e872204118dc33f960c87959e542e5e52fb";
+    version = "5eda524bb22eb7728131288aff1f70aade6ff705";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/pipewire/pipewire.git";
-      rev = "b7779e872204118dc33f960c87959e542e5e52fb";
+      rev = "5eda524bb22eb7728131288aff1f70aade6ff705";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-0RS2FP3OGJOdfxC87ursoASKyApbkcPqC79w7NbRKZg=";
+      sha256 = "sha256-A/miZIQUZONEh1g3XjKL93ODBK7czVxX8kwb7haQEnU=";
     };
-    date = "2026-12-01";
+    date = "2026-12-02";
   };
   pipewire-bluez5-lhdc-jd-git = {
     pname = "pipewire-bluez5-lhdc-jd-git";
@@ -366,21 +366,21 @@
   };
   reboot-to-windows = {
     pname = "reboot-to-windows";
-    version = "eb3e55b9db93beeaf3cf4f04228eec53ae29e028";
+    version = "d0ed6cc577837564a3a12f84f1656adbbf9e1199";
     src = fetchFromGitHub {
       owner = "ccicnce113424";
       repo = "reboot-to-windows";
-      rev = "eb3e55b9db93beeaf3cf4f04228eec53ae29e028";
+      rev = "d0ed6cc577837564a3a12f84f1656adbbf9e1199";
       fetchSubmodules = false;
-      sha256 = "sha256-vtWrkPPYWMMri2mcTXtAhA94HaI00b8QMwteDjMkdKg=";
+      sha256 = "sha256-NMf8zfeGNdJV1YCL/hUpnCKHVKiZKMp/acqu39Omhow=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-vtWrkPPYWMMri2mcTXtAhA94HaI00b8QMwteDjMkdKg=/Cargo.lock";
+      lockFile = ./. + "/sha256-NMf8zfeGNdJV1YCL_hUpnCKHVKiZKMp_acqu39Omhow=/Cargo.lock";
       outputHashes = {
         
       };
     };
-    date = "2026-11-30";
+    date = "2026-12-01";
   };
   splayer-kde-bar-lyc = {
     pname = "splayer-kde-bar-lyc";
@@ -398,16 +398,16 @@
   };
   splayer-next-dev = {
     pname = "splayer-next-dev";
-    version = "366e6758495730185f43ea2e2cbf76cbe1c5ee62";
+    version = "4f6dab8e760eed52d4f449e492d5aea8b85c2995";
     src = fetchFromGitHub {
       owner = "SPlayer-Dev";
       repo = "SPlayer-Next";
-      rev = "366e6758495730185f43ea2e2cbf76cbe1c5ee62";
+      rev = "4f6dab8e760eed52d4f449e492d5aea8b85c2995";
       fetchSubmodules = false;
-      sha256 = "sha256-RK/SapU4CtfIpzmfz7zHp9xVGMs+Xaz/zGeht5FmtNE=";
+      sha256 = "sha256-RTUY9pGNOqGKTVAGQ/Vptyz6gVuo3KyAWjYSb33Qryw=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-RK_SapU4CtfIpzmfz7zHp9xVGMs+Xaz_zGeht5FmtNE=/Cargo.lock";
+      lockFile = ./. + "/sha256-RTUY9pGNOqGKTVAGQ_Vptyz6gVuo3KyAWjYSb33Qryw=/Cargo.lock";
       outputHashes = {
         "ffmpeg_audio-0.4.0" = "sha256-sUDVvR61i+ZKfB3TlifQfiWYJ9F9rzCHP++p7ZkvYhc=";
       };

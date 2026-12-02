@@ -24,6 +24,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   separateDebugInfo = true;
 
+  outputs = [
+    "bin"
+    "out"
+  ];
+
   nativeBuildInputs = [
     python3
   ];
@@ -45,11 +50,9 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs ./
   '';
 
-  mesonFlags = [
-    "--buildtype=release"
-  ];
+  mesonBuildType = "release";
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
 
   meta = {
     license = lib.licenses.zlib;
