@@ -2,13 +2,13 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "tempesta";
-  version = "0.5.0"; # without "v"
+  version = "0.5.2"; # without "v"
 
   src = fetchFromGitHub {
     owner = "x71c9";
     repo = "tempesta";
     rev = "v${version}";
-    hash = "sha256-SZ6Dvr5yAp5ZAB1fI1IpLP+PiNzRU634itgxgkUT1DM=";
+    hash = "sha256-eUbMJ7sHDIdhgLHIZBeENLTBOW7PCZh4Xez3r2wWS0c=";
   };
 
   cargoLock.lockFile = ./Cargo.lock;
