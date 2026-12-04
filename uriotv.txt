@@ -66,14 +66,14 @@ error:
   at ./pkgs/pig/default.nix:1:1:
      1| {
       | ^
-     2|   pkgs,
+     2|   lib,
 
 … from call site
-  at ./pkgs/pig/default.nix:21:1:
-    20| in
-    21| pkgs.callPackage "${src}/nix/package.nix" {
-      | ^
-    22|   # Upstream asks for buildGo127Module. nixpkgs exposes that attribute only while
+  at ./pkgs/pig/default.nix:34:2:
+    33| in
+    34| (pkgs.callPackage "${src}/nix/package.nix" {
+      |  ^
+    35|   # Upstream asks for buildGo127Module. nixpkgs exposes that attribute only while
 
 … while calling anonymous lambda
   at <nixpkgs> + /lib/customisation.nix:312:19:
@@ -131,6 +131,6 @@ error:
       |                                         ^
    315|       fargs = functionArgs f;
 
-… while realising the context of path '/nix/store/0k799bdhm5n6pgahlmss89jh0lpllqzs-source/nix/package.nix'
+… while realising the context of path '/nix/store/71fxjjylnl344adni19jppp6n96xvhzv-source/nix/package.nix'
 
-error: path '/nix/store/dyg27xy2wbygsnab303l9jrgc9wpg1pz-source.drv' is not valid
+error: path '/nix/store/1ysy8sps8d0mlg3mxzm3fc5fwjj0yr1q-source.drv' is not valid
