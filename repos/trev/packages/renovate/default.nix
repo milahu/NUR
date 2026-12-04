@@ -18,13 +18,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "renovate";
-  version = "45.11.2";
+  version = "45.12.1";
 
   src = fetchFromGitHub {
     owner = "renovatebot";
     repo = "renovate";
     tag = finalAttrs.version;
-    hash = "sha256-2SdIo9zYH3dhTyq3ptg7bxhlM3QHSR9Q5+y6xSSVoB4=";
+    hash = "sha256-Z1u0TmWMixlIw79NWZYN6xli/WI+fopALo48dhM9DQw=";
   };
 
   patches = [
@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_11;
     fetcherVersion = 4;
-    hash = "sha256-2N5GPDfqBVSOnW9HTfdh2amsYxkkYj0ldJPGLY2lrPo=";
+    hash = "sha256-5esNO/wb285z3L5UFzcaQ9pXFRLsYniwjYN4j0qMmdE=";
   };
 
   env.COREPACK_ENABLE_STRICT = 0;
@@ -117,7 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
       --enabled-managers=npm
     popd
 
-    # gleam-table-dependencies.diff: a path dependency is skipped, not the whole gleam.toml
+    # gleam: a path dependency is skipped, not the whole gleam.toml
     gleamDir="$(mktemp -d)"
     printf '%s\n' 'name = "app"' '[dependencies]' 'gleam_stdlib = "~> 1.0"' \
       'local_dep = { path = "./local_dep" }' > "$gleamDir/gleam.toml"
@@ -147,7 +147,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   meta = {
-    description = "Cross-platform dependency automation, with patches for nix and gleam";
+    description = "Cross-platform dependency automation, with a patch for nix";
     homepage = "https://github.com/renovatebot/renovate";
     changelog = "https://github.com/renovatebot/renovate/releases/tag/${finalAttrs.version}";
     license = lib.licenses.agpl3Only;
