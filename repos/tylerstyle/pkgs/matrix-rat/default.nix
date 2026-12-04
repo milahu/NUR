@@ -12,7 +12,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "matrix-rat";
-  version = "1.3.0";
+  version = "1.4.1";
 
   __structuredAttrs = true;
 
@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "tylerstyle";
     repo = "matrix-rat";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Fdb1wAGvgggjzn9zebr4sSPAyYfBALROCxX/SpmQo9s=";
+    hash = "sha256-bmevqrw+erggEby0QgYwAFAk9j9Y0/pXdpo656X38IM=";
   };
 
-  cargoHash = "sha256-tLi+OvOKEjAzCMwkv3/VONdh7TPWzRs2Uxhhh+wnQno=";
+  cargoHash = "sha256-ZO/wYm8fYAakhcGYFW4AxNzGZ7ha/ZJGGUyzb+9DpeE=";
 
   nativeBuildInputs = [
     pkg-config
@@ -57,8 +57,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   meta = {
     description = "Mouse-friendly, themeable Matrix client for the terminal";
-    homepage = "https://github.com/tylerstyle/matrix-rat";
-    changelog = "https://github.com/tylerstyle/matrix-rat/releases/tag/${finalAttrs.src.tag}";
+    homepage = "https://tergelius.de/matrix-rat/";
+    changelog = "https://git.tergelius.de/tylerstyle/matrix-rat/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ ] ++ lib.optionals (lib.maintainers ? tylerstyle) [ lib.maintainers.tylerstyle ];
     mainProgram = "matrix-rat";
