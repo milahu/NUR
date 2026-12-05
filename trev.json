@@ -1,16 +1,16 @@
 {
 "name":"trev",
-"fetch_time":0.546,
-"eval_time":3.35,
+"fetch_time":0.846,
+"eval_time":2.431,
 "source":{
 "url":"https://github.com/spotdemo4/nur",
-"rev":"d8600365af4c63da0416ffe66a584ca79113bbb4",
-"sha256":"1zdww5pfd4b0w630f4w8rkni4ydpy9k9nzyy3szk9j48z1amsj5h",
+"rev":"11fe5c2a13023569ab670fedeb29fe02cfd47e5d",
+"sha256":"1v1ad6n51ki67ay7zmnkrs0fh1bw9mcqgp0wzfrs6w9wfyfgnvnr",
 "date":null
 },
-"source_storepath":"/nix/store/6yj61mgk20yc34iap7nz9sylynzcxc0l-source",
+"source_storepath":"/nix/store/1f4magfvkn2kalgm5dy8jvi6lmiycjm8-source",
 "nixpkgs_storepath":"/nix/store/xbg8k5ldzgy3g8jkbi06rarzjw6wiqxp-source",
-"nur_combined_rev":"5509dc19763922544bafc8ce7a47b1bf080d60e9",
+"nur_combined_rev":"1c6b3e306f2eef5e1aa68202d8862f0b7ad8c305",
 "packages":{
 "aioquic-latest":{
 "drvPath":"/nix/store/lwsdsmk0d55d6v5wvf4lvkpgsjgm49cv-python3.14-aioquic-1.9.2.drv",
@@ -357,7 +357,7 @@
 "version":"0-unstable-2026-11-17"
 },
 "bumper":{
-"drvPath":"/nix/store/pnzjrp2y588l17ddhld405kwa0xs50d4-bumper-1.0.1.drv",
+"drvPath":"/nix/store/3frdcp7fx0fhd6pwbpk0gv0mh8xp0c0b-bumper-1.1.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -372,9 +372,9 @@
 }
 ],
 "broken":false,
-"changelog":"https://trev.zip/llc/bumper/releases/tag/v1.0.1",
+"changelog":"https://trev.zip/llc/bumper/releases/tag/v1.1.0",
 "description":"Git semantic version bumper",
-"downloadPage":"https://trev.zip/llc/bumper/releases/tag/v1.0.1",
+"downloadPage":"https://trev.zip/llc/bumper/releases/tag/v1.1.0",
 "homepage":"https://trev.zip/llc/bumper",
 "identifiers":{
 "cpeParts":{
@@ -418,7 +418,7 @@
 },
 "mainProgram":"bumper",
 "maintainers":[],
-"name":"bumper-1.0.1",
+"name":"bumper-1.1.0",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -473,14 +473,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"bumper-1.0.1",
+"name":"bumper-1.1.0",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"bumper",
 "system":"x86_64-linux",
-"version":"1.0.1"
+"version":"1.1.0"
 },
 "burrito":{
 "drvPath":"/nix/store/xg4z1nv71wwb4k029pngivxlhx4s905g-erlang28.5.0.9-burrito-1.6.0.drv",
@@ -1081,11 +1081,11 @@
 "version":"1.15.0"
 },
 "cliproxyapi":{
-"drvPath":"/nix/store/2g0bvsrda7mizh3ri3l60vf9cm0m8b96-cliproxyapi-8.1.13.drv",
+"drvPath":"/nix/store/m4sf7d2nhnf0cm4vm82x3pmwmsqgp07q-cliproxyapi-8.1.15.drv",
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.13",
+"changelog":"https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.15",
 "description":"Proxy server providing OpenAI-compatible APIs for CLI models",
 "homepage":"https://github.com/router-for-me/CLIProxyAPI",
 "identifiers":{
@@ -1130,7 +1130,7 @@
 },
 "mainProgram":"cli-proxy-api",
 "maintainers":[],
-"name":"cliproxyapi-8.1.13",
+"name":"cliproxyapi-8.1.15",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -1192,14 +1192,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"cliproxyapi-8.1.13",
+"name":"cliproxyapi-8.1.15",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"cliproxyapi",
 "system":"x86_64-linux",
-"version":"8.1.13"
+"version":"8.1.15"
 },
 "duckdb":{
 "drvPath":"/nix/store/4nxvh7j50z4m8mv7h9idcm9ppr8mmw1y-duckdb-2.0.1.drv",
@@ -1260,7 +1260,7 @@
 ],
 "maintainersPosition":{
 "column":7,
-"file":"/nix/store/6yj61mgk20yc34iap7nz9sylynzcxc0l-source/packages/duckdb/default.nix",
+"file":"/nix/store/1f4magfvkn2kalgm5dy8jvi6lmiycjm8-source/packages/duckdb/default.nix",
 "line":630
 },
 "name":"duckdb-2.0.1",
@@ -4880,7 +4880,7 @@
 "version":"1.1.2"
 },
 "nvtop-exporter":{
-"drvPath":"/nix/store/issfx6djiylmijlnziyzf8l8lppcj0pj-python3.14-nvtop-exporter-0.0.11.drv",
+"drvPath":"/nix/store/g412riyrhymlg4lj7ic7wwr0vykpfckh-python3.14-nvtop-exporter-0.0.11.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -5212,7 +5212,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/6yj61mgk20yc34iap7nz9sylynzcxc0l-source/packages/paper-mono/default.nix",
+"file":"/nix/store/1f4magfvkn2kalgm5dy8jvi6lmiycjm8-source/packages/paper-mono/default.nix",
 "line":243
 },
 "name":"paper-mono-1.000-unstable-2026-08-26",
@@ -5871,11 +5871,11 @@
 "version":"8.39"
 },
 "renovate":{
-"drvPath":"/nix/store/8iizqa46g8p6p1j0dqyjal00gb8zsh58-renovate-45.12.1.drv",
+"drvPath":"/nix/store/178n3wgcy1h1kr0xj2hsahm9la1d46nc-renovate-45.15.1.drv",
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/renovatebot/renovate/releases/tag/45.12.1",
+"changelog":"https://github.com/renovatebot/renovate/releases/tag/45.15.1",
 "description":"Cross-platform dependency automation, with a patch for nix",
 "homepage":"https://github.com/renovatebot/renovate",
 "identifiers":{
@@ -5920,7 +5920,7 @@
 },
 "mainProgram":"renovate",
 "maintainers":[],
-"name":"renovate-45.12.1",
+"name":"renovate-45.15.1",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -5958,14 +5958,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"renovate-45.12.1",
+"name":"renovate-45.15.1",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"renovate",
 "system":"x86_64-linux",
-"version":"45.12.1"
+"version":"45.15.1"
 },
 "req":{
 "drvPath":"/nix/store/rk7fgz6vyj2znhblyyjs3akia7xz7ixq-erlang28.5.0.9-req-0.7.5.drv",
@@ -6308,7 +6308,7 @@
 "version":"0.12.7"
 },
 "t3code":{
-"drvPath":"/nix/store/wm522yw4ia2q05jzpr993w1qdk1n9gdm-t3code-0.1.13.drv",
+"drvPath":"/nix/store/7pnhyavxdf6qfnnncy2zb9y59xwmkfz0-t3code-0.1.13.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -6386,7 +6386,7 @@
 "riscv64-linux",
 "s390x-linux"
 ],
-"position":"./packages/t3code/default.nix:100",
+"position":"./packages/t3code/default.nix:106",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -6810,7 +6810,7 @@
 "version":"0.3.0"
 },
 "uv-build-latest":{
-"drvPath":"/nix/store/zkdlv5vyjgjvhnzcwrx2bwj0ykrhxkja-python3.14-uv-build-0.13.12.drv",
+"drvPath":"/nix/store/v2mkxv4i8xc5rhsikp5d4a7izrlrcann-python3.14-uv-build-0.13.13.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -6903,7 +6903,7 @@
 }
 ],
 "maintainers":[],
-"name":"python3.14-uv-build-0.13.12",
+"name":"python3.14-uv-build-0.13.13",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -6999,7 +6999,7 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"python3.14-uv-build-0.13.12",
+"name":"python3.14-uv-build-0.13.13",
 "outputName":"out",
 "outputs":{
 "dist":null,
@@ -7007,7 +7007,7 @@
 },
 "pname":"python3.14-uv-build",
 "system":"x86_64-linux",
-"version":"0.13.12"
+"version":"0.13.13"
 },
 "xdg-desktop-portal-hyprland":{
 "drvPath":"/nix/store/9s7lkwfx8hbq29gb1lc2lasfjf6r77d0-xdg-desktop-portal-hyprland-1.5.0-unstable-2026-10-28.drv",
@@ -7208,11 +7208,11 @@
 "version":"0.1.22"
 },
 "yt-dlp":{
-"drvPath":"/nix/store/vcfqvdgr8ix4acy6syzzsm4cwf470aim-yt-dlp-2026.11.23-unstable-2026-12-02.drv",
+"drvPath":"/nix/store/668r6qi0vwdgyngjxjnp0dha6a2ss77h-yt-dlp-2026.11.23-unstable-2026-12-04.drv",
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/yt-dlp/yt-dlp/commits/74783ff0fa868813bbecce7f9ba6e1c964e4ca8d",
+"changelog":"https://github.com/yt-dlp/yt-dlp/commits/2cae166fe498a2eddf93ce2b363cc171f40612ea",
 "description":"Feature-rich command-line audio/video downloader - master branch",
 "homepage":"https://github.com/yt-dlp/yt-dlp/",
 "identifiers":{
@@ -7290,7 +7290,7 @@
 },
 "mainProgram":"yt-dlp",
 "maintainers":[],
-"name":"yt-dlp-2026.11.23-unstable-2026-12-02",
+"name":"yt-dlp-2026.11.23-unstable-2026-12-04",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -7308,7 +7308,7 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"yt-dlp-2026.11.23-unstable-2026-12-02",
+"name":"yt-dlp-2026.11.23-unstable-2026-12-04",
 "outputName":"out",
 "outputs":{
 "dist":null,
@@ -7316,7 +7316,7 @@
 },
 "pname":"yt-dlp",
 "system":"x86_64-linux",
-"version":"2026.11.23-unstable-2026-12-02"
+"version":"2026.11.23-unstable-2026-12-04"
 },
 "yt-dlp-ejs":{
 "drvPath":"/nix/store/k68pwz1gyk9zi2ifxk07j3zbswpw4s2y-python3.14-yt-dlp-ejs-0.8.0-unstable-2026-12-01.drv",
