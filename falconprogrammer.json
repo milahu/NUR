@@ -1,19 +1,19 @@
 {
 "name":"falconprogrammer",
-"fetch_time":0.71,
-"eval_time":2.539,
+"fetch_time":0.465,
+"eval_time":3.028,
 "source":{
 "url":"https://github.com/JonBoyleCoding/falconprogrammer-nur",
-"rev":"ba6d3f9aaa8b655b089e911430bf1b1bcd38588d",
-"sha256":"1akdiydn3ighb37wsdprw8p5kbnkhzgza15xcpvhgqbjiwzgxsvb",
+"rev":"86634cddcccc1b81ec0d30296e19fcae43045eae",
+"sha256":"0ir6wg0pxmwjdc20w38rklv762rkgilncd1li0h2i3aq8p5kq061",
 "date":null
 },
-"source_storepath":"/nix/store/w7qymmsa7nfarixawr2gjmshjwsjsj0b-source",
-"nixpkgs_storepath":"/nix/store/xbg8k5ldzgy3g8jkbi06rarzjw6wiqxp-source",
-"nur_combined_rev":"1496c737e5c0b87ba1b4759020d83abee75d6325",
+"source_storepath":"/nix/store/fis2f0bvs14mfg3xnq4hmqp5kg7fawfz-source",
+"nixpkgs_storepath":"/nix/store/bqfdwipzk3c80vmnxk1mr8q861gim7ds-source",
+"nur_combined_rev":"bd2bbe91032f618bc32ce70449455ea51230f426",
 "packages":{
 "alvr":{
-"drvPath":"/nix/store/kcq4f7fs1qsf5wka745djq5n2xclsp8x-alvr-21.0.0-dev14+nightly.2026.11.08.drv",
+"drvPath":"/nix/store/yj7vrv34jw8fbgqlpfdsz9403iys6s2z-alvr-21.0.0-dev14+nightly.2026.11.08.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -71,7 +71,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/w7qymmsa7nfarixawr2gjmshjwsjsj0b-source/pkgs/alvr/default.nix",
+"file":"/nix/store/fis2f0bvs14mfg3xnq4hmqp5kg7fawfz-source/pkgs/alvr/default.nix",
 "line":94
 },
 "name":"alvr-21.0.0-dev14+nightly.2026.11.08",
@@ -178,7 +178,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/w7qymmsa7nfarixawr2gjmshjwsjsj0b-source/pkgs/cco/default.nix",
+"file":"/nix/store/fis2f0bvs14mfg3xnq4hmqp5kg7fawfz-source/pkgs/cco/default.nix",
 "line":85
 },
 "name":"cco-0-unstable-2026-09-29",
@@ -272,7 +272,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/w7qymmsa7nfarixawr2gjmshjwsjsj0b-source/pkgs/g13d/default.nix",
+"file":"/nix/store/fis2f0bvs14mfg3xnq4hmqp5kg7fawfz-source/pkgs/g13d/default.nix",
 "line":46
 },
 "name":"g13-master-2024-12-30",
@@ -465,7 +465,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/w7qymmsa7nfarixawr2gjmshjwsjsj0b-source/pkgs/gitignore-template/default.nix",
+"file":"/nix/store/fis2f0bvs14mfg3xnq4hmqp5kg7fawfz-source/pkgs/gitignore-template/default.nix",
 "line":42
 },
 "name":"gitignore-template-1.2.4",
@@ -610,7 +610,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/w7qymmsa7nfarixawr2gjmshjwsjsj0b-source/pkgs/hyuga/default.nix",
+"file":"/nix/store/fis2f0bvs14mfg3xnq4hmqp5kg7fawfz-source/pkgs/hyuga/default.nix",
 "line":57
 },
 "name":"hyuga-1.0.0-unstable-2025-01-26",
@@ -672,7 +672,7 @@
 "version":"1.0.0-unstable-2025-01-26"
 },
 "opencode":{
-"drvPath":"/nix/store/ckhqxhri3jd1mpsmsz84dmy17p845jjn-opencode-2.4.4.drv",
+"drvPath":"/nix/store/li05fpkc3f1p0a5m55v1sz2hi9bb80cy-opencode-2.4.5.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -721,7 +721,7 @@
 "longDescription":"OpenCode is an AI coding agent built for the terminal.\n\nNIXOS COMPATIBILITY: OpenCode downloads TUI binaries at runtime that use\ngeneric Linux dynamic linkers (/lib64/ld-linux-x86-64.so.2) which don't\nexist on NixOS. This package includes automatic patching to fix the\ndynamic linker paths for NixOS compatibility.\n\nUSAGE OPTIONS:\n- Run 'opencode' - includes automatic NixOS patching\n- Or manually patch cache: $(nix-build -A opencode-sst)/share/opencode/patch-opencode-cache.sh\n\nThe package provides Node.js 24.22.3 to avoid downloading issues.\n",
 "mainProgram":"opencode",
 "maintainers":[],
-"name":"opencode-2.4.4",
+"name":"opencode-2.4.5",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -739,17 +739,17 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"opencode-2.4.4",
+"name":"opencode-2.4.5",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"opencode",
 "system":"x86_64-linux",
-"version":"2.4.4"
+"version":"2.4.5"
 },
 "opencode-sst":{
-"drvPath":"/nix/store/ckhqxhri3jd1mpsmsz84dmy17p845jjn-opencode-2.4.4.drv",
+"drvPath":"/nix/store/li05fpkc3f1p0a5m55v1sz2hi9bb80cy-opencode-2.4.5.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -798,7 +798,7 @@
 "longDescription":"OpenCode is an AI coding agent built for the terminal.\n\nNIXOS COMPATIBILITY: OpenCode downloads TUI binaries at runtime that use\ngeneric Linux dynamic linkers (/lib64/ld-linux-x86-64.so.2) which don't\nexist on NixOS. This package includes automatic patching to fix the\ndynamic linker paths for NixOS compatibility.\n\nUSAGE OPTIONS:\n- Run 'opencode' - includes automatic NixOS patching\n- Or manually patch cache: $(nix-build -A opencode-sst)/share/opencode/patch-opencode-cache.sh\n\nThe package provides Node.js 24.22.3 to avoid downloading issues.\n",
 "mainProgram":"opencode",
 "maintainers":[],
-"name":"opencode-2.4.4",
+"name":"opencode-2.4.5",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -816,14 +816,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"opencode-2.4.4",
+"name":"opencode-2.4.5",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"opencode",
 "system":"x86_64-linux",
-"version":"2.4.4"
+"version":"2.4.5"
 },
 "python-jwt_312":{
 "drvPath":"/nix/store/bw10dyidaga4gh8xp96yn4visbq6vxvj-python3.12-python-jwt-4.1.0.drv",
@@ -908,7 +908,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/w7qymmsa7nfarixawr2gjmshjwsjsj0b-source/pkgs/python-jwt/default.nix",
+"file":"/nix/store/fis2f0bvs14mfg3xnq4hmqp5kg7fawfz-source/pkgs/python-jwt/default.nix",
 "line":33
 },
 "name":"python3.12-python-jwt-4.1.0",
@@ -1052,7 +1052,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/w7qymmsa7nfarixawr2gjmshjwsjsj0b-source/pkgs/python-jwt/default.nix",
+"file":"/nix/store/fis2f0bvs14mfg3xnq4hmqp5kg7fawfz-source/pkgs/python-jwt/default.nix",
 "line":33
 },
 "name":"python3.13-python-jwt-4.1.0",
@@ -1197,7 +1197,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/w7qymmsa7nfarixawr2gjmshjwsjsj0b-source/pkgs/spec-kit/default.nix",
+"file":"/nix/store/fis2f0bvs14mfg3xnq4hmqp5kg7fawfz-source/pkgs/spec-kit/default.nix",
 "line":55
 },
 "name":"spec-kit-1.4.7",
@@ -1342,7 +1342,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/w7qymmsa7nfarixawr2gjmshjwsjsj0b-source/pkgs/timew-sync-client/default.nix",
+"file":"/nix/store/fis2f0bvs14mfg3xnq4hmqp5kg7fawfz-source/pkgs/timew-sync-client/default.nix",
 "line":54
 },
 "name":"timew-sync-client-0-unstable-2026-11-28",
@@ -1485,7 +1485,7 @@
 "version":"0.9.0"
 },
 "wine-fusion":{
-"drvPath":"/nix/store/4qy36dzps0fm7k83ih4j63xgdpp8qfwc-wine-wow-staging-11.21.drv",
+"drvPath":"/nix/store/dkr7fb9da1wmb33hvn95cip6v5n0aq5y-wine-wow-staging-11.21.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -1590,7 +1590,7 @@
 ],
 "maintainersPosition":{
 "column":7,
-"file":"/nix/store/xbg8k5ldzgy3g8jkbi06rarzjw6wiqxp-source/pkgs/applications/emulators/wine/base.nix",
+"file":"/nix/store/bqfdwipzk3c80vmnxk1mr8q861gim7ds-source/pkgs/applications/emulators/wine/base.nix",
 "line":379
 },
 "name":"wine-wow-staging-11.21",
@@ -1729,7 +1729,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/w7qymmsa7nfarixawr2gjmshjwsjsj0b-source/pkgs/xgen/default.nix",
+"file":"/nix/store/fis2f0bvs14mfg3xnq4hmqp5kg7fawfz-source/pkgs/xgen/default.nix",
 "line":23
 },
 "name":"xgen-0-unstable-2026-10-30",

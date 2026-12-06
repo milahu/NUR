@@ -1,16 +1,16 @@
 {
 "name":"trev",
-"fetch_time":0.846,
-"eval_time":2.431,
+"fetch_time":0.683,
+"eval_time":2.903,
 "source":{
 "url":"https://github.com/spotdemo4/nur",
-"rev":"11fe5c2a13023569ab670fedeb29fe02cfd47e5d",
-"sha256":"1v1ad6n51ki67ay7zmnkrs0fh1bw9mcqgp0wzfrs6w9wfyfgnvnr",
+"rev":"3def42ffcd9d223f3adc5c9dd6fdb95716961a86",
+"sha256":"1ikk503285dhfz1y7skzh1b8w49634c4mx4lrfa4jm5y19k35f3c",
 "date":null
 },
-"source_storepath":"/nix/store/1f4magfvkn2kalgm5dy8jvi6lmiycjm8-source",
-"nixpkgs_storepath":"/nix/store/xbg8k5ldzgy3g8jkbi06rarzjw6wiqxp-source",
-"nur_combined_rev":"1c6b3e306f2eef5e1aa68202d8862f0b7ad8c305",
+"source_storepath":"/nix/store/hnvvf6wm1c6j3p6n08cdsimffqcqh4dq-source",
+"nixpkgs_storepath":"/nix/store/bqfdwipzk3c80vmnxk1mr8q861gim7ds-source",
+"nur_combined_rev":"44a00fb44d2ab3a442b2788ece4494c04b87fedb",
 "packages":{
 "aioquic-latest":{
 "drvPath":"/nix/store/lwsdsmk0d55d6v5wvf4lvkpgsjgm49cv-python3.14-aioquic-1.9.2.drv",
@@ -357,7 +357,7 @@
 "version":"0-unstable-2026-11-17"
 },
 "bumper":{
-"drvPath":"/nix/store/3frdcp7fx0fhd6pwbpk0gv0mh8xp0c0b-bumper-1.1.0.drv",
+"drvPath":"/nix/store/ysw8gshsfcm4aw3xzsp4rmjsxx5aj85y-bumper-1.2.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -372,9 +372,9 @@
 }
 ],
 "broken":false,
-"changelog":"https://trev.zip/llc/bumper/releases/tag/v1.1.0",
+"changelog":"https://trev.zip/llc/bumper/releases/tag/v1.2.0",
 "description":"Git semantic version bumper",
-"downloadPage":"https://trev.zip/llc/bumper/releases/tag/v1.1.0",
+"downloadPage":"https://trev.zip/llc/bumper/releases/tag/v1.2.0",
 "homepage":"https://trev.zip/llc/bumper",
 "identifiers":{
 "cpeParts":{
@@ -418,7 +418,7 @@
 },
 "mainProgram":"bumper",
 "maintainers":[],
-"name":"bumper-1.1.0",
+"name":"bumper-1.2.0",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -473,17 +473,17 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"bumper-1.1.0",
+"name":"bumper-1.2.0",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"bumper",
 "system":"x86_64-linux",
-"version":"1.1.0"
+"version":"1.2.0"
 },
 "burrito":{
-"drvPath":"/nix/store/xg4z1nv71wwb4k029pngivxlhx4s905g-erlang28.5.0.9-burrito-1.6.0.drv",
+"drvPath":"/nix/store/cjz37yjqwlfdni6ic589pras4d1rfsmg-erlang28.5.0.9-burrito-1.6.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1081,11 +1081,11 @@
 "version":"1.15.0"
 },
 "cliproxyapi":{
-"drvPath":"/nix/store/m4sf7d2nhnf0cm4vm82x3pmwmsqgp07q-cliproxyapi-8.1.15.drv",
+"drvPath":"/nix/store/c5gj95vahxa258pr6xj3nfxjzibbvc71-cliproxyapi-8.1.16.drv",
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.15",
+"changelog":"https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.16",
 "description":"Proxy server providing OpenAI-compatible APIs for CLI models",
 "homepage":"https://github.com/router-for-me/CLIProxyAPI",
 "identifiers":{
@@ -1130,7 +1130,7 @@
 },
 "mainProgram":"cli-proxy-api",
 "maintainers":[],
-"name":"cliproxyapi-8.1.15",
+"name":"cliproxyapi-8.1.16",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -1192,14 +1192,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"cliproxyapi-8.1.15",
+"name":"cliproxyapi-8.1.16",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"cliproxyapi",
 "system":"x86_64-linux",
-"version":"8.1.15"
+"version":"8.1.16"
 },
 "duckdb":{
 "drvPath":"/nix/store/4nxvh7j50z4m8mv7h9idcm9ppr8mmw1y-duckdb-2.0.1.drv",
@@ -1260,7 +1260,7 @@
 ],
 "maintainersPosition":{
 "column":7,
-"file":"/nix/store/1f4magfvkn2kalgm5dy8jvi6lmiycjm8-source/packages/duckdb/default.nix",
+"file":"/nix/store/hnvvf6wm1c6j3p6n08cdsimffqcqh4dq-source/packages/duckdb/default.nix",
 "line":630
 },
 "name":"duckdb-2.0.1",
@@ -1515,7 +1515,7 @@
 "version":""
 },
 "finch":{
-"drvPath":"/nix/store/zz33w1a2xxkv0bkvbnc7qw4rmfkk2z6c-erlang28.5.0.9-finch-0.25.0.drv",
+"drvPath":"/nix/store/2bgsr6cwshkqfl8xj9r1ni9h3ikd0alv-erlang28.5.0.9-finch-0.25.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1912,7 +1912,7 @@
 "version":"0.51.1"
 },
 "gleescript":{
-"drvPath":"/nix/store/503ganlz959l2adk34i3ca4jp7fy0wgb-gleescript-1.5.2.drv",
+"drvPath":"/nix/store/hgyy6sb73khmcfbwg492327z65jy6w4g-gleescript-1.5.2.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2228,7 +2228,7 @@
 ],
 "teamsPosition":{
 "column":9,
-"file":"/nix/store/xbg8k5ldzgy3g8jkbi06rarzjw6wiqxp-source/pkgs/development/compilers/go/generic.nix",
+"file":"/nix/store/bqfdwipzk3c80vmnxk1mr8q861gim7ds-source/pkgs/development/compilers/go/generic.nix",
 "line":201
 },
 "unfree":false,
@@ -2244,7 +2244,7 @@
 "version":"1.27.4"
 },
 "go-over":{
-"drvPath":"/nix/store/1mkk7n8xz9f6jwnd93qw9hxrp1rh0m5y-go-over-3.3.1.drv",
+"drvPath":"/nix/store/7n1d4i1bshaqg01sj34qjirpfk8ra8zr-go-over-3.3.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2570,7 +2570,7 @@
 ],
 "teamsPosition":{
 "column":9,
-"file":"/nix/store/xbg8k5ldzgy3g8jkbi06rarzjw6wiqxp-source/pkgs/development/compilers/go/generic.nix",
+"file":"/nix/store/bqfdwipzk3c80vmnxk1mr8q861gim7ds-source/pkgs/development/compilers/go/generic.nix",
 "line":201
 },
 "unfree":false,
@@ -2757,7 +2757,7 @@
 ],
 "teamsPosition":{
 "column":9,
-"file":"/nix/store/xbg8k5ldzgy3g8jkbi06rarzjw6wiqxp-source/pkgs/development/compilers/go/generic.nix",
+"file":"/nix/store/bqfdwipzk3c80vmnxk1mr8q861gim7ds-source/pkgs/development/compilers/go/generic.nix",
 "line":201
 },
 "unfree":false,
@@ -2773,11 +2773,11 @@
 "version":"1.27.4"
 },
 "helium":{
-"drvPath":"/nix/store/mr1c894aivr6ja80p3bvdlgimr650qzg-helium-0.22.6.1.drv",
+"drvPath":"/nix/store/86di773bfhi8v7brarhri9vbspaszyb0-helium-0.22.7.1.drv",
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/imputnet/helium-linux/releases/tag/V0.22.6.1",
+"changelog":"https://github.com/imputnet/helium-linux/releases/tag/V0.22.7.1",
 "description":"Helium Browser for Linux",
 "homepage":"https://github.com/imputnet/helium-linux",
 "identifiers":{
@@ -2822,7 +2822,7 @@
 },
 "mainProgram":"helium",
 "maintainers":[],
-"name":"helium-0.22.6.1",
+"name":"helium-0.22.7.1",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -2846,17 +2846,17 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"helium-0.22.6.1",
+"name":"helium-0.22.7.1",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"helium",
 "system":"x86_64-linux",
-"version":"0.22.6.1"
+"version":"0.22.7.1"
 },
 "hpax":{
-"drvPath":"/nix/store/aq1q3jrkqj6sqmlgmcdhsljk9lyvwsb6-erlang28.5.0.9-hpax-1.1.0.drv",
+"drvPath":"/nix/store/sb3avk2sryk5z3ma3dggm84bnskhy843-erlang28.5.0.9-hpax-1.1.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3107,7 +3107,7 @@
 "version":"1.4.2"
 },
 "jason":{
-"drvPath":"/nix/store/175fppi7wclrjrl88yy2g9lc4245fa33-erlang28.5.0.9-jason-1.4.5.drv",
+"drvPath":"/nix/store/wyvy74dzs6ryr58z80n17k50fdhj64yf-erlang28.5.0.9-jason-1.4.5.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3941,7 +3941,7 @@
 "version":"0-unstable-2026-11-23"
 },
 "mime":{
-"drvPath":"/nix/store/0zdrgnqh1xb6l7089q1471qj3spaw1g4-erlang28.5.0.9-mime-2.0.7.drv",
+"drvPath":"/nix/store/q4fzf3j7vf1rnlcjv6688lqyszsh3885-erlang28.5.0.9-mime-2.0.7.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4092,7 +4092,7 @@
 "version":"2.0.7"
 },
 "mint":{
-"drvPath":"/nix/store/y6mkdvlq3p4q4kin16yphlyf2rqfc4ck-erlang28.5.0.9-mint-1.11.0.drv",
+"drvPath":"/nix/store/jg1yx27kki9ya8l6yrii6b2sqgkflw22-erlang28.5.0.9-mint-1.11.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4433,7 +4433,7 @@
 "version":"1.7.0"
 },
 "nimble_options":{
-"drvPath":"/nix/store/81w4mc5qb8rav26jrdhz702fh2p116an-erlang28.5.0.9-nimble_options-1.2.0.drv",
+"drvPath":"/nix/store/fka5g4acpwfihkm1bmdqb3w2cxz0ifpp-erlang28.5.0.9-nimble_options-1.2.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4584,7 +4584,7 @@
 "version":"1.2.0"
 },
 "nimble_pool":{
-"drvPath":"/nix/store/cgyhgng4s9a5a6145r676wys9nppryav-erlang28.5.0.9-nimble_pool-1.1.0.drv",
+"drvPath":"/nix/store/2vpsy950scxnbd943y8z5sv543jxsrwv-erlang28.5.0.9-nimble_pool-1.1.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -5212,7 +5212,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/1f4magfvkn2kalgm5dy8jvi6lmiycjm8-source/packages/paper-mono/default.nix",
+"file":"/nix/store/hnvvf6wm1c6j3p6n08cdsimffqcqh4dq-source/packages/paper-mono/default.nix",
 "line":243
 },
 "name":"paper-mono-1.000-unstable-2026-08-26",
@@ -5794,7 +5794,7 @@
 "version":"0.5.0"
 },
 "qsvenc":{
-"drvPath":"/nix/store/jbv2m2s3ckg3jhcx2bz3wibps3kg1xvw-qsvenc-8.39.drv",
+"drvPath":"/nix/store/hrh354csvk8np4kc4aynny1nkjx2p4l8-qsvenc-8.39.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -5871,11 +5871,11 @@
 "version":"8.39"
 },
 "renovate":{
-"drvPath":"/nix/store/178n3wgcy1h1kr0xj2hsahm9la1d46nc-renovate-45.15.1.drv",
+"drvPath":"/nix/store/n9lcbpd9v9g36acyq28yfs62b7rjg55d-renovate-45.15.3.drv",
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/renovatebot/renovate/releases/tag/45.15.1",
+"changelog":"https://github.com/renovatebot/renovate/releases/tag/45.15.3",
 "description":"Cross-platform dependency automation, with a patch for nix",
 "homepage":"https://github.com/renovatebot/renovate",
 "identifiers":{
@@ -5920,7 +5920,7 @@
 },
 "mainProgram":"renovate",
 "maintainers":[],
-"name":"renovate-45.15.1",
+"name":"renovate-45.15.3",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -5958,17 +5958,17 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"renovate-45.15.1",
+"name":"renovate-45.15.3",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"renovate",
 "system":"x86_64-linux",
-"version":"45.15.1"
+"version":"45.15.3"
 },
 "req":{
-"drvPath":"/nix/store/rk7fgz6vyj2znhblyyjs3akia7xz7ixq-erlang28.5.0.9-req-0.7.5.drv",
+"drvPath":"/nix/store/fmlch2d4hzaz22s9vsin6lcw5k0lmf8l-erlang28.5.0.9-req-0.7.5.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -6308,7 +6308,7 @@
 "version":"0.12.7"
 },
 "t3code":{
-"drvPath":"/nix/store/7pnhyavxdf6qfnnncy2zb9y59xwmkfz0-t3code-0.1.13.drv",
+"drvPath":"/nix/store/apjpfqnvnpl8a1xpb1b2h1ndcfpyf7aw-t3code-0.1.13.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -6406,7 +6406,7 @@
 "version":"0.1.13"
 },
 "telemetry":{
-"drvPath":"/nix/store/z372s0ica0a4izg538bimvgspnpyjapg-erlang28.5.0.9-telemetry-1.4.3.drv",
+"drvPath":"/nix/store/4yrwwv83slcadbin2cq9kz05hzv9c7w0-erlang28.5.0.9-telemetry-1.4.3.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -6659,7 +6659,7 @@
 "version":"20251108-unstable-2026-10-19"
 },
 "typed_struct":{
-"drvPath":"/nix/store/dzzjbxykpa7girh0z5yk2dijv8b2ldk6-erlang28.5.0.9-typed_struct-0.3.0.drv",
+"drvPath":"/nix/store/vcjjgnn9l5dnbhlil5n8vs7g95l0rcm6-erlang28.5.0.9-typed_struct-0.3.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -7010,7 +7010,7 @@
 "version":"0.13.13"
 },
 "xdg-desktop-portal-hyprland":{
-"drvPath":"/nix/store/9s7lkwfx8hbq29gb1lc2lasfjf6r77d0-xdg-desktop-portal-hyprland-1.5.0-unstable-2026-10-28.drv",
+"drvPath":"/nix/store/8yzmjr77j6j90z4g5dzs0bddnbnfcvir-xdg-desktop-portal-hyprland-1.5.0-unstable-2026-10-28.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -7110,7 +7110,7 @@
 "version":"1.5.0-unstable-2026-10-28"
 },
 "xdg-desktop-portal-luminous":{
-"drvPath":"/nix/store/25f6910y1vc87lhbqbdyw7lwmjn3s3pk-xdg-desktop-portal-luminous-0.1.22.drv",
+"drvPath":"/nix/store/7p4cbh7z5ll3hz22fx9i7h5c2jkdqhvn-xdg-desktop-portal-luminous-0.1.22.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -7208,11 +7208,11 @@
 "version":"0.1.22"
 },
 "yt-dlp":{
-"drvPath":"/nix/store/668r6qi0vwdgyngjxjnp0dha6a2ss77h-yt-dlp-2026.11.23-unstable-2026-12-04.drv",
+"drvPath":"/nix/store/i7wlgrw0waklcghyzzl4k4ygk903y2n2-yt-dlp-2026.11.23-unstable-2026-12-05.drv",
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/yt-dlp/yt-dlp/commits/2cae166fe498a2eddf93ce2b363cc171f40612ea",
+"changelog":"https://github.com/yt-dlp/yt-dlp/commits/cf8ce41aae220a49bb23194afb7785059a1aa523",
 "description":"Feature-rich command-line audio/video downloader - master branch",
 "homepage":"https://github.com/yt-dlp/yt-dlp/",
 "identifiers":{
@@ -7290,7 +7290,7 @@
 },
 "mainProgram":"yt-dlp",
 "maintainers":[],
-"name":"yt-dlp-2026.11.23-unstable-2026-12-04",
+"name":"yt-dlp-2026.11.23-unstable-2026-12-05",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -7308,7 +7308,7 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"yt-dlp-2026.11.23-unstable-2026-12-04",
+"name":"yt-dlp-2026.11.23-unstable-2026-12-05",
 "outputName":"out",
 "outputs":{
 "dist":null,
@@ -7316,14 +7316,14 @@
 },
 "pname":"yt-dlp",
 "system":"x86_64-linux",
-"version":"2026.11.23-unstable-2026-12-04"
+"version":"2026.11.23-unstable-2026-12-05"
 },
 "yt-dlp-ejs":{
-"drvPath":"/nix/store/k68pwz1gyk9zi2ifxk07j3zbswpw4s2y-python3.14-yt-dlp-ejs-0.8.0-unstable-2026-12-01.drv",
+"drvPath":"/nix/store/kv6cq8zjqf9wh38kkkn38plks289b3xh-python3.14-yt-dlp-ejs-0.8.0-unstable-2026-12-05.drv",
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/yt-dlp/ejs/commits/6ff3d801128fa7494140d7ec833d5f36f614916b",
+"changelog":"https://github.com/yt-dlp/ejs/commits/5af8de3bb853104ef77f0718d3f08cd75e7735f6",
 "description":"External JavaScript for yt-dlp supporting many runtimes",
 "homepage":"https://github.com/yt-dlp/ejs/",
 "identifiers":{
@@ -7422,7 +7422,7 @@
 }
 ],
 "maintainers":[],
-"name":"python3.14-yt-dlp-ejs-0.8.0-unstable-2026-12-01",
+"name":"python3.14-yt-dlp-ejs-0.8.0-unstable-2026-12-05",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -7470,7 +7470,7 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"python3.14-yt-dlp-ejs-0.8.0-unstable-2026-12-01",
+"name":"python3.14-yt-dlp-ejs-0.8.0-unstable-2026-12-05",
 "outputName":"out",
 "outputs":{
 "dist":null,
@@ -7478,7 +7478,7 @@
 },
 "pname":"python3.14-yt-dlp-ejs",
 "system":"x86_64-linux",
-"version":"0.8.0-unstable-2026-12-01"
+"version":"0.8.0-unstable-2026-12-05"
 },
 "zig-protobuf":{
 "drvPath":"/nix/store/6cxnz2cipdzxf8l00zc16k9cp3k978bv-zig-protobuf-7.0.0.drv",
