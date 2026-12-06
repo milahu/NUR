@@ -8,6 +8,7 @@
 
 {
   pkgs ? import <nixpkgs> { },
+  lib  ? pkgs.lib,
 }:
 let
   myLib = import ./lib { inherit pkgs; };
@@ -26,4 +27,8 @@ in
   plank-themes = pkgs.callPackage ./pkgs/plank-themes { };
   pw_wp_bluetooth_rpi_speaker = pkgs.callPackage ./pkgs/pw_wp_bluetooth_rpi_speaker { };
   qemu-3dfx = pkgs.callPackage ./pkgs/qemu-3dfx { };
+} // lib.optionalAttrs (pkgs.system == "aarch64-linux") {
+  linux-armbian-brcmfmac-bcm43342-patched = pkgs.callPackage
+    ./pkgs/linux-armbian-brcmfmac-bcm43342-patched { };
 }
+
