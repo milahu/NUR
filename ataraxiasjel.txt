@@ -1,0 +1,10 @@
+evaluation warning: pnpm: Override nodejs-slim instead of nodejs
+error:
+… while querying the derivation named 'realrtcw-5.44c'
+
+error: undefined variable 'src'
+at ./pkgs/realrtcw/default.nix:75:16:
+    74|     description = "RealRTCW mod based on ioRTCW engine";
+    75|     homepage = src.meta.homepage;
+      |                ^
+    76|     license = licenses.gpl3Only;

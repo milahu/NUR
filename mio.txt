@@ -1,24 +1,24 @@
 error:
 … from call site
-  at ./packages.nix:35:20:
-    34|     in
-    35|     (lib.mapAttrs (_: packagePath: self.callPackage packagePath { }) packageFiles)
+  at ./packages.nix:38:20:
+    37|     in
+    38|     (lib.mapAttrs (_: packagePath: self.callPackage packagePath { }) packageFiles)
       |                    ^
-    36|     // {
+    39|     // {
 
 … while calling anonymous lambda
-  at ./packages.nix:35:23:
-    34|     in
-    35|     (lib.mapAttrs (_: packagePath: self.callPackage packagePath { }) packageFiles)
+  at ./packages.nix:38:23:
+    37|     in
+    38|     (lib.mapAttrs (_: packagePath: self.callPackage packagePath { }) packageFiles)
       |                       ^
-    36|     // {
+    39|     // {
 
 … from call site
-  at ./packages.nix:35:36:
-    34|     in
-    35|     (lib.mapAttrs (_: packagePath: self.callPackage packagePath { }) packageFiles)
+  at ./packages.nix:38:36:
+    37|     in
+    38|     (lib.mapAttrs (_: packagePath: self.callPackage packagePath { }) packageFiles)
       |                                    ^
-    36|     // {
+    39|     // {
 
 … while calling anonymous lambda
   at <nixpkgs> + /lib/customisation.nix:312:19:
