@@ -30,11 +30,10 @@ in
       type = lib.types.bool;
       default = false;
       description = ''
-        Whether to open the ports for direct IP connections: TCP
-        {option}`programs.crossdesk.directPort` and UDP
-        {option}`programs.crossdesk.udpPortRange`. The UDP range is also passed
-        to CrossDesk as `MINIRTC_DIRECT_UDP_PORT_RANGE`; CrossDesk otherwise
-        picks random UDP ports.
+        Whether to open the ports for direct IP connections on every
+        interface: TCP {option}`programs.crossdesk.directPort` and UDP
+        {option}`programs.crossdesk.udpPortRange`. Leave this off to open them
+        only on selected interfaces.
       '';
     };
 
@@ -51,7 +50,11 @@ in
       from = lib.mkOption {
         type = lib.types.port;
         default = 47570;
-        description = "First UDP port used for direct IP connections.";
+        description = ''
+          First UDP port used for direct IP connections. The range is passed to
+          CrossDesk as `MINIRTC_DIRECT_UDP_PORT_RANGE`; CrossDesk otherwise
+          picks random UDP ports.
+        '';
       };
       to = lib.mkOption {
         type = lib.types.port;
@@ -107,6 +110,7 @@ in
   config = lib.mkIf cfg.enable (
     lib.mkMerge [
       {
+        environment.sessionVariables.MINIRTC_DIRECT_UDP_PORT_RANGE = udpPortRange;
         environment.systemPackages = [
           cfg.package
         ]
@@ -119,8 +123,18 @@ in
         );
       }
 
+      # systemd starts the autostart entry as app-crossdesk@autostart.service,
+      # whose environment comes from the user manager. Session variables reach
+      # it only when a login session imports them, not in a lingering session.
+      (lib.mkIf cfg.autoStart {
+        systemd.user.services."app-crossdesk@autostart" = {
+          overrideStrategy = "asDropin";
+          enableDefaultPath = false;
+          environment.MINIRTC_DIRECT_UDP_PORT_RANGE = udpPortRange;
+        };
+      })
+
       (lib.mkIf cfg.openFirewall {
-        environment.sessionVariables.MINIRTC_DIRECT_UDP_PORT_RANGE = udpPortRange;
         networking.firewall = {
           allowedTCPPorts = [ cfg.directPort ];
           allowedUDPPortRanges = [ cfg.udpPortRange ];
@@ -147,9 +161,7 @@ in
             "/etc/profiles/per-user/%u"
             "/run/current-system/sw"
           ];
-          environment = lib.optionalAttrs cfg.openFirewall {
-            MINIRTC_DIRECT_UDP_PORT_RANGE = udpPortRange;
-          };
+          environment.MINIRTC_DIRECT_UDP_PORT_RANGE = udpPortRange;
           serviceConfig = {
             ExecStart = utils.escapeSystemdExecArgs [
               (lib.getExe cfg.package)
