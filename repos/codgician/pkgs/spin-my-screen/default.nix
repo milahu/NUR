@@ -10,13 +10,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "spin-my-screen";
-  version = "0-unstable-2026-12-01";
+  version = "0-unstable-2026-12-05";
 
   src = fetchFromGitHub {
     owner = "codgician";
     repo = "spin-my-screen";
-    rev = "c86cf2c1ae5447b9b223cfee3ac0a4c8273bc25b";
-    hash = "sha256-8OYBNUJSEEu5x2g/HNQCw8kzxnwciU4Ktuppz/y4f7U=";
+    rev = "63e6cd709139d0f1bf6f3419091db0fa980aae03";
+    hash = "sha256-l2V4wVM1SQiT3Zc3MWGxbqpMF0f6y7QclF6n/9dGCyI=";
   };
 
   strictDeps = true;
