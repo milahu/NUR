@@ -64,16 +64,16 @@ error:
 
 … while calling anonymous lambda
   at ./pkgs/pig/default.nix:1:1:
-     1| {
+     1| { pkgs }:
       | ^
-     2|   lib,
+     2|
 
 … from call site
-  at ./pkgs/pig/default.nix:34:2:
-    33| in
-    34| (pkgs.callPackage "${src}/nix/package.nix" {
+  at ./pkgs/pig/default.nix:31:2:
+    30| in
+    31| (pkgs.callPackage "${src}/nix/package.nix" {
       |  ^
-    35|   # Upstream asks for buildGo127Module. nixpkgs exposes that attribute only while
+    32|   # Upstream asks for buildGo127Module. nixpkgs exposes that attribute only while
 
 … while calling anonymous lambda
   at <nixpkgs> + /lib/customisation.nix:312:19:
@@ -124,13 +124,46 @@ error:
       |     ^
   1111|       f.__functionArgs or (
 
-… while calling the 'import' builtin
-  at <nixpkgs> + /lib/customisation.nix:314:41:
+… while evaluating a branch condition
+  at <nixpkgs> + /lib/customisation.nix:314:11:
    313|     let
    314|       f = if isFunction fn then fn else import fn;
-      |                                         ^
+      |           ^
    315|       fargs = functionArgs f;
 
-… while realising the context of path '/nix/store/71fxjjylnl344adni19jppp6n96xvhzv-source/nix/package.nix'
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:314:14:
+   313|     let
+   314|       f = if isFunction fn then fn else import fn;
+      |              ^
+   315|       fargs = functionArgs f;
 
-error: path '/nix/store/1ysy8sps8d0mlg3mxzm3fc5fwjj0yr1q-source.drv' is not valid
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/trivial.nix:1144:5:
+  1143|     in
+  1144|     f:
+      |     ^
+  1145|     # Equivalent to `isLambda f || (f ? __functor && isFunction f.__functor && isFunction (f.__functor f))`
+
+… in the left operand of the OR (||) operator
+  at <nixpkgs> + /lib/trivial.nix:1148:5:
+  1147|     isLambda f
+  1148|     || (
+      |     ^
+  1149|       f ? __functor
+
+… while calling the 'isFunction' builtin
+  at <nixpkgs> + /lib/trivial.nix:1147:5:
+  1146|     # but faster when `f.__functor` and `f.__functor f` are both lambdas.
+  1147|     isLambda f
+      |     ^
+  1148|     || (
+
+… while calling the 'fetchTarball' builtin
+  at ./pkgs/pig/default.nix:14:9:
+    13|   # on a cold runner when evaluating the flake's package list.
+    14|   src = builtins.fetchTarball {
+      |         ^
+    15|     url = "https://github.com/MichaelKinsy/PiG/archive/${rev}.tar.gz";
+
+error: access to URI 'https://github.com/MichaelKinsy/PiG/archive/2629d9b42704f7740bb6091db3a8ba77a8e80b7e.tar.gz' is forbidden in restricted mode

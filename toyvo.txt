@@ -1,0 +1,212 @@
+error:
+… while calling anonymous lambda
+  at ./default.nix:10:1:
+     9|
+    10| {
+      | ^
+    11|   pkgs ? import <nixpkgs> { },
+
+… in the right operand of the update (//) operator
+  at ./default.nix:111:4:
+   110| }
+   111| // lib.filterAttrs safePred packages
+      |    ^
+   112|
+
+… from call site
+  at ./default.nix:111:4:
+   110| }
+   111| // lib.filterAttrs safePred packages
+      |    ^
+   112|
+
+… while calling 'filterAttrs'
+  at <nixpkgs> + /lib/attrsets.nix:667:23:
+   666|   */
+   667|   filterAttrs = pred: set: removeAttrs set (filter (name: !pred name set.${name}) (attrNames set));
+      |                       ^
+   668|
+
+… while calling the 'removeAttrs' builtin
+  at <nixpkgs> + /lib/attrsets.nix:667:28:
+   666|   */
+   667|   filterAttrs = pred: set: removeAttrs set (filter (name: !pred name set.${name}) (attrNames set));
+      |                            ^
+   668|
+
+… while calling the 'filter' builtin
+  at <nixpkgs> + /lib/attrsets.nix:667:45:
+   666|   */
+   667|   filterAttrs = pred: set: removeAttrs set (filter (name: !pred name set.${name}) (attrNames set));
+      |                                             ^
+   668|
+
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/attrsets.nix:667:53:
+   666|   */
+   667|   filterAttrs = pred: set: removeAttrs set (filter (name: !pred name set.${name}) (attrNames set));
+      |                                                     ^
+   668|
+
+… in the argument of the not operator
+  at <nixpkgs> + /lib/attrsets.nix:667:60:
+   666|   */
+   667|   filterAttrs = pred: set: removeAttrs set (filter (name: !pred name set.${name}) (attrNames set));
+      |                                                            ^
+   668|
+
+… from call site
+  at <nixpkgs> + /lib/attrsets.nix:667:60:
+   666|   */
+   667|   filterAttrs = pred: set: removeAttrs set (filter (name: !pred name set.${name}) (attrNames set));
+      |                                                            ^
+   668|
+
+… while calling 'safePred'
+  at ./default.nix:46:8:
+    45|   safePred =
+    46|     _: v:
+      |        ^
+    47|     let
+
+… in the left operand of the AND (&&) operator
+  at ./default.nix:52:20:
+    51|     in
+    52|     result.success && result.value;
+      |                    ^
+    53|   nixosModules = import ./modules/nixos; # NixOS modules
+
+… while calling the 'tryEval' builtin
+  at ./default.nix:48:16:
+    47|     let
+    48|       result = builtins.tryEval (
+      |                ^
+    49|         lib.isDerivation v && ourLib.forSystem pkgs.stdenv.hostPlatform.system v
+
+… in the left operand of the AND (&&) operator
+  at ./default.nix:49:28:
+    48|       result = builtins.tryEval (
+    49|         lib.isDerivation v && ourLib.forSystem pkgs.stdenv.hostPlatform.system v
+      |                            ^
+    50|       );
+
+… from call site
+  at ./default.nix:49:9:
+    48|       result = builtins.tryEval (
+    49|         lib.isDerivation v && ourLib.forSystem pkgs.stdenv.hostPlatform.system v
+      |         ^
+    50|       );
+
+… while calling 'isDerivation'
+  at <nixpkgs> + /lib/attrsets.nix:1414:18:
+  1413|   */
+  1414|   isDerivation = value: value.type or null == "derivation";
+      |                  ^
+  1415|
+
+… while evaluating the attribute 'irori'
+  at ./default.nix:73:5:
+    72|     odysseus = callPackage ./pkgs/odysseus;
+    73|     irori = callPackage ./pkgs/irori;
+      |     ^
+    74|     pre-commit = callPackage ./pkgs/pre-commit;
+
+… from call site
+  at ./default.nix:73:13:
+    72|     odysseus = callPackage ./pkgs/odysseus;
+    73|     irori = callPackage ./pkgs/irori;
+      |             ^
+    74|     pre-commit = callPackage ./pkgs/pre-commit;
+
+… while calling 'callPackage'
+  at ./default.nix:24:5:
+    23|   callPackage =
+    24|     ep:
+      |     ^
+    25|     pkgs.newScope { lib = lib'; } ep {
+
+… from call site
+  at ./default.nix:25:5:
+    24|     ep:
+    25|     pkgs.newScope { lib = lib'; } ep {
+      |     ^
+    26|       lib = lib';
+
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/customisation.nix:312:19:
+   311|     in
+   312|     autoArgs: fn: args:
+      |                   ^
+   313|     let
+
+… while calling a functor (an attribute set with a '__functor' attribute)
+  at <nixpkgs> + /lib/customisation.nix:327:7:
+   326|     if unpassedArgs == { } || all (value: value) (attrValues unpassedArgs) then
+   327|       makeOverridable f allArgs
+      |       ^
+   328|     else
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:157:9:
+   156|       mirrorArgs = g: {
+   157|         __functor = self: g;
+      |         ^
+   158|         __functionArgs = fArgs;
+
+… while calling 'f''
+  at <nixpkgs> + /lib/customisation.nix:162:9:
+   161|       f' =
+   162|         origArgs:
+      |         ^
+   163|         let
+
+… while evaluating a branch condition
+  at <nixpkgs> + /lib/customisation.nix:178:9:
+   177|         in
+   178|         if isAttrs result then
+      |         ^
+   179|           result
+
+… while calling the 'isAttrs' builtin
+  at <nixpkgs> + /lib/customisation.nix:178:12:
+   177|         in
+   178|         if isAttrs result then
+      |            ^
+   179|           result
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:164:20:
+   163|         let
+   164|           result = f origArgs;
+      |                    ^
+   165|
+
+… while calling anonymous lambda
+  at ./pkgs/irori/default.nix:6:1:
+     5| # input is a new nightly. Linux-only; Darwin stays on the Homebrew cask.
+     6| {
+      | ^
+     7|   callPackage,
+
+… from call site
+  at ./pkgs/irori/default.nix:24:1:
+    23| in
+    24| callPackage ./derivation.nix {
+      | ^
+    25|   lib = lib';
+
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/customisation.nix:312:19:
+   311|     in
+   312|     autoArgs: fn: args:
+      |                   ^
+   313|     let
+
+… while calling the 'abort' builtin
+  at <nixpkgs> + /lib/customisation.nix:334:7:
+   333|       # which is especially relevant with allowAliases = false
+   334|       abort (makeErrorMessage autoArgs fn args fargs unpassedArgs);
+      |       ^
+   335|
+
+error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "rust-bin" at ./pkgs/irori/derivation.nix:11'
