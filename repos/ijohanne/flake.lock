@@ -17,6 +17,22 @@
         "type": "github"
       }
     },
+    "discord-ai-bot": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796585965,
+        "narHash": "sha256-SWF/CepKiFc+fJGukE120PUfesKSjle8WuVOhDw5ZuQ=",
+        "owner": "ijohanne",
+        "repo": "discord_openai_bot",
+        "rev": "c81f739f88fd400655f13519cbfe35e455a9f510",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ijohanne",
+        "repo": "discord_openai_bot",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -660,6 +676,7 @@
     "root": {
       "inputs": {
         "agent-skills-cli": "agent-skills-cli",
+        "discord-ai-bot": "discord-ai-bot",
         "hexokinase": "hexokinase",
         "hrafnsyn": "hrafnsyn",
         "hue_exporter": "hue_exporter",
