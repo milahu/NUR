@@ -15,17 +15,18 @@
   pkg-config,
   dbus,
   makeWrapper,
-  nix-update-script,
+  makeDesktopItem,
+  copyDesktopItems,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "eidos-lite";
-  version = "0.34.0";
+  version = "0.42.0";
 
   src = fetchFromGitHub {
     owner = "mayneyao";
     repo = "eidos";
     tag = "lite-v${finalAttrs.version}";
-    hash = "sha256-KvS7rIqXfNPAMowuoM7iUvlctHD1Pr5VcGmCqry5OEg=";
+    hash = "sha256-hogTjOL11/AAY60mJ0ZI+yXKNaBx7pulU/+KkjdJz6Q="; # keep your current value
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -33,21 +34,19 @@ stdenv.mkDerivation (finalAttrs: {
       pname
       version
       src
-      patches
       ;
     pnpm = pnpm_12;
     fetcherVersion = 5;
-    hash = "sha256-pRHqLHVF4QdcgulOoeqPb/4cG9NbVTyIzy2o12biVZY=";
+    hash = "sha256-+TyT0lCXrcMV+JW5rqnaCauzvX0wCMKdbQDBHdchiiA=";
   };
-
-  patches = [ ./fix-lockfile.patch ];
 
   cargoDeps = rustPlatform.importCargoLock {
     # Keep in sync with the source; NUR's restricted eval cannot read fetched files.
     lockFile = ./Cargo.lock;
     outputHashes = {
-      "graft-0.16.1" = "sha256-s2p/myqmqh5go6TGevxBTXUFCjqmo9eSfJZSWm3Le68=";
+      "fjall-3.1.6" = "sha256-m8oS0sduhyvr0JQaB9dCvlcFG1BtZrO9m+0+kUstzeA=";
       "opendal-0.55.0" = "sha256-rMwbc1zv4vgpBeJL4dgpYJW3o4rSiCKxr7BWWd5P90U=";
+      "sqlite3ext-sys-0.0.1" = "sha256-jNsS0DwMSjC5kJRJoSv8mzaqj2YUy47wlR//1NDHth8=";
     };
   };
 
@@ -62,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
     rustPlatform.bindgenHook
     pkg-config
     autoPatchelfHook
+    copyDesktopItems
   ];
 
   buildInputs = [
@@ -108,18 +108,35 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p $out/share/eidos-lite $out/bin
     cp -r apps/eidos-lite-desktop/dist-app/*-unpacked/resources/* $out/share/eidos-lite/
 
+    # koffi ships a musl build that can never load on glibc; drop it so
+    # autoPatchelfHook doesn't fail on libc.musl-*.so.1
+    find $out/share/eidos-lite -type d -name 'musl_*' -prune -exec rm -rf {} +
+
+    install -Dm644 apps/eidos-lite-desktop/assets/icons/512x512.png \
+          $out/share/icons/hicolor/512x512/apps/eidos-lite.png
+
     makeWrapper ${electron}/bin/electron $out/bin/eidos-lite \
       --add-flags "$out/share/eidos-lite/app.asar"
 
     runHook postInstall
   '';
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--version-regex"
-      "^lite-v(\\d+\\.\\d+\\.\\d+)$"
-    ];
-  };
+  desktopItems = [
+    (makeDesktopItem {
+      name = "eidos-lite";
+      desktopName = "Eidos Lite";
+      comment = finalAttrs.meta.description;
+      exec = "eidos-lite %U";
+      icon = "eidos-lite";
+      categories = [
+        "Office"
+        "Utility"
+      ];
+      startupWMClass = "Eidos Lite";
+    })
+  ];
+
+  passthru.updateScript = ./update.sh;
 
   meta = {
     description = "A single-file relational spreadsheet for you and your agent";
