@@ -1,19 +1,19 @@
 {
 "name":"epicrazzmatazz",
-"fetch_time":1.289,
-"eval_time":1.029,
+"fetch_time":1.035,
+"eval_time":0.914,
 "source":{
 "url":"https://codeberg.org/epicrazzmatazz/nurpkgs",
-"rev":"f8db8babb8318da9c720859de42142217c952174",
-"sha256":"1lgyfnbd8vlk3gy3dxz43255k3q6xrnayccpipmkj25q0rmg65az",
+"rev":"2b86584c91fb8b74081a6468cea89875a6fbd8ff",
+"sha256":"0fxhfnb41k7gqasp7fxz3i4abid9shd8kw1x2pf5y6f7igj1ywq9",
 "date":null
 },
-"source_storepath":"/nix/store/yicvk1dppd1hg0q4piaivhc6iiq4b5bj-nurpkgs",
-"nixpkgs_storepath":"/nix/store/pnaxjrf9985fmjbb70w7b3x5m4xx6rls-source",
-"nur_combined_rev":"afe666d531073e52a6d234eee7b7a8ec5d040445",
+"source_storepath":"/nix/store/lrcxa3qf6rfdj2jgs5z7f0zn8qpbhll1-nurpkgs",
+"nixpkgs_storepath":"/nix/store/bqfdwipzk3c80vmnxk1mr8q861gim7ds-source",
+"nur_combined_rev":"3be2c37ba047395bd2367e1469b2de3c6f4ca3e3",
 "packages":{
 "libcimbar":{
-"drvPath":"/nix/store/s628jhd035sbmkv080kqw2qikb35gifr-libcimbar-0.6.9.drv",
+"drvPath":"/nix/store/pwbgg3niqywpapvssamw5nrng2r5jfpx-libcimbar-0.6.9.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -85,7 +85,7 @@
 "version":"0.6.9"
 },
 "ruroco":{
-"drvPath":"/nix/store/94i79knnixhs5wqqpkvn42wdq8z2dmsh-ruroco-0.14.2.drv",
+"drvPath":"/nix/store/w94xigzkn7m7rag4jxrak7423d4xmlxm-ruroco-0.14.2.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -100,6 +100,8 @@
 }
 ],
 "broken":false,
+"description":"Remote command execution with UDP packets",
+"homepage":"https://beac0n.github.io/ruroco/",
 "identifiers":{
 "cpeParts":{
 "edition":"*",
@@ -130,6 +132,16 @@
 }
 },
 "insecure":false,
+"license":{
+"deprecated":false,
+"free":true,
+"fullName":"MIT License",
+"licenseType":"simple",
+"redistributable":true,
+"shortName":"mit",
+"spdxId":"MIT",
+"url":"https://spdx.org/licenses/MIT.html"
+},
 "maintainers":[],
 "name":"ruroco-0.14.2",
 "nonTeamMaintainers":[],
@@ -176,8 +188,13 @@
 "x86_64-redox",
 "wasm32-wasip1"
 ],
-"position":"./pkgs/ruroco/default.nix:13",
-"problems":{},
+"position":"./pkgs/ruroco/default.nix:63",
+"problems":{
+"maintainerless":{
+"kind":"maintainerless",
+"message":"This package has no declared maintainer, i.e. an empty `meta.maintainers` and `meta.teams` attribute."
+}
+},
 "unfree":false,
 "unsupported":false
 },
@@ -191,7 +208,7 @@
 "version":"0.14.2"
 },
 "toml-schema-rust":{
-"drvPath":"/nix/store/qgwskz6gypkvdjncfy88bkh6d5rh35a9-toml-schema-rust-1.0.0-rc.2.drv",
+"drvPath":"/nix/store/l4i3h06pkfhyvrig4padkwswlc9jmc54-toml-schema-rust-1.0.0-rc.2.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -206,6 +223,8 @@
 }
 ],
 "broken":false,
+"description":"TOML-schema validator for TOML files (rust implementation)",
+"homepage":"https://tomlschema.org/",
 "identifiers":{
 "cpeParts":{
 "edition":"*",
@@ -236,6 +255,16 @@
 }
 },
 "insecure":false,
+"license":{
+"deprecated":false,
+"free":true,
+"fullName":"MIT License",
+"licenseType":"simple",
+"redistributable":true,
+"shortName":"mit",
+"spdxId":"MIT",
+"url":"https://spdx.org/licenses/MIT.html"
+},
 "maintainers":[],
 "name":"toml-schema-rust-1.0.0-rc.2",
 "nonTeamMaintainers":[],
@@ -282,8 +311,13 @@
 "x86_64-redox",
 "wasm32-wasip1"
 ],
-"position":"./pkgs/toml-schema-rust/default.nix:7",
-"problems":{},
+"position":"./pkgs/toml-schema-rust/default.nix:19",
+"problems":{
+"maintainerless":{
+"kind":"maintainerless",
+"message":"This package has no declared maintainer, i.e. an empty `meta.maintainers` and `meta.teams` attribute."
+}
+},
 "unfree":false,
 "unsupported":false
 },
