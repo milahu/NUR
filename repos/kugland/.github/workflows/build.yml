@@ -10,6 +10,7 @@ on:
 jobs:
   tests:
     strategy:
+      fail-fast: false
       matrix:
         nurRepo:
           - kugland
@@ -18,7 +19,7 @@ jobs:
         nixPath:
           - nixpkgs=channel:nixos-unstable
           - nixpkgs=channel:nixpkgs-unstable
-          - nixpkgs=channel:nixos-24.05
+          - nixpkgs=channel:nixos-26.11
     runs-on: ubuntu-latest
     steps:
     - name: Checkout repository
@@ -33,7 +34,7 @@ jobs:
     - name: Show nixpkgs version
       run: nix-instantiate --eval -E '(import <nixpkgs> {}).lib.version'
     - name: Setup cachix
-      uses: cachix/cachix-action@v17
+      uses: cachix/cachix-action@v18
       if: ${{ matrix.cachixName != '<YOUR_CACHIX_NAME>' }}
       with:
         name: ${{ matrix.cachixName }}
