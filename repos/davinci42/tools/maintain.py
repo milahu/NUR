@@ -42,7 +42,7 @@ def run(
 
 
 def packages(root: Path) -> list[str]:
-    expr = 'let pkgs = (builtins.getFlake (toString ./.)).inputs.nixpkgs.legacyPackages.${builtins.currentSystem}; packages = builtins.removeAttrs (import ./. { inherit pkgs; }) ["nixosModules" "darwinModules"]; in builtins.attrNames (pkgs.lib.filterAttrs (_: pkgs.lib.meta.availableOn { inherit (pkgs.stdenv.hostPlatform) system; }) packages)'
+    expr = 'let pkgs = (builtins.getFlake (toString ./.)).inputs.nixpkgs.legacyPackages.${builtins.currentSystem}; packages = builtins.removeAttrs (import ./. { inherit pkgs; }) ["nixosModules" "darwinModules" "homeManagerModules"]; in builtins.attrNames (pkgs.lib.filterAttrs (_: pkgs.lib.meta.availableOn { inherit (pkgs.stdenv.hostPlatform) system; }) packages)'
     return json.loads(
         run(root, ["nix", "eval", "--impure", "--json", "--expr", expr], capture=True)
     )
@@ -84,23 +84,6 @@ def execute_update(
     if not command:
         raise ValueError("Empty updateScript")
     env = os.environ | info["env"]
-    upstream = info.get("upstream")
-    if not target and not info.get("snapshot") and isinstance(upstream, str):
-        target = run(
-            root,
-            [
-                "gh",
-                "release",
-                "view",
-                "--repo",
-                upstream,
-                "--json",
-                "tagName",
-                "--jq",
-                ".tagName",
-            ],
-            capture=True,
-        ).removeprefix("v")
     is_nix_update = Path(command[0]).name == "nix-update"
     if target:
         env["NUR_TARGET_VERSION"] = target
