@@ -78,6 +78,27 @@ let
     }
   );
 
+  crossLazyFixture = self.libs.mkFlake (
+    _system: fixturePkgs: {
+      packages = {
+        # abort can't be caught by tryEval, so evaluating a cross variant fails the check
+        native-only =
+          if
+            fixturePkgs.lib.systems.equals fixturePkgs.stdenv.buildPlatform fixturePkgs.stdenv.hostPlatform
+          then
+            fixturePkgs.hello
+          else
+            abort "cross package was evaluated";
+        linux-only = fixturePkgs.hello.overrideAttrs (old: {
+          meta = (old.meta or { }) // {
+            platforms = fixturePkgs.lib.platforms.linux;
+          };
+        });
+      };
+    }
+  );
+  crossLazy = crossLazyFixture.packages.x86_64-linux;
+
   devShellsFixture = self.libs.mkFlake (
     _system: fixturePkgs: {
       devShells = {
@@ -89,6 +110,17 @@ let
     }
   );
   devShells = devShellsFixture.devShells.x86_64-linux;
+
+  globalAttrsFixture = self.libs.mkFlake (
+    _system: _fixturePkgs: {
+      darwinConfigurations.mac = { };
+      darwinModules.darwin = { };
+      homeConfigurations.home = { };
+      homeModules.module = { };
+      nixosConfigurations.laptop = { };
+    }
+  );
+
   nativeDarwinPackages = fixture.packages.aarch64-darwin;
   target = "arm64-apple-darwin";
 
@@ -184,6 +216,38 @@ pkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
     assert !inventory.package_skipped.isFlakeCheck;
     assert !packageChecksDisabledFixture ? checks;
     pkgs.runCommand "mkFlake-package-checks" { } ''
+      touch $out
+    '';
+
+  global-attrs =
+    assert builtins.attrNames globalAttrsFixture.darwinConfigurations == [ "mac" ];
+    assert builtins.attrNames globalAttrsFixture.darwinModules == [ "darwin" ];
+    assert builtins.attrNames globalAttrsFixture.homeConfigurations == [ "home" ];
+    assert builtins.attrNames globalAttrsFixture.homeModules == [ "module" ];
+    assert builtins.attrNames globalAttrsFixture.nixosConfigurations == [ "laptop" ];
+    pkgs.runCommand "mkFlake-global-attrs" { } ''
+      touch $out
+    '';
+
+  # Reading a package must not evaluate its cross variants
+  cross-lazy =
+    assert crossLazy.native-only.drvPath == crossLazyFixture.nixpkgs.x86_64-linux.hello.drvPath;
+    assert crossLazy.native-only ? x86_64-unknown-linux-musl;
+    assert crossLazy.native-only ? arm64-apple-darwin;
+    pkgs.runCommand "mkFlake-cross-lazy" { } ''
+      touch $out
+    '';
+
+  cross-unavailable =
+    let
+      inventory =
+        (self.schemas.packages.inventory crossLazyFixture.packages).children.x86_64-linux.children;
+    in
+    assert crossLazy.linux-only.x86_64-w64-mingw32 == null;
+    assert crossLazy.linux-only.aarch64-unknown-linux-gnu != null;
+    assert !inventory.linux-only.children ? x86_64-w64-mingw32;
+    assert inventory.linux-only.children ? aarch64-unknown-linux-gnu;
+    pkgs.runCommand "mkFlake-cross-unavailable" { } ''
       touch $out
     '';
 

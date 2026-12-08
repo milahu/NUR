@@ -21,6 +21,10 @@ let
 
   # Flake output attributes that are not per-system
   globalAttrs = [
+    "darwinConfigurations"
+    "darwinModules"
+    "homeConfigurations"
+    "homeModules"
     "hydraJobs"
     "libs"
     "nixosConfigurations"
@@ -123,6 +127,16 @@ let
       config = nixpkgsConfig // lib.optionalAttrs isLinuxToDarwin darwinCross.config;
     };
 
+  # Made once here rather than in each call, so flakes that are built with the same
+  # mkFlake, like flakes that follow the same trevpkgs, share their package sets
+  nativePackageSets = lib.genAttrs systems mkPackages;
+  crossPackageSets = lib.genAttrs systems (
+    system:
+    builtins.listToAttrs (
+      map (platform: lib.nameValuePair platform.config (mkCrossPackages system platform)) platforms
+    )
+  );
+
   # fixes the mainProgram attribute for windows packages
   fixWindows =
     package:
@@ -212,7 +226,8 @@ eachSystemOp (
   f: attrs: system:
 
   let
-    packages = mkPackages system;
+    # builtins.currentSystem can be added with --impure, and isn't in systems
+    packages = nativePackageSets.${system} or (mkPackages system);
     userFlake = f system packages;
     flake = {
       inherit schemas;
@@ -238,7 +253,7 @@ eachSystemOp (
         }
       else
         let
-          packages = mkCrossPackages system platform;
+          packages = crossPackageSets.${system}.${platform.config} or (mkCrossPackages system platform);
         in
         {
           inherit packages platform;
@@ -286,33 +301,35 @@ eachSystemOp (
             name: package:
             package.overrideAttrs (
               _: prev: {
+                # Keep the platform names static and leave unavailable platforms as null.
+                # mkDerivation merges passthru into the package, so filtering out the nulls
+                # would make reading any attribute of the package evaluate nixpkgs for
+                # every cross platform
                 passthru =
                   (prev.passthru or { })
                   // builtins.listToAttrs (
-                    builtins.filter (pv: pv.value != null) (
-                      map (cross: {
-                        name = cross.platform.config;
-                        value =
-                          let
-                            crossPackage = builtins.tryEval cross.flake.${key}.${name};
-                            available =
-                              if crossPackage.success then
-                                builtins.tryEval (lib.meta.availableOn cross.platform crossPackage.value)
-                              else
-                                {
-                                  success = true;
-                                  value = false;
-                                };
-                          in
-                          if available.success then
-                            if available.value then
-                              tryEval (darwinCross.fixPackage cross.packages (fixWindows (fixStatic crossPackage.value)))
+                    map (cross: {
+                      name = cross.platform.config;
+                      value =
+                        let
+                          crossPackage = builtins.tryEval cross.flake.${key}.${name};
+                          available =
+                            if crossPackage.success then
+                              builtins.tryEval (lib.meta.availableOn cross.platform crossPackage.value)
                             else
-                              null
+                              {
+                                success = true;
+                                value = false;
+                              };
+                        in
+                        if available.success then
+                          if available.value then
+                            tryEval (darwinCross.fixPackage cross.packages (fixWindows (fixStatic crossPackage.value)))
                           else
-                            builtins.warn "Failed to evaluate availability of ${key}.${name} for ${cross.platform.config}" null;
-                      }) crosses
-                    )
+                            null
+                        else
+                          builtins.warn "Failed to evaluate availability of ${key}.${name} for ${cross.platform.config}" null;
+                    }) crosses
                   );
               }
             )
