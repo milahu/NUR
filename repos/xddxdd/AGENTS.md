@@ -51,7 +51,9 @@
 - **nixpkgs 的 `fuse` 别名可能已指向 FUSE 3**：旧程序使用 FUSE 2 的头文件、`-lfuse` 与 API 26 时，不能只改 include 路径来修复 `fuse.h` 缺失。先确认锁定输入中 `fuse` 的实际指向；迁移到 `fuse3` 时用 `pkg-config` 获取编译/链接参数，同时适配高层回调签名与低层 session 生命周期（nullfs 实例）。完整构建与 `--help` 不证明挂载行为等价，挂载测试需在隔离环境中执行。
 - **生成式 lockfile 的更新闸门必须同时检查锁文件版本**：只比较 registry 最新版本与派生版本，会让已推进 version/src、但 lockfile 仍旧的部分更新永久被跳过。退出前同时核对 lockfile 顶层版本；重生成后实际构建依赖 FOD，再完整构建包，避免把离线安装的 `ENOTCACHED` 当作缓存权限问题（pi-web 0.13.0 的锁文件仍为 0.12.2 实例）。
 - **使用顶层 Xorg 包**：Xorg 相关的库和工具现在可以直接作为顶层包引用，不要使用 `xorg.` 前缀。例如使用 `libX11` 而不是 `xorg.libX11`，使用 `xcbutilimage` 而不是 `xorg.xcbutilimage`
+- **不要使用被重命名的 nixpkgs 别名**：别名（如 `wxGTK32` → `wxwidgets_3_2`、`mingw32` → `mingw-msvcrt-i686`）通过 `warnAlias`/`warnOnInstantiate` 在求值时打印 `evaluation warning`，即便能构建也应换成新名字。检查方式：对 `packages`/`packagesWithCuda`/`hydraPackages`/`checks`/`devShells` 逐个取 `drvPath` 并看 stderr——`attrNames` 不会触发推导求值，光列名字看不到警告
 - **不要使用已弃用的 `system` 属性**：在 NixOS 26.05+ 中，`pkgs.system` 已被弃用，访问时会触发 `evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'`。获取当前系统平台时应使用 `stdenv.hostPlatform.system`（或 `final.stdenv.hostPlatform.system`、`prev.stdenv.hostPlatform.system`）。特别注意 `callPackage` 会从 pkgs 作用域自动注入参数，因此辅助函数若声明了 `{ system, ... }` 参数，实际会访问到已弃用的 `pkgs.system`，应改为声明 `{ stdenv, ... }` 并在函数内部用 `let system = stdenv.hostPlatform.system; in` 派生
+- **消费只提供部分系统的 flake 输入时先用 `builtins.hasAttr` 守卫**：`inputs.nix-cachyos-kernel` 的 `legacyPackages` 只有 `x86_64-linux`，其 `overlays.pinned` 会读 `legacyPackages.${system}`，在 aarch64 上求值直接报 `error: attribute 'aarch64-linux' missing`，把 `packages.aarch64-linux`/`packagesWithCuda.aarch64-linux`/`hydraPackages.aarch64-linux` 全部打红。消费处先判断 `builtins.hasAttr pkgs.stdenv.hostPlatform.system <input>.legacyPackages`，不支持的架构返回 `{ }` 降级；守卫之后不能再写 `kernels."<固定名>"` 这类直接取属性，改成 `lib.filterAttrs` 过滤（否则照样报 attribute missing）。实例：`pkgs/lantian-linux-cachyos/default.nix`
 - **扁平打包的二进制压缩包**：当上游 tarball 不包含单一顶层目录（直接在 `./` 下展开文件）时，stdenv 默认 `unpackPhase` 会报 `unpacker produced multiple directories`。此时需设置 `sourceRoot = "."`，让构建在解压根目录进行。但要注意：设置 **`sourceRoot = "."` 后源码根目录就是 `$NIX_BUILD_TOP`，stdenv 每个 phase 开始时的 `dumpVars()` 调试文件 `env-vars`（内含 `NIX_CC`/完整 `PATH` 等）会落在源码根目录，被 `cp -r *` 一并拷进产物，把 `stdenv.cc` 拉进运行时闭包——对设置了 `disallowedRequisites = [ stdenv.cc ]` 的下游包装（如 nixpkgs `wrapFirefox`）会直接报 `output ... is not allowed to refer to gcc-wrapper`。修复：在包里设置 `noDumpEnvVars = true;`（官方 stdenv 开关），而不是在 installPhase 里删文件。实测于 `invisible-firefox-unwrapped-bin`（源码见上文 firefox_antidetect_patch 条目）
 - **上游源码归档不再包含可构建源码时**：若 release 仍提供按平台构建的二进制归档，不要继续对缺失源码的 GitHub source tarball 使用语言构建器（例如 `buildGoModule`）；改用 `fetchurl` 获取 release asset，按 `stdenv.hostPlatform.system` 选择对应文件和哈希，并在 `meta.platforms` 中明确列出支持的平台。若所有平台共用同一内容哈希，可通过标准 `nix-update-script` 更新；若每个平台的 release asset 内容和哈希不同，则需用自定义 `update.sh` 更新版本并逐个平台重算哈希，避免只更新 CI 当前平台的哈希。
 - **structuredAttrs 下修改 patches 列表**：当 `structuredAttrs is enabled` 时，不能在 `prePatch` 中通过修改 `patches` 变量来过滤补丁（`concatTo` 无法正确解析被修改后的字符串变量）。应改为完全覆盖 `patchPhase`，在其中用 `concatTo patchesArray patches` 读取补丁列表后自行过滤和应用。
@@ -160,9 +162,10 @@
 
 ### structuredAttrs 约定
 
-本仓库所有包统一设置 `__structuredAttrs = true;` 和 `strictDeps = true;`。新增包必须带上这两个属性，并遵守：
+本仓库所有包统一设置 `__structuredAttrs = true;` 和 `strictDeps = true;`（Python 包除外，见下条）。新增包必须带上这两个属性，并遵守：
 
 - **位置**：放在推导 `pname`/`version`/`src` 身份块之后（有 `src` 放 `src` 之后；`inherit` 形式同理；都没有时放在 override/包裹的属性集开头）。
+- **走 `buildPythonPackage` / `buildPythonApplication` 的包不要再写这两个属性**：nixpkgs 的 `mk-python-derivation`（`pkgs/development/interpreters/python/mk-python-derivation.nix`）已经默认开启，派生里显式设置会触发 `evaluation warning: Explicitly setting ... for Python package ... is redundant`。这类包删掉两行即可，其余规则照旧；用 `stdenv.mkDerivation` 包装 Python 运行时环境的包（如 cockpy）不属于此类，仍照常设置。
 - **自定义环境变量必须放 `env`**：`__structuredAttrs` 打开后，顶层的非特殊属性只进入 `__json`（仅 builder 能读），不再作为进程环境变量导出——setup.sh 只导出 `env = { ... }` 中的项。需要被构建工具/子进程以 `$VAR` 形式读到的东西（如内核模块的 `KSRC`、`INSTALL_MOD_PATH`、`CPPFLAGS`，Rust 的 `PROTOC`、Go 的 `GOWORK`）必须写成 `env.X = ...`。
 - **flags 变量在 structuredAttrs 下是 bash 数组**：`makeFlags` 等以 JSON 数组桥接为 bash 数组，`preBuild` 里不能再写 `makeFlags="$makeFlags ..."` 字符串拼接（拼接后整体变成单个变量赋值、`-C` 被吞进去），应写 `makeFlagsArray+=("-C" "${...}" "M=$(pwd)")`；数组桥接的 list 属性（makeFlags、makeWrapperArgs 等）可直接消费。
 - **writeShellApplication / writeTextFile 的属性放 `derivationArgs`**：这两个 builder 的参数签名是strict的，直接传 `__structuredAttrs` 会报 unexpected argument，须写 `derivationArgs.__structuredAttrs = true;`。
@@ -243,6 +246,7 @@ appimageTools.wrapType2 {
 - **普通 GitHub release/tag**：直接 `nix-update-script { }`；v 前缀 tag（如 tag 为 `v1.2.0`、version 为 `1.2.0`）会被 nix-update 自动识别处理，无需额外参数
 - **release 全是 beta/prerelease 的仓库**（如 axonhub，tag 全为 `v1.0.0-betaN`）：nix-update 默认 STABLE 偏好会拒绝更新，需 `nix-update-script { extraArgs = [ "--version" "unstable" ]; }`
 - **GitHub releases 混入无关 tag 的仓库**（如 browseros，releases 里混着 `agent-server/v0.0.147`、`ext-*` 等扩展 tag）：加 `--version-regex` 过滤，如 `nix-update-script { extraArgs = [ "--version-regex" "^v([0-9.]+)$" ]; }`；nix-update 默认 regex 是 `(.*)`（整 tag 作为版本号）。**注意 atom feed 只列出最近约 10 个 release**：若无关 tag 频繁发布、把 feed 占满导致没有任何条目匹配 version-regex，nix-update 会直接抛 `VersionError: No version matched the regex` 使整个 CI 失败（而不是当作无更新跳过）——此时 regex 无法修复，必须改用自定义 `update.sh`：用 `git ls-remote --tags <url>` 获取完整 tag 列表，`sed -n 's#.*refs/tags/v\([0-9.]*\)$#\1#p'` 过滤（行尾锚定可自动排除 `^{}` peeled 引用），`sort -V | tail -1` 取最新，与 `$UPDATE_NIX_OLD_VERSION` 相等则 `exit 0`，否则 `nix-update "$UPDATE_NIX_ATTR_PATH" --version "$NEW_VERSION"`（参考 `pkgs/uncategorized/browseros/update.sh`）。注意验证时必须直接执行脚本（`bash -c /nix/store/...-update.sh`，与 CI 运行器一致）让 nix-shell shebang 生效，`bash script.sh` 会绕过 shebang 导致找不到 nix-update
+- **tag 带非 `v` 前缀的仓库必须显式给 `--version-regex`**（如 glauth 的 tag 全是 `GLAuth-v2.5.5`）：nix-update 1.17 起默认 regex `(.*)` 把整条 tag 当版本号写进 `version = "..."`，而包里的 `tag = "GLAuth-v${finalAttrs.version}"` 会再拼一次，得到 `GLAuth-vGLAuth-v2.5.5`、源码 404，`version` 已被改写而 hash 拉不到，整包每晚失败（nix-update 1.16 会把前缀剥掉，本地旧 nix-update 复现不出来，必须按 CI 的版本判断）。修法是 `--version-regex "^(?:GLAuth-)?v([0-9.]+)$"`，第 1 组为纯版本号。大写 `V` 前缀同样不受默认剥除（igsc 的 tag 全为 `V1.4.2`、包里写 `tag = "V${finalAttrs.version}"`，默认 regex 会写出 `VV1.4.2` 而 404），修法是 `--version-regex "^V([0-9.]+)$"`。凡是 tag 模板里写了版本之外前缀（含大小写变体的 `v`）的包都该检查这一项
 - **不稳定包（`<tag>-unstable-<日期>` / `0-unstable-<日期>` 版本格式，跟踪 git HEAD）**：一律使用 nixpkgs `unstableGitUpdater`，不再用 `nix-update-script --version branch`：
 
   ```nix
@@ -298,7 +302,9 @@ appimageTools.wrapType2 {
 
 #### 允许失败清单
 
-`tools/auto-update-allowed-failures.txt` 每行一个包名（`pkgs/` 下的目录名，standalone 脚本取脚本所在目录、passthru 包取 attrPath 最后一段）。命中的失败只打印 `Allowed failures:`，不再让整轮更新失败。因为提交步骤是 `if: success()`（更新步骤失败就不提交，避免把半成品推上 master），某一个长期无法更新的包不豁免就会让整轮永不提交。条目旁必须写清失效原因和恢复条件，修好后立刻删除——被豁免的失败平时看不见。当前条目：5 个 unigine 包（benchmark.unigine.com 改成 JS SPA，页面与 bundle 里都不再有 `.run` 下载链接）。
+`tools/auto-update-allowed-failures.txt` 每行一个包名（`pkgs/` 下的目录名，standalone 脚本取脚本所在目录、passthru 包取 attrPath 最后一段）。命中的失败只打印 `Allowed failures:`，不再让整轮更新变红。workflow 的提交步骤现在是 `if: always()`：单个包失败不再阻塞其它包的提交与推送，工作流本身仍在最后以失败退出；失败包的半成品由更新器就地 `git checkout` 掉（见下条），所以提交里只有干净的更新。允许清单的作用退化为「让整轮结果变绿、失败只在日志里留痕」，长期无法更新的包仍应登记，条目旁写清失效原因和恢复条件，修好后立刻删除——被豁免的失败平时看不见。当前条目：5 个 unigine 包（benchmark.unigine.com 改成 JS SPA，页面与 bundle 里都不再有 `.run` 下载链接）。
+
+失败包的部分写入必须丢弃：`nix-update` 与自定义 `update.sh` 先写 `version`/`src hash` 再拉哈希，失败时文件里留着半截 pin；若直接提交会把它推到 master。`helpers/update.nix` 为每个包算出仓库相对目录（`meta.position` 去掉 `/pkgs/` 之前的前缀与文件名），失败后 `git checkout -- <dir>` 并打印 `Reverted partial update in <dir>`；`update` 命令的 find 循环对失败的 `update-standalone.*` 同样 `git checkout -- $(dirname $S)`。两者都只动失败包自己的目录，不影响并发成功的更新。
 
 ### 脚本文件命名约定
 
@@ -341,6 +347,10 @@ appimageTools.wrapType2 {
 - **使用 `sourceRoot = "source/<子目录>"`**：当 `src` 来自 `fetchFromGitHub` 而项目在子目录中时，`sourceRoot` 需加 `source/` 前缀（如 `source/frontend`）
 - **锁定 pnpm 版本**：当上游 lockfile 与最新 pnpm 版本不兼容时，通过 `pnpm = pnpm_10` 指定兼容的 pnpm 版本
 - **`pnpmConfigHook` 自动安装依赖**：该钩子在 `postConfigure` 阶段自动运行 `pnpm install --offline --frozen-lockfile`，无需手动安装
+
+### fetchNpmDeps 与 npmRoot
+
+- `fetchNpmDeps` 在派生根目录执行 `prefetch-npm-deps`，`npmConfigHook` 也直接 `pushd "$npmRoot"`；子目录项目要自己 `npmRoot = "<dir>"` 并让 `fetchNpmDeps` 的 `preBuild` 同样 `pushd ${npmRoot}`。上游可能把前端搬家（beellama-cpp 0.5.1 把 `tools/ui` 改成 `ui/apps/chat`），失败签名是 `pushd: tools/ui: No such file or directory`；先解包新 release 确认新目录与 lockfile 位置，再改 `npmRoot`，用 `prefetch-npm-deps <新 lockfile>` 算出哈希并用 `nix build .#<pkg>.npmDeps` 核实
 
 ### 多组件 pname 命名
 
