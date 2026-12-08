@@ -195,18 +195,148 @@ error:
       | ^
     25|   lib = lib';
 
+(7 duplicate frames omitted)
+
 … while calling anonymous lambda
-  at <nixpkgs> + /lib/customisation.nix:312:19:
-   311|     in
-   312|     autoArgs: fn: args:
+  at ./pkgs/irori/derivation.nix:9:1:
+     8| # `irori-sign-in` needs GTK/WebKit.
+     9| {
+      | ^
+    10|   lib,
+
+… while evaluating a branch condition
+  at ./pkgs/irori/derivation.nix:48:5:
+    47|   rustPlatform' =
+    48|     if toolchain != null then
+      |     ^
+    49|       makeRustPlatform {
+
+… from call site
+  at ./pkgs/irori/derivation.nix:46:16:
+    45|   # Guarded lookups keep eval safe on systems the overlay doesn't cover.
+    46|   toolchain = (inputs.rust-overlay.packages.${stdenv.hostPlatform.system} or { }).rust_1_95_0 or null;
+      |                ^
+    47|   rustPlatform' =
+
+… while calling anonymous lambda
+  at ./.tack/default.nix:1587:26:
+  1586|       self =
+  1587|         (mapAttrs (name: pin: loadPin { inherit name pin; }) declared)
+      |                          ^
+  1588|         // listToAttrs (
+
+… from call site
+  at ./.tack/default.nix:1587:31:
+  1586|       self =
+  1587|         (mapAttrs (name: pin: loadPin { inherit name pin; }) declared)
+      |                               ^
+  1588|         // listToAttrs (
+
+… while calling 'loadPin'
+  at ./.tack/default.nix:1495:9:
+  1494|       loadPin =
+  1495|         { name, pin }:
+      |         ^
+  1496|         let
+
+… while calling the 'deepSeq' builtin
+  at ./.tack/default.nix:1511:9:
+  1510|         in
+  1511|         builtins.deepSeq
+      |         ^
+  1512|           [
+
+… from call site
+  at ./.tack/default.nix:1531:17:
+  1530|               if pinType == "flake" then
+  1531|                 evalTopFlake {
+      |                 ^
+  1532|                   inherit
+
+… while calling 'evalTopFlake'
+  at ./.tack/default.nix:1433:9:
+  1432|       evalTopFlake =
+  1433|         {
+      |         ^
+  1434|           sourceInfo,
+
+… while calling the 'seq' builtin
+  at ./.tack/default.nix:1446:9:
+  1445|         in
+  1446|         builtins.seq omit (evalFlake {
+      |         ^
+  1447|           inherit
+
+… from call site
+  at ./.tack/default.nix:1446:28:
+  1445|         in
+  1446|         builtins.seq omit (evalFlake {
+      |                            ^
+  1447|           inherit
+
+… while calling 'evalFlake'
+  at ./.tack/default.nix:1350:9:
+  1349|       evalFlake =
+  1350|         {
+      |         ^
+  1351|           sourceInfo,
+
+… from call site
+  at ./.tack/default.nix:1398:20:
+  1397|
+  1398|           result = tackCall.report (mkFlakeResult {
+      |                    ^
+  1399|             inherit
+
+… while calling 'report'
+  at ./.tack/default.nix:1256:13:
+  1255|           report =
+  1256|             value:
+      |             ^
+  1257|             if blocked then
+
+… from call site
+  at ./.tack/default.nix:1398:37:
+  1397|
+  1398|           result = tackCall.report (mkFlakeResult {
+      |                                     ^
+  1399|             inherit
+
+… while calling 'mkFlakeResult'
+  at ./.tack/default.nix:1334:9:
+  1333|       mkFlakeResult =
+  1334|         {
+      |         ^
+  1335|           sourceInfo,
+
+… in the left operand of the update (//) operator
+  at ./.tack/default.nix:1340:9:
+  1339|         }:
+  1340|         outputs
+      |         ^
+  1341|         // sourceInfo
+
+… while calling the 'import' builtin
+  at ./.tack/default.nix:1361:17:
+  1360|         let
+  1361|           raw = import (flakeDir + "/flake.nix");
+      |                 ^
+  1362|
+
+… while realising the context of a path
+
+… while evaluating the attribute 'outPath'
+  at ./.tack/default.nix:196:9:
+   195|       tarball = url: {
+   196|         outPath = fetchTarball {
+      |         ^
+   197|           inherit url;
+
+… while calling the 'fetchTarball' builtin
+  at ./.tack/default.nix:196:19:
+   195|       tarball = url: {
+   196|         outPath = fetchTarball {
       |                   ^
-   313|     let
+   197|           inherit url;
 
-… while calling the 'abort' builtin
-  at <nixpkgs> + /lib/customisation.nix:334:7:
-   333|       # which is especially relevant with allowAliases = false
-   334|       abort (makeErrorMessage autoArgs fn args fargs unpassedArgs);
-      |       ^
-   335|
-
-error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "rust-bin" at ./pkgs/irori/derivation.nix:11'
+error: access to URI 'https://github.com/oxalica/rust-overlay/archive/3634862b2b099c01fad1fad1be7896458f22a279.tar.gz' is forbidden in restricted mode
