@@ -104,19 +104,19 @@ error:
       |                  ^
   1415|
 
-… while evaluating the attribute 'irori'
-  at ./default.nix:73:5:
-    72|     odysseus = callPackage ./pkgs/odysseus;
-    73|     irori = callPackage ./pkgs/irori;
+… while evaluating the attribute 'toyvo-neovim'
+  at ./default.nix:80:5:
+    79|     toyvo-helix = callPackage ./pkgs/toyvo-helix;
+    80|     toyvo-neovim = callPackage ./pkgs/toyvo-neovim;
       |     ^
-    74|     pre-commit = callPackage ./pkgs/pre-commit;
+    81|     # some-qt5-package = pkgs.libsForQt5.callPackage ./pkgs/some-qt5-package { };
 
 … from call site
-  at ./default.nix:73:13:
-    72|     odysseus = callPackage ./pkgs/odysseus;
-    73|     irori = callPackage ./pkgs/irori;
-      |             ^
-    74|     pre-commit = callPackage ./pkgs/pre-commit;
+  at ./default.nix:80:20:
+    79|     toyvo-helix = callPackage ./pkgs/toyvo-helix;
+    80|     toyvo-neovim = callPackage ./pkgs/toyvo-neovim;
+      |                    ^
+    81|     # some-qt5-package = pkgs.libsForQt5.callPackage ./pkgs/some-qt5-package { };
 
 … while calling 'callPackage'
   at ./default.nix:24:5:
@@ -182,41 +182,171 @@ error:
    165|
 
 … while calling anonymous lambda
-  at ./pkgs/irori/default.nix:6:1:
-     5| # input is a new nightly. Linux-only; Darwin stays on the Homebrew cask.
-     6| {
+  at ./pkgs/toyvo-neovim/default.nix:1:1:
+     1| {
       | ^
-     7|   callPackage,
+     2|   pkgs,
 
 … from call site
-  at ./pkgs/irori/default.nix:24:1:
-    23| in
-    24| callPackage ./derivation.nix {
+  at ./pkgs/toyvo-neovim/default.nix:370:1:
+   369|
+   370| ourLib.mkWrappedProgram pkgs {
       | ^
-    25|   lib = lib';
+   371|   name = "toyvo-neovim";
 
-(7 duplicate frames omitted)
+… while calling 'mkWrappedProgram'
+  at ./lib/default.nix:87:5:
+    86|     pkgs:
+    87|     {
+      |     ^
+    88|       name,
+
+… from call site
+  at ./lib/default.nix:98:5:
+    97|
+    98|     pkgs.runCommand name
+      |     ^
+    99|       {
 
 … while calling anonymous lambda
-  at ./pkgs/irori/derivation.nix:9:1:
-     8| # `irori-sign-in` needs GTK/WebKit.
-     9| {
-      | ^
-    10|   lib,
-
-… while evaluating a branch condition
-  at ./pkgs/irori/derivation.nix:48:5:
-    47|   rustPlatform' =
-    48|     if toolchain != null then
+  at <nixpkgs> + /pkgs/build-support/trivial-builders/default.nix:79:5:
+    78|     }:
+    79|     buildCommand:
       |     ^
-    49|       makeRustPlatform {
+    80|     stdenv.mkDerivation (
 
 … from call site
-  at ./pkgs/irori/derivation.nix:46:16:
-    45|   # Guarded lookups keep eval safe on systems the overlay doesn't cover.
-    46|   toolchain = (inputs.rust-overlay.packages.${stdenv.hostPlatform.system} or { }).rust_1_95_0 or null;
+  at <nixpkgs> + /pkgs/build-support/trivial-builders/default.nix:80:5:
+    79|     buildCommand:
+    80|     stdenv.mkDerivation (
+      |     ^
+    81|       finalAttrs:
+
+… while calling 'mkDerivation'
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:225:18:
+   224|   */
+   225|   mkDerivation = fnOrAttrs: makeDerivationExtensible (toFunction fnOrAttrs);
+      |                  ^
+   226|
+
+… from call site
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:225:29:
+   224|   */
+   225|   mkDerivation = fnOrAttrs: makeDerivationExtensible (toFunction fnOrAttrs);
+      |                             ^
+   226|
+
+… while calling 'makeDerivationExtensible'
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:229:5:
+   228|   makeDerivationExtensible =
+   229|     rattrs:
+      |     ^
+   230|     let
+
+… from call site
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:308:22:
+   307|
+   308|       finalPackage = mkDerivationSimple overrideAttrs args;
+      |                      ^
+   309|
+
+… while calling 'mkDerivationSimple'
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:925:5:
+   924|     # * [package attributes]: https://nixos.org/manual/nix/stable/glossary#package-attribute-set
+   925|     {
+      |     ^
+   926|
+
+… from call site
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:1015:5:
+  1014|
+  1015|     extendDerivation validity.handled (
+      |     ^
+  1016|       {
+
+… while calling 'extendDerivation'
+  at <nixpkgs> + /lib/customisation.nix:405:26:
+   404|   extendDerivation =
+   405|     condition: passthru: drv:
+      |                          ^
+   406|     let
+
+… in the left operand of the update (//) operator
+  at <nixpkgs> + /lib/customisation.nix:409:12:
+   408|         drv
+   409|         // listToAttrs (
+      |            ^
+   410|           outputsList
+
+… while calling the 'listToAttrs' builtin
+  at <nixpkgs> + /lib/customisation.nix:409:12:
+   408|         drv
+   409|         // listToAttrs (
+      |            ^
+   410|           outputsList
+
+… while calling the 'map' builtin
+  at <nixpkgs> + /lib/customisation.nix:428:21:
+   427|
+   428|       outputsList = map (outputName: {
+      |                     ^
+   429|         name = outputName;
+
+… from call site
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:1071:8:
+  1070|         passthru
+  1071|     ) (derivation (derivationArg // checkedEnv));
+      |        ^
+  1072|
+
+… in the right operand of the update (//) operator
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:1071:37:
+  1070|         passthru
+  1071|     ) (derivation (derivationArg // checkedEnv));
+      |                                     ^
+  1072|
+
+… in the condition of the assert statement
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:992:9:
+   991|           || throw "`env` must be an attribute set of environment variables. Set `env.env` or pick a more specific name.";
+   992|         assert
+      |         ^
+   993|           (overlappingArgs == { })
+
+… in the left operand of the OR (||) operator
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:994:11:
+   993|           (overlappingArgs == { })
+   994|           || throw (
+      |           ^
+   995|             let
+
+… while calling the 'intersectAttrs' builtin
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:987:29:
+   986|         let
+   987|           overlappingArgs = intersectAttrs env' derivationArg;
+      |                             ^
+   988|         in
+
+… while evaluating a branch condition
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:964:9:
+   963|       env' =
+   964|         if attrs ? meta.mainProgram then env // { NIX_MAIN_PROGRAM = attrs.meta.mainProgram; } else env;
+      |         ^
+   965|
+
+… in the left operand of the update (//) operator
+  at ./lib/default.nix:101:16:
+   100|         nativeBuildInputs = [ pkgs.makeWrapper ];
+   101|         meta = package.meta // {
       |                ^
-    47|   rustPlatform' =
+   102|           description = "${package.meta.description or binaryName} with bundled configuration";
+
+… from call site
+  at ./pkgs/toyvo-neovim/default.nix:49:15:
+    48|   );
+    49|   nvfConfig = inputs.nvf.lib.neovimConfiguration {
+      |               ^
+    50|     pkgs = nightlyPkgs;
 
 … while calling anonymous lambda
   at ./.tack/default.nix:1587:26:
@@ -339,4 +469,4 @@ error:
       |                   ^
    197|           inherit url;
 
-error: access to URI 'https://github.com/oxalica/rust-overlay/archive/3634862b2b099c01fad1fad1be7896458f22a279.tar.gz' is forbidden in restricted mode
+error: access to URI 'https://github.com/NotAShelf/nvf/archive/9dc5dde27c3b41162f0762d6ad216e611c323379.tar.gz' is forbidden in restricted mode

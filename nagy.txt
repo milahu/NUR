@@ -634,19 +634,19 @@ error:
    347|
 
 … while calling the 'import' builtin
-  at ./modules/emacs.nix:311:8:
-   310|     nixpkgs.overlays = lib.mkIf cfg.useEmacsOverlay [
-   311|       (import (
+  at ./modules/emacs.nix:319:8:
+   318|     nixpkgs.overlays = lib.mkIf cfg.useEmacsOverlay [
+   319|       (import (
       |        ^
-   312|         flakes.emacs-overlay or (builtins.fetchTarball {
+   320|         flakes.emacs-overlay or (builtins.fetchTarball {
 
 … while realising the context of a path
 
 … while calling the 'fetchTarball' builtin
-  at ./modules/emacs.nix:312:34:
-   311|       (import (
-   312|         flakes.emacs-overlay or (builtins.fetchTarball {
+  at ./modules/emacs.nix:320:34:
+   319|       (import (
+   320|         flakes.emacs-overlay or (builtins.fetchTarball {
       |                                  ^
-   313|           # updated 2026-11-14
+   321|           # updated 2026-11-30
 
-error: access to URI 'https://github.com/nix-community/emacs-overlay/archive/f66d69338c96b2579c462574a1f02691afbc10ec.tar.gz' is forbidden in restricted mode
+error: access to URI 'https://github.com/nix-community/emacs-overlay/archive/e13c4a64f3fde141b3063e4a75ed8950c1c53745.tar.gz' is forbidden in restricted mode

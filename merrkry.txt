@@ -1,17 +1,17 @@
 error:
-… while evaluating the attribute 'determinate-nix'
+… while evaluating the attribute 'delta-bin'
   at ./default.nix:7:5:
      6|     codex-bin = pkgs.callPackage ./pkgs/codex-bin { };
-     7|     determinate-nix = pkgs.callPackage ./pkgs/determinate-nix { };
+     7|     delta-bin = pkgs.callPackage ./pkgs/delta-bin { };
       |     ^
-     8|     fcitx5-vinput-lite = pkgs.callPackage ./pkgs/fcitx5-vinput-lite { };
+     8|     determinate-nix = pkgs.callPackage ./pkgs/determinate-nix { };
 
 … from call site
-  at ./default.nix:7:23:
+  at ./default.nix:7:17:
      6|     codex-bin = pkgs.callPackage ./pkgs/codex-bin { };
-     7|     determinate-nix = pkgs.callPackage ./pkgs/determinate-nix { };
-      |                       ^
-     8|     fcitx5-vinput-lite = pkgs.callPackage ./pkgs/fcitx5-vinput-lite { };
+     7|     delta-bin = pkgs.callPackage ./pkgs/delta-bin { };
+      |                 ^
+     8|     determinate-nix = pkgs.callPackage ./pkgs/determinate-nix { };
 
 … while calling anonymous lambda
   at <nixpkgs> + /lib/customisation.nix:312:19:
@@ -63,67 +63,25 @@ error:
    165|
 
 … while calling anonymous lambda
-  at ./pkgs/determinate-nix/default.nix:1:1:
+  at ./pkgs/delta-bin/default.nix:1:1:
      1| {
       | ^
-     2|   lib,
+     2|   pkgs,
 
-… from call site
-  at ./pkgs/determinate-nix/default.nix:37:16:
-    36|   # Import the release's packaging so dependency flags and patches follow it.
-    37|   components = lib.makeScope pkgs.newScope (
-      |                ^
-    38|     final:
-
-… while calling 'makeScope'
-  at <nixpkgs> + /lib/customisation.nix:629:15:
-   628|   makeScope =
-   629|     newScope: f:
-      |               ^
-   630|     let
-
-… in the left operand of the update (//) operator
-  at <nixpkgs> + /lib/customisation.nix:634:10:
-   633|       }
-   634|       // f self
-      |          ^
-   635|       // {
-
-… from call site
-  at <nixpkgs> + /lib/customisation.nix:634:10:
-   633|       }
-   634|       // f self
-      |          ^
-   635|       // {
-
-… while calling anonymous lambda
-  at ./pkgs/determinate-nix/default.nix:38:5:
-    37|   components = lib.makeScope pkgs.newScope (
-    38|     final:
-      |     ^
-    39|     let
-
-… in the left operand of the update (//) operator
-  at ./pkgs/determinate-nix/default.nix:44:8:
-    43|     deps
-    44|     // packages
-      |        ^
-    45|     // {
-
-… while calling the 'import' builtin
-  at ./pkgs/determinate-nix/default.nix:30:24:
-    29|   };
-    30|   upstreamComponents = import "${upstreamSource}/packaging/components.nix" {
-      |                        ^
-    31|     inherit lib pkgs src;
+… while calling the 'scopedImport' builtin
+  at ./pkgs/delta-bin/default.nix:15:14:
+    14|   };
+    15|   upstream = builtins.scopedImport {
+      |              ^
+    16|     import = _: _: pkgs;
 
 … while realising the context of a path
 
 … while calling the 'fetchTarball' builtin
-  at ./pkgs/determinate-nix/default.nix:13:20:
-    12|   # Fetch packaging at evaluation time without realising the source derivation.
-    13|   upstreamSource = builtins.fetchTarball {
+  at ./pkgs/delta-bin/default.nix:11:20:
+    10| let
+    11|   upstreamSource = builtins.fetchTarball {
       |                    ^
-    14|     inherit (src) url;
+    12|     inherit (source.src) url;
 
-error: access to URI 'https://github.com/DeterminateSystems/nix-src/archive/refs/tags/v3.24.5.tar.gz' is forbidden in restricted mode
+error: access to URI 'https://github.com/zed-industries/delta-nix/archive/6654b01abd6a461bef1901719d62bc546132004b.tar.gz' is forbidden in restricted mode
