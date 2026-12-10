@@ -1,19 +1,19 @@
 {
 "name":"examosa",
-"fetch_time":3.146,
-"eval_time":0.44,
+"fetch_time":1.609,
+"eval_time":0.539,
 "source":{
 "url":"https://codeberg.org/examosa/nur-packages",
-"rev":"c4d0100e87146f81fc2a4d14cd3bc30572eded98",
-"sha256":"1kzjk5hg05nqhd0syh8p1spvbr7n57l76iws9qnhz1a9vvdx44sl",
+"rev":"b3802cdd53df9837f187eb45b134e7216f29bb12",
+"sha256":"1kqdx7f63hnj10fh3ryhhqyycn27as6i5x2n1yrlqdmf2l0zjf7c",
 "date":null
 },
-"source_storepath":"/nix/store/l84b65mfnkn99b9z72443z1gm3mn0h50-nur-packages",
-"nixpkgs_storepath":"/nix/store/4q5n7ijgai8nd387l8m39lzg0nbxrch2-source",
-"nur_combined_rev":"a93189b784674b7ae939faba66728b66bca7a4bd",
+"source_storepath":"/nix/store/g6fz51vg9z8334mp0h3r9zrzcrzdj6sn-nur-packages",
+"nixpkgs_storepath":"/nix/store/rsyacikvyxsz6a1m3z6v8kn3h04c7di8-source",
+"nur_combined_rev":"d73f5385fbc6e5b69a071537da838bf1571f393c",
 "packages":{
 "attempt":{
-"drvPath":"/nix/store/xi8fga2nsm2n557r9mn46mkgx0na6fv0-attempt-1.1.1.drv",
+"drvPath":"/nix/store/wchj7j9smzdgmc8329cvjszg8ghf6rq7-attempt-1.1.1.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -83,7 +83,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/l84b65mfnkn99b9z72443z1gm3mn0h50-nur-packages/packages/attempt/package.nix",
+"file":"/nix/store/g6fz51vg9z8334mp0h3r9zrzcrzdj6sn-nur-packages/packages/attempt/package.nix",
 "line":37
 },
 "name":"attempt-1.1.1",
@@ -154,7 +154,7 @@
 "version":"1.1.1"
 },
 "aube-bin":{
-"drvPath":"/nix/store/bh175myiwmmkplir9m0dpkivssqkv8gg-aube-bin-2.11.1.drv",
+"drvPath":"/nix/store/md11s2i6yjj15a653axdrdvj08jj1xdc-aube-bin-2.11.1.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -242,7 +242,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/4q5n7ijgai8nd387l8m39lzg0nbxrch2-source/pkgs/by-name/au/aube/package.nix",
+"file":"/nix/store/rsyacikvyxsz6a1m3z6v8kn3h04c7di8-source/pkgs/by-name/au/aube/package.nix",
 "line":73
 },
 "name":"aube-1.32.0",
@@ -295,7 +295,7 @@
 "version":"2.11.1"
 },
 "crgx":{
-"drvPath":"/nix/store/0zcc0pwpshfgyz772ndycs9jnv8pq8j0-crgx-0.1.1.drv",
+"drvPath":"/nix/store/aimdrn2l3szg5nwamrd04valjv2hyp7g-crgx-0.1.1.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -365,7 +365,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/l84b65mfnkn99b9z72443z1gm3mn0h50-nur-packages/packages/crgx/package.nix",
+"file":"/nix/store/g6fz51vg9z8334mp0h3r9zrzcrzdj6sn-nur-packages/packages/crgx/package.nix",
 "line":44
 },
 "name":"crgx-0.1.1",
@@ -436,7 +436,7 @@
 "version":"0.1.1"
 },
 "dra":{
-"drvPath":"/nix/store/fzgn0035frjp2n5qmvkgds747n0dmsmk-dra-0.10.3.drv",
+"drvPath":"/nix/store/vsy6096ns5grcavspv4h4lwvjyxgfalr-dra-0.10.3.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -506,7 +506,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/l84b65mfnkn99b9z72443z1gm3mn0h50-nur-packages/packages/dra/package.nix",
+"file":"/nix/store/g6fz51vg9z8334mp0h3r9zrzcrzdj6sn-nur-packages/packages/dra/package.nix",
 "line":54
 },
 "name":"dra-0.10.3",
@@ -645,7 +645,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/l84b65mfnkn99b9z72443z1gm3mn0h50-nur-packages/packages/exec-as/package.nix",
+"file":"/nix/store/g6fz51vg9z8334mp0h3r9zrzcrzdj6sn-nur-packages/packages/exec-as/package.nix",
 "line":32
 },
 "name":"exec-as-1.2.3",
@@ -737,6 +737,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -757,7 +758,7 @@
 "version":"1.2.3"
 },
 "fnox-bin":{
-"drvPath":"/nix/store/37wmjg4rjhdcgmhi52fhzaxmgvy6v6s8-fnox-1.50.0.drv",
+"drvPath":"/nix/store/p7vnyw6bcsmn9vk2blkr3z1fmlhzg0i9-fnox-1.50.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -816,7 +817,7 @@
 ],
 "maintainersPosition":{
 "column":7,
-"file":"/nix/store/l84b65mfnkn99b9z72443z1gm3mn0h50-nur-packages/packages/fnox-bin/package.nix",
+"file":"/nix/store/g6fz51vg9z8334mp0h3r9zrzcrzdj6sn-nur-packages/packages/fnox-bin/package.nix",
 "line":59
 },
 "name":"fnox-1.50.0",
@@ -852,7 +853,7 @@
 "version":"1.50.0"
 },
 "koh":{
-"drvPath":"/nix/store/q2k0iyvri4jql7kdpnj22y4x1nd2fgim-koh-0.20.0.drv",
+"drvPath":"/nix/store/6hlry3i1zash7hpgkz6wsq6zwgbwdag8-koh-0.20.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -922,7 +923,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/l84b65mfnkn99b9z72443z1gm3mn0h50-nur-packages/packages/koh/package.nix",
+"file":"/nix/store/g6fz51vg9z8334mp0h3r9zrzcrzdj6sn-nur-packages/packages/koh/package.nix",
 "line":38
 },
 "name":"koh-0.20.0",
@@ -1003,7 +1004,7 @@
 "version":"2026-06-28"
 },
 "mise-bin":{
-"drvPath":"/nix/store/m0jd654mlcvgcfg3llcgx5qn28c5j5ng-mise-bin-2026.11.16.drv",
+"drvPath":"/nix/store/c537iap39vpxi1y5i6lbnpwvqw8lbwjz-mise-bin-2026.11.16.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -1087,7 +1088,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/4q5n7ijgai8nd387l8m39lzg0nbxrch2-source/pkgs/by-name/mi/mise/package.nix",
+"file":"/nix/store/rsyacikvyxsz6a1m3z6v8kn3h04c7di8-source/pkgs/by-name/mi/mise/package.nix",
 "line":274
 },
 "name":"mise-2026.11.6",
@@ -1216,7 +1217,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/l84b65mfnkn99b9z72443z1gm3mn0h50-nur-packages/packages/restish/package.nix",
+"file":"/nix/store/g6fz51vg9z8334mp0h3r9zrzcrzdj6sn-nur-packages/packages/restish/package.nix",
 "line":55
 },
 "name":"restish-2.3.0",
@@ -1279,7 +1280,7 @@
 "version":"2.3.0"
 },
 "rw-rs":{
-"drvPath":"/nix/store/59ppl159gix5jaz06s1wi68hx6fa2xb2-rw-rs-1.0.1.drv",
+"drvPath":"/nix/store/ynfrwri7pacyyg8hm1kslvk2drgydyb1-rw-rs-1.0.1.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -1463,7 +1464,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/l84b65mfnkn99b9z72443z1gm3mn0h50-nur-packages/packages/seed7/package.nix",
+"file":"/nix/store/g6fz51vg9z8334mp0h3r9zrzcrzdj6sn-nur-packages/packages/seed7/package.nix",
 "line":122
 },
 "name":"seed7-5.4.10",
@@ -1555,6 +1556,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1633,7 +1635,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/l84b65mfnkn99b9z72443z1gm3mn0h50-nur-packages/packages/stew/package.nix",
+"file":"/nix/store/g6fz51vg9z8334mp0h3r9zrzcrzdj6sn-nur-packages/packages/stew/package.nix",
 "line":45
 },
 "name":"stew-0.6.0",
@@ -1725,6 +1727,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1745,7 +1748,7 @@
 "version":"0.6.0"
 },
 "ubi":{
-"drvPath":"/nix/store/92xzjqjrmp2mcg23kmvbp09y5iis0wqm-ubi-0.13.0.drv",
+"drvPath":"/nix/store/mfc47j0p65vylbwpgk2r83fxvi7x8b7n-ubi-0.13.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -1827,7 +1830,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/l84b65mfnkn99b9z72443z1gm3mn0h50-nur-packages/packages/ubi/package.nix",
+"file":"/nix/store/g6fz51vg9z8334mp0h3r9zrzcrzdj6sn-nur-packages/packages/ubi/package.nix",
 "line":60
 },
 "name":"ubi-0.13.0",

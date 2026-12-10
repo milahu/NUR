@@ -1,19 +1,19 @@
 {
 "name":"chrjabs",
-"fetch_time":0.517,
-"eval_time":1.114,
+"fetch_time":0.835,
+"eval_time":0.914,
 "source":{
 "url":"https://github.com/chrjabs/nur-packages",
-"rev":"30716b35acb7f309453c40e4377f325316d5b2d5",
-"sha256":"0ih9k7ay23hrwh5g7m6l57nfm45hdkmjzvpjsj9c39kjcnqw0hjj",
+"rev":"fd3a04b45a8f05f21c2867a446e7fae1032cd29d",
+"sha256":"0rd0x3nq908pr4ppj9kxj0jhy7fk9n9yx2hwgp6p1zwdls3286vz",
 "date":null
 },
-"source_storepath":"/nix/store/xxv85blzv4g4bblpllb5fzcf6d00m9r2-source",
-"nixpkgs_storepath":"/nix/store/zny2ijhx8l2d7b514li42rahj2l1qrv6-source",
-"nur_combined_rev":"f39963d371eed372439bb3418a2fca20b9eadcb8",
+"source_storepath":"/nix/store/3ixjrz9z81yfaj1hk6vmyzz1hhqh8b9w-source",
+"nixpkgs_storepath":"/nix/store/rsyacikvyxsz6a1m3z6v8kn3h04c7di8-source",
+"nur_combined_rev":"6b13a02fb05ea1426953cd7cc39c5d93cd03204f",
 "packages":{
 "cargo-afl":{
-"drvPath":"/nix/store/8jxipfn5nq92i73pqx8ldl150alcfw07-cargo-afl-0.15.22.drv",
+"drvPath":"/nix/store/w5xw65fk1nxbjjmrmv1nra4b3d8v0bwn-cargo-afl-0.15.22.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -88,7 +88,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/xxv85blzv4g4bblpllb5fzcf6d00m9r2-source/pkgs/cargo-afl/default.nix",
+"file":"/nix/store/3ixjrz9z81yfaj1hk6vmyzz1hhqh8b9w-source/pkgs/cargo-afl/default.nix",
 "line":61
 },
 "name":"cargo-afl-0.15.22",
@@ -163,7 +163,7 @@
 "version":"0.15.22"
 },
 "cargo-minimal-versions":{
-"drvPath":"/nix/store/ias8ii25q444lwnw23slck7risnr3hvz-cargo-minimal-versions-0.1.37.drv",
+"drvPath":"/nix/store/p392jxk8vk64yrjiwinla5qydikx8k88-cargo-minimal-versions-0.1.37.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -248,7 +248,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/xxv85blzv4g4bblpllb5fzcf6d00m9r2-source/pkgs/cargo-minimal-versions/default.nix",
+"file":"/nix/store/3ixjrz9z81yfaj1hk6vmyzz1hhqh8b9w-source/pkgs/cargo-minimal-versions/default.nix",
 "line":45
 },
 "name":"cargo-minimal-versions-0.1.37",
@@ -323,7 +323,7 @@
 "version":"0.1.37"
 },
 "coveralls":{
-"drvPath":"/nix/store/d1ldzv4rp73ka0bzds03xf7b7g5cjgg8-coveralls-0.6.17.drv",
+"drvPath":"/nix/store/ixq0g6gix79cq5f6p7xagg1f8x5z3fv2-coveralls-0.6.17.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -385,7 +385,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/xxv85blzv4g4bblpllb5fzcf6d00m9r2-source/pkgs/coveralls/default.nix",
+"file":"/nix/store/3ixjrz9z81yfaj1hk6vmyzz1hhqh8b9w-source/pkgs/coveralls/default.nix",
 "line":36
 },
 "name":"coveralls-0.6.17",
@@ -425,7 +425,7 @@
 "version":"0.6.17"
 },
 "cykhash":{
-"drvPath":"/nix/store/pwg9d91v2dv4sxwid681n8c33rmz2767-python3.14-cykhash-2.0.1.drv",
+"drvPath":"/nix/store/ycgrc2wqiwhsf0jxh37yc5nyklw5ld3g-python3.14-cykhash-2.0.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -488,6 +488,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -519,7 +520,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/xxv85blzv4g4bblpllb5fzcf6d00m9r2-source/pkgs/cykhash/default.nix",
+"file":"/nix/store/3ixjrz9z81yfaj1hk6vmyzz1hhqh8b9w-source/pkgs/cykhash/default.nix",
 "line":60
 },
 "name":"python3.14-cykhash-2.0.1",
@@ -566,6 +567,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -588,7 +590,7 @@
 "version":"2.0.1"
 },
 "dblp-tools":{
-"drvPath":"/nix/store/zr1nmgy2fp3fjx7ipw03p86v36hrrzwv-dblp-tools-0.1.0-unstable.drv",
+"drvPath":"/nix/store/n4d1mwjfn7cwdmxsa077mvgx39jssjms-dblp-tools-0.1.0-unstable.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -661,7 +663,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/xxv85blzv4g4bblpllb5fzcf6d00m9r2-source/pkgs/dblp-tools/default.nix",
+"file":"/nix/store/3ixjrz9z81yfaj1hk6vmyzz1hhqh8b9w-source/pkgs/dblp-tools/default.nix",
 "line":31
 },
 "name":"dblp-tools-0.1.0-unstable",
@@ -736,7 +738,7 @@
 "version":"0.1.0-unstable"
 },
 "dodeca":{
-"drvPath":"/nix/store/kh6pnqzgpb0f3vy8hfrw8vb2c0gn2r9p-dodeca-0.17.0.drv",
+"drvPath":"/nix/store/j5jlxazmk9qhdbg5sdxzsxc6lq9g3fn1-dodeca-0.17.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -822,8 +824,8 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/xxv85blzv4g4bblpllb5fzcf6d00m9r2-source/pkgs/dodeca/default.nix",
-"line":92
+"file":"/nix/store/3ixjrz9z81yfaj1hk6vmyzz1hhqh8b9w-source/pkgs/dodeca/default.nix",
+"line":96
 },
 "name":"dodeca-0.17.0",
 "nonTeamMaintainers":[
@@ -882,7 +884,7 @@
 "x86_64-redox",
 "wasm32-wasip1"
 ],
-"position":"./pkgs/dodeca/default.nix:85",
+"position":"./pkgs/dodeca/default.nix:89",
 "problems":{},
 "unfree":false,
 "unsupported":false
@@ -897,7 +899,7 @@
 "version":"0.17.0"
 },
 "gbd":{
-"drvPath":"/nix/store/5b1qv0f8rybb16a7d8a25dr3fs88k12k-python3.14-gbd-tools-5.3.0+multi-opt.drv",
+"drvPath":"/nix/store/x90im22nw62ix8n25q4kgidg5r8688zk-python3.14-gbd-tools-5.3.0+multi-opt.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -960,6 +962,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -992,7 +995,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/xxv85blzv4g4bblpllb5fzcf6d00m9r2-source/pkgs/gbd/default.nix",
+"file":"/nix/store/3ixjrz9z81yfaj1hk6vmyzz1hhqh8b9w-source/pkgs/gbd/default.nix",
 "line":51
 },
 "name":"python3.14-gbd-tools-5.3.0+multi-opt",
@@ -1039,6 +1042,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1061,7 +1065,7 @@
 "version":"5.3.0+multi-opt"
 },
 "gbdc":{
-"drvPath":"/nix/store/n48azw0saxqw6rqshbfp30bvbf2ac3gx-python3.14-gbdc-0.4.2+multi-opt.drv",
+"drvPath":"/nix/store/i5psk82j0pqynyfxlbm9b5cry2k0svnv-python3.14-gbdc-0.4.2+multi-opt.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1124,6 +1128,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1155,7 +1160,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/xxv85blzv4g4bblpllb5fzcf6d00m9r2-source/pkgs/gbdc/shared.nix",
+"file":"/nix/store/3ixjrz9z81yfaj1hk6vmyzz1hhqh8b9w-source/pkgs/gbdc/shared.nix",
 "line":34
 },
 "name":"python3.14-gbdc-0.4.2+multi-opt",
@@ -1251,6 +1256,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1272,7 +1278,7 @@
 "version":"0.4.2+multi-opt"
 },
 "gbdc-tool":{
-"drvPath":"/nix/store/x3pk29zsr1vkgmgp9m4y51wp7z20mdfm-gbdc-0.4.2+multi-opt.drv",
+"drvPath":"/nix/store/3ksjk9wj11xn4p811fyimijf7n73c01x-gbdc-0.4.2+multi-opt.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1334,7 +1340,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/xxv85blzv4g4bblpllb5fzcf6d00m9r2-source/pkgs/gbdc/shared.nix",
+"file":"/nix/store/3ixjrz9z81yfaj1hk6vmyzz1hhqh8b9w-source/pkgs/gbdc/shared.nix",
 "line":34
 },
 "name":"gbdc-0.4.2+multi-opt",
@@ -1430,6 +1436,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1513,7 +1520,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/xxv85blzv4g4bblpllb5fzcf6d00m9r2-source/pkgs/gimsatul/default.nix",
+"file":"/nix/store/3ixjrz9z81yfaj1hk6vmyzz1hhqh8b9w-source/pkgs/gimsatul/default.nix",
 "line":72
 },
 "name":"gimsatul-1.1.3",
@@ -1595,7 +1602,7 @@
 "version":"1.1.3"
 },
 "gungraun-runner":{
-"drvPath":"/nix/store/ya3g88xjj4vcmqj94sapijnh1x075s45-gungraun-runner-0.19.4.drv",
+"drvPath":"/nix/store/dxl5qc72cdxq75qkxrkzlvqnfp0f70a7-gungraun-runner-0.19.4.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -1680,7 +1687,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/xxv85blzv4g4bblpllb5fzcf6d00m9r2-source/pkgs/gungraun-runner/default.nix",
+"file":"/nix/store/3ixjrz9z81yfaj1hk6vmyzz1hhqh8b9w-source/pkgs/gungraun-runner/default.nix",
 "line":35
 },
 "name":"gungraun-runner-0.19.4",
@@ -1755,7 +1762,7 @@
 "version":"0.19.4"
 },
 "janus-swi":{
-"drvPath":"/nix/store/475gjfadnv4f5crvlp8mziac789iaxsj-python3.14-janus-swi-1.5.2.drv",
+"drvPath":"/nix/store/mfph320lg535pr6ibdlisrhda19mksb5-python3.14-janus-swi-1.5.2.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1818,6 +1825,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1849,7 +1857,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/xxv85blzv4g4bblpllb5fzcf6d00m9r2-source/pkgs/janus-swi/default.nix",
+"file":"/nix/store/3ixjrz9z81yfaj1hk6vmyzz1hhqh8b9w-source/pkgs/janus-swi/default.nix",
 "line":42
 },
 "name":"python3.14-janus-swi-1.5.2",
@@ -1896,6 +1904,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1981,6 +1990,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -2012,7 +2022,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/xxv85blzv4g4bblpllb5fzcf6d00m9r2-source/pkgs/python-mip/default.nix",
+"file":"/nix/store/3ixjrz9z81yfaj1hk6vmyzz1hhqh8b9w-source/pkgs/python-mip/default.nix",
 "line":94
 },
 "name":"python3.11-mip-1.15.0",
@@ -2059,6 +2069,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -2145,7 +2156,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/xxv85blzv4g4bblpllb5fzcf6d00m9r2-source/pkgs/runsolver/default.nix",
+"file":"/nix/store/3ixjrz9z81yfaj1hk6vmyzz1hhqh8b9w-source/pkgs/runsolver/default.nix",
 "line":44
 },
 "name":"runsolver-3.4.1",
@@ -2206,7 +2217,7 @@
 "version":"3.4.1"
 },
 "veripb":{
-"drvPath":"/nix/store/6nzj6k6wx88g6aisxm6apaa316k5w19w-veripb-3.0.2-unstable.drv",
+"drvPath":"/nix/store/kgsia5j6q25rfrxgi2l7a729p0714pqa-veripb-3.0.2-unstable.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -2292,7 +2303,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/xxv85blzv4g4bblpllb5fzcf6d00m9r2-source/pkgs/veripb/default.nix",
+"file":"/nix/store/3ixjrz9z81yfaj1hk6vmyzz1hhqh8b9w-source/pkgs/veripb/default.nix",
 "line":35
 },
 "name":"veripb-3.0.2-unstable",

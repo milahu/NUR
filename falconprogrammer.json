@@ -1,19 +1,19 @@
 {
 "name":"falconprogrammer",
-"fetch_time":0.661,
-"eval_time":3.212,
+"fetch_time":0.843,
+"eval_time":2.522,
 "source":{
 "url":"https://github.com/JonBoyleCoding/falconprogrammer-nur",
-"rev":"ad7b7cb8f86c65236d0a74a7734001c2a2051aef",
-"sha256":"0fp025bv5wx07vr6vd5iz21k73hf9iwrjm7vh60gfbmgnj3vkhxb",
+"rev":"7c6d0a6a39a59144800f735d2e104c06151b2174",
+"sha256":"0cdk1hmpv1gi83glvybvj3ykgqvsvmkjlrjjg7yar2r0w66brspy",
 "date":null
 },
-"source_storepath":"/nix/store/90lsngj9fwhzx2xrsq0w3pxall189y5a-source",
-"nixpkgs_storepath":"/nix/store/zny2ijhx8l2d7b514li42rahj2l1qrv6-source",
-"nur_combined_rev":"843b615daaeccba3b7337e03144144cc221fe319",
+"source_storepath":"/nix/store/x55abcnc3r1rxkz116nfll2ripz42hvf-source",
+"nixpkgs_storepath":"/nix/store/rsyacikvyxsz6a1m3z6v8kn3h04c7di8-source",
+"nur_combined_rev":"a1fa11406a32607a6fbfc5a971adebf01e0d1856",
 "packages":{
 "alvr":{
-"drvPath":"/nix/store/yj7vrv34jw8fbgqlpfdsz9403iys6s2z-alvr-21.0.0-dev14+nightly.2026.11.08.drv",
+"drvPath":"/nix/store/l8s6224zppzfzwfd06i02p92p2q2lv81-alvr-21.0.0-dev14+nightly.2026.11.08.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -71,7 +71,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/90lsngj9fwhzx2xrsq0w3pxall189y5a-source/pkgs/alvr/default.nix",
+"file":"/nix/store/x55abcnc3r1rxkz116nfll2ripz42hvf-source/pkgs/alvr/default.nix",
 "line":94
 },
 "name":"alvr-21.0.0-dev14+nightly.2026.11.08",
@@ -127,7 +127,7 @@
 "version":"21.0.0-dev14+nightly.2026.11.08"
 },
 "cco":{
-"drvPath":"/nix/store/aa3x8pwh6ccrv8bjf0gd73vyb630i5lr-cco-0-unstable-2026-09-29.drv",
+"drvPath":"/nix/store/i1dvmbargglyysz4ck6wzrmfjhlk92mk-cco-0-unstable-2026-09-29.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -178,7 +178,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/90lsngj9fwhzx2xrsq0w3pxall189y5a-source/pkgs/cco/default.nix",
+"file":"/nix/store/x55abcnc3r1rxkz116nfll2ripz42hvf-source/pkgs/cco/default.nix",
 "line":85
 },
 "name":"cco-0-unstable-2026-09-29",
@@ -272,7 +272,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/90lsngj9fwhzx2xrsq0w3pxall189y5a-source/pkgs/g13d/default.nix",
+"file":"/nix/store/x55abcnc3r1rxkz116nfll2ripz42hvf-source/pkgs/g13d/default.nix",
 "line":46
 },
 "name":"g13-master-2024-12-30",
@@ -356,6 +356,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -381,7 +382,7 @@
 "version":"2024-12-30"
 },
 "gitignore-template":{
-"drvPath":"/nix/store/fz4g19afslvqb5gjli1gq4v5vh43ha2s-gitignore-template-1.2.4.drv",
+"drvPath":"/nix/store/3nmkrzb7pavgvv10y52wxj6gccn7a39y-gitignore-template-1.2.4.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -445,6 +446,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -465,7 +467,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/90lsngj9fwhzx2xrsq0w3pxall189y5a-source/pkgs/gitignore-template/default.nix",
+"file":"/nix/store/x55abcnc3r1rxkz116nfll2ripz42hvf-source/pkgs/gitignore-template/default.nix",
 "line":42
 },
 "name":"gitignore-template-1.2.4",
@@ -500,6 +502,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -527,7 +530,7 @@
 "version":"1.2.4"
 },
 "hyuga":{
-"drvPath":"/nix/store/c5864h8llcjzlf0gg8ncwssa69n291yl-hyuga-1.0.0-unstable-2025-01-26.drv",
+"drvPath":"/nix/store/1vppkpzrkzk15frzrqg1x2pb5jn2bvdd-hyuga-1.0.0-unstable-2025-01-26.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -590,6 +593,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -610,7 +614,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/90lsngj9fwhzx2xrsq0w3pxall189y5a-source/pkgs/hyuga/default.nix",
+"file":"/nix/store/x55abcnc3r1rxkz116nfll2ripz42hvf-source/pkgs/hyuga/default.nix",
 "line":57
 },
 "name":"hyuga-1.0.0-unstable-2025-01-26",
@@ -645,6 +649,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -672,7 +677,7 @@
 "version":"1.0.0-unstable-2025-01-26"
 },
 "opencode":{
-"drvPath":"/nix/store/fq3fxf440zvh5x4ad9dvls741akc9dav-opencode-2.4.6.drv",
+"drvPath":"/nix/store/p7sh3kvwnxa5a4bsgscdvwyf3isrn3bs-opencode-2.5.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -721,7 +726,7 @@
 "longDescription":"OpenCode is an AI coding agent built for the terminal.\n\nNIXOS COMPATIBILITY: OpenCode downloads TUI binaries at runtime that use\ngeneric Linux dynamic linkers (/lib64/ld-linux-x86-64.so.2) which don't\nexist on NixOS. This package includes automatic patching to fix the\ndynamic linker paths for NixOS compatibility.\n\nUSAGE OPTIONS:\n- Run 'opencode' - includes automatic NixOS patching\n- Or manually patch cache: $(nix-build -A opencode-sst)/share/opencode/patch-opencode-cache.sh\n\nThe package provides Node.js 24.22.3 to avoid downloading issues.\n",
 "mainProgram":"opencode",
 "maintainers":[],
-"name":"opencode-2.4.6",
+"name":"opencode-2.5.0",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -739,17 +744,17 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"opencode-2.4.6",
+"name":"opencode-2.5.0",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"opencode",
 "system":"x86_64-linux",
-"version":"2.4.6"
+"version":"2.5.0"
 },
 "opencode-sst":{
-"drvPath":"/nix/store/fq3fxf440zvh5x4ad9dvls741akc9dav-opencode-2.4.6.drv",
+"drvPath":"/nix/store/p7sh3kvwnxa5a4bsgscdvwyf3isrn3bs-opencode-2.5.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -798,7 +803,7 @@
 "longDescription":"OpenCode is an AI coding agent built for the terminal.\n\nNIXOS COMPATIBILITY: OpenCode downloads TUI binaries at runtime that use\ngeneric Linux dynamic linkers (/lib64/ld-linux-x86-64.so.2) which don't\nexist on NixOS. This package includes automatic patching to fix the\ndynamic linker paths for NixOS compatibility.\n\nUSAGE OPTIONS:\n- Run 'opencode' - includes automatic NixOS patching\n- Or manually patch cache: $(nix-build -A opencode-sst)/share/opencode/patch-opencode-cache.sh\n\nThe package provides Node.js 24.22.3 to avoid downloading issues.\n",
 "mainProgram":"opencode",
 "maintainers":[],
-"name":"opencode-2.4.6",
+"name":"opencode-2.5.0",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -816,17 +821,17 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"opencode-2.4.6",
+"name":"opencode-2.5.0",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"opencode",
 "system":"x86_64-linux",
-"version":"2.4.6"
+"version":"2.5.0"
 },
 "python-jwt_312":{
-"drvPath":"/nix/store/bw10dyidaga4gh8xp96yn4visbq6vxvj-python3.12-python-jwt-4.1.0.drv",
+"drvPath":"/nix/store/4y8ndx0lvmch2sw6l0gx8sa1ay25jk8f-python3.12-python-jwt-4.1.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -889,6 +894,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -908,7 +914,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/90lsngj9fwhzx2xrsq0w3pxall189y5a-source/pkgs/python-jwt/default.nix",
+"file":"/nix/store/x55abcnc3r1rxkz116nfll2ripz42hvf-source/pkgs/python-jwt/default.nix",
 "line":33
 },
 "name":"python3.12-python-jwt-4.1.0",
@@ -943,6 +949,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -970,7 +977,7 @@
 "version":"4.1.0"
 },
 "python-jwt_313":{
-"drvPath":"/nix/store/88xvx7d50pjalylbfyaypgxqws4ca0r4-python3.13-python-jwt-4.1.0.drv",
+"drvPath":"/nix/store/znpgkxsi9j9wj8n6rbfsqfqgl8ilw7wl-python3.13-python-jwt-4.1.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1033,6 +1040,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1052,7 +1060,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/90lsngj9fwhzx2xrsq0w3pxall189y5a-source/pkgs/python-jwt/default.nix",
+"file":"/nix/store/x55abcnc3r1rxkz116nfll2ripz42hvf-source/pkgs/python-jwt/default.nix",
 "line":33
 },
 "name":"python3.13-python-jwt-4.1.0",
@@ -1087,6 +1095,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1114,7 +1123,7 @@
 "version":"4.1.0"
 },
 "spec-kit":{
-"drvPath":"/nix/store/nfk46dsk82sa9jpvsxv0mwkk3ngnba2p-spec-kit-1.4.8.drv",
+"drvPath":"/nix/store/skpgwff8jwj692zsrxm9g5nnbab1cz7r-spec-kit-1.4.8.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1177,6 +1186,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1197,7 +1207,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/90lsngj9fwhzx2xrsq0w3pxall189y5a-source/pkgs/spec-kit/default.nix",
+"file":"/nix/store/x55abcnc3r1rxkz116nfll2ripz42hvf-source/pkgs/spec-kit/default.nix",
 "line":55
 },
 "name":"spec-kit-1.4.8",
@@ -1232,6 +1242,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1259,7 +1270,7 @@
 "version":"1.4.8"
 },
 "timew-sync-client":{
-"drvPath":"/nix/store/mcq063hz3gqj3s2dqrg20vkv1pqbkcmj-timew-sync-client-0-unstable-2026-12-06.drv",
+"drvPath":"/nix/store/m6cn4banq9mkdzx2xh8kyds6188jw6zc-timew-sync-client-0-unstable-2026-12-06.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1322,6 +1333,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1342,7 +1354,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/90lsngj9fwhzx2xrsq0w3pxall189y5a-source/pkgs/timew-sync-client/default.nix",
+"file":"/nix/store/x55abcnc3r1rxkz116nfll2ripz42hvf-source/pkgs/timew-sync-client/default.nix",
 "line":54
 },
 "name":"timew-sync-client-0-unstable-2026-12-06",
@@ -1377,6 +1389,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1404,7 +1417,7 @@
 "version":"0-unstable-2026-12-06"
 },
 "vpuppr-gd3":{
-"drvPath":"/nix/store/7ymwwi4q4a2npwcw6cax6b7c84fzbglj-vpuppr-0.9.0.drv",
+"drvPath":"/nix/store/khg2c3xc0wgamn04x28vmwq7769kvbgb-vpuppr-0.9.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1485,7 +1498,7 @@
 "version":"0.9.0"
 },
 "wine-fusion":{
-"drvPath":"/nix/store/ad75bn0qy054wd1br0cyh493av5a150d-wine-wow-staging-11.23.drv",
+"drvPath":"/nix/store/glfkcwna28izvhq3ldm3ysd7q3fi6kqr-wine-wow-staging-11.23.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -1590,7 +1603,7 @@
 ],
 "maintainersPosition":{
 "column":7,
-"file":"/nix/store/zny2ijhx8l2d7b514li42rahj2l1qrv6-source/pkgs/applications/emulators/wine/base.nix",
+"file":"/nix/store/rsyacikvyxsz6a1m3z6v8kn3h04c7di8-source/pkgs/applications/emulators/wine/base.nix",
 "line":379
 },
 "name":"wine-wow-staging-11.23",
@@ -1679,7 +1692,7 @@
 "version":"11.23"
 },
 "xgen":{
-"drvPath":"/nix/store/cw40h6iaz0bglsqwvinl1p7qxhnx9pvg-xgen-0-unstable-2026-10-30.drv",
+"drvPath":"/nix/store/pk0gg1q1a6xbgiakzhcfvvakc1q3f6xg-xgen-0-unstable-2026-12-05.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1729,10 +1742,10 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/90lsngj9fwhzx2xrsq0w3pxall189y5a-source/pkgs/xgen/default.nix",
+"file":"/nix/store/x55abcnc3r1rxkz116nfll2ripz42hvf-source/pkgs/xgen/default.nix",
 "line":23
 },
-"name":"xgen-0-unstable-2026-10-30",
+"name":"xgen-0-unstable-2026-12-05",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -1779,14 +1792,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"xgen-0-unstable-2026-10-30",
+"name":"xgen-0-unstable-2026-12-05",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"xgen",
 "system":"x86_64-linux",
-"version":"0-unstable-2026-10-30"
+"version":"0-unstable-2026-12-05"
 }
 }
 }

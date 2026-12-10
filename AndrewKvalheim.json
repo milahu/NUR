@@ -1,16 +1,16 @@
 {
 "name":"AndrewKvalheim",
-"fetch_time":28.187,
-"eval_time":2.865,
+"fetch_time":3.038,
+"eval_time":2.256,
 "source":{
 "url":"https://codeberg.org/AndrewKvalheim/configuration",
-"rev":"3f8ac72013a20557e26b443884a43cf2ea7b9d0f",
-"sha256":"16s0ri3idym6fq3843jnnyhyv198b96r9prp4zpd6vxqvkgi6207",
+"rev":"25f9180841a22efb080357a2a8334c5b3f52fc27",
+"sha256":"0aqfd4k567rdgpgglh1ixkl2lddnlxhkvkh200qj2q57kh0z8k4z",
 "date":null
 },
-"source_storepath":"/nix/store/xfr3zr18g0nyr623lrf374wq19v536is-configuration",
-"nixpkgs_storepath":"/nix/store/zny2ijhx8l2d7b514li42rahj2l1qrv6-source",
-"nur_combined_rev":"35374d2b04a96fdb5f889a79698ee3f808e3c001",
+"source_storepath":"/nix/store/9qhamzfgmka43hdi6vjrwpinjdaq9ak0-configuration",
+"nixpkgs_storepath":"/nix/store/rsyacikvyxsz6a1m3z6v8kn3h04c7di8-source",
+"nur_combined_rev":"e8d8e8257ec2ef419df456cbb83764b692496c2b",
 "packages":{
 "ai-robots-txt":{
 "drvPath":"/nix/store/2lypash7zpmxlzphd9af6hmd0ag9dhkm-ai-robots-txt-2.3.drv",
@@ -199,7 +199,7 @@
 "version":"0.1"
 },
 "busyserve":{
-"drvPath":"/nix/store/i940fjnkfnwq1mscd2vwk8f1x1kycdza-python3.14-busyserve-1.0.3.drv",
+"drvPath":"/nix/store/87av5syv6q4haff7c47p9q7skcjikvbz-python3.14-busyserve-1.0.3.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -263,6 +263,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -290,7 +291,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/zny2ijhx8l2d7b514li42rahj2l1qrv6-source/pkgs/development/python-modules/busylight-for-humans/default.nix",
+"file":"/nix/store/rsyacikvyxsz6a1m3z6v8kn3h04c7di8-source/pkgs/development/python-modules/busylight-for-humans/default.nix",
 "line":79
 },
 "name":"python3.14-busyserve-1.0.3",
@@ -332,6 +333,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -354,7 +356,7 @@
 "version":"1.0.3"
 },
 "caddy-with-cache-geoip-route53":{
-"drvPath":"/nix/store/mqf3s1gs4xmfhwkd3qvb4gppcn7hk1dm-caddy-2.11.9.drv",
+"drvPath":"/nix/store/2bba769f96pnzn5315lms7wf2wlkpg7x-caddy-2.11.9.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -425,7 +427,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/zny2ijhx8l2d7b514li42rahj2l1qrv6-source/pkgs/by-name/ca/caddy/package.nix",
+"file":"/nix/store/rsyacikvyxsz6a1m3z6v8kn3h04c7di8-source/pkgs/by-name/ca/caddy/package.nix",
 "line":116
 },
 "name":"caddy-2.11.9",
@@ -573,7 +575,7 @@
 "version":"0-unstable-2020-09-29"
 },
 "ch57x-keyboard-tool":{
-"drvPath":"/nix/store/7747x904pid1awz7cv1vqvsqjdxgzmx3-ch57x-keyboard-tool-1.8.0.drv",
+"drvPath":"/nix/store/p156r5j469rxgvzkdbikqm2c8i5ly9vm-ch57x-keyboard-tool-1.8.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -696,7 +698,7 @@
 "version":"1.8.0"
 },
 "chunker":{
-"drvPath":"/nix/store/c3l73m85l5zqmgi7icwpxg4mahk4iksy-chunker-1.21.0.drv",
+"drvPath":"/nix/store/n9pz5vzl5scwv5kna3z6cbw6im9655mv-chunker-1.21.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -874,7 +876,7 @@
 "version":"0-unstable-2021-08-10"
 },
 "decompiler-mc":{
-"drvPath":"/nix/store/1nl4f9mpind3fl4805zil6gr7nmywqx2-decompiler-mc-0.9-unstable-2026-01-17.drv",
+"drvPath":"/nix/store/i412aywhvv0ilj0mky28iqgxi6hb9l1r-decompiler-mc-0.9-unstable-2026-01-17.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -969,7 +971,7 @@
 "version":"0.9-unstable-2026-01-17"
 },
 "dmarc-report-notifier":{
-"drvPath":"/nix/store/885zyr2w7g32bjyrh002dz3jrjca3b7v-dmarc-report-notifier-1.2.0.drv",
+"drvPath":"/nix/store/3wi8wms60pfa6ka460hp08bahivc98j4-dmarc-report-notifier-1.2.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1032,6 +1034,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1082,6 +1085,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1182,7 +1186,7 @@
 "version":"0.1-unstable-2026-11-23"
 },
 "easy-timeline":{
-"drvPath":"/nix/store/dj98k536531bjzfn9llm4qz4pfpn30ij-easy-timeline-1.90-unstable-2024-08-02.drv",
+"drvPath":"/nix/store/43lh3qvblr4iirhpizkh2773paqhvm62-easy-timeline-1.90-unstable-2024-08-02.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1256,7 +1260,7 @@
 "version":"1.90-unstable-2024-08-02"
 },
 "fastnbt-tools":{
-"drvPath":"/nix/store/n83jkr3agwf7b6xrvfx9nhif2x7zi7wd-fastnbt-tools-0.27.0.drv",
+"drvPath":"/nix/store/bs37y106ih6xzwykp3r20cs5mdmm5my3-fastnbt-tools-0.27.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -1379,7 +1383,7 @@
 "version":"0.27.0"
 },
 "fediblockhole":{
-"drvPath":"/nix/store/83qy52n81gvql0vkx9qyrcgxpqd0qd3h-fediblockhole-0.4.6.drv",
+"drvPath":"/nix/store/l2pchaj5zfy1r82qhzrpbfn4m9rksm67-fediblockhole-0.4.6.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1442,6 +1446,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1492,6 +1497,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1519,7 +1525,7 @@
 "version":"0.4.6"
 },
 "feedbin-tools":{
-"drvPath":"/nix/store/pxrspn1km0akc72378bmrkmvv9kzhvia-feedbin-tools-0.1.0-unstable-2023-10-26.drv",
+"drvPath":"/nix/store/3z4r9a5sbpb07y9bnrdkhgiijzrbjqa7-feedbin-tools-0.1.0-unstable-2023-10-26.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1582,6 +1588,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1632,6 +1639,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1659,7 +1667,7 @@
 "version":"0.1.0-unstable-2023-10-26"
 },
 "git-diff-image":{
-"drvPath":"/nix/store/zdg0imzs72p765g6ajwfw57n9njnpvbr-git-diff-image-0-unstable-2023-09-04.drv",
+"drvPath":"/nix/store/w7lrqz1j0l5bhri7hx6pggnx0j20hw4g-git-diff-image-0-unstable-2023-09-04.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1732,7 +1740,7 @@
 "version":"0-unstable-2023-09-04"
 },
 "gpx-reduce":{
-"drvPath":"/nix/store/lwp5ijl3db6vi482731d75ng87qd6drl-gpx-reduce-0-unstable-2026-05-07.drv",
+"drvPath":"/nix/store/4c64xcw31rnvcs5ifir7mi8km88qcy7i-gpx-reduce-0-unstable-2026-05-07.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1795,6 +1803,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1844,6 +1853,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1976,7 +1986,7 @@
 "version":"0-unstable-2025-03-30"
 },
 "iptables_exporter":{
-"drvPath":"/nix/store/3fnmjvv7nwwkia0cy5wgdj889x5b0ba8-iptables_exporter-0.4.0.drv",
+"drvPath":"/nix/store/ir3lzyzn9ha2s7g5n2mq5in1q8j3a83a-iptables_exporter-0.4.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -2092,7 +2102,7 @@
 "x86_64-redox",
 "wasm32-wasip1"
 ],
-"position":"./library/iptables_exporter.pkg.nix:15",
+"position":"./library/iptables_exporter.pkg.nix:16",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -2112,7 +2122,7 @@
 "version":"0.4.0"
 },
 "josm-imagery-used":{
-"drvPath":"/nix/store/yyw3rki1sd6fwzynxs71pl6pry6xhxxj-josm-imagery-used-0.0.1.drv",
+"drvPath":"/nix/store/l0b6a1hs54czi7l6l9s1zmirsxxnsqmn-josm-imagery-used-0.0.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2184,7 +2194,7 @@
 "version":"0.0.1"
 },
 "josm-plugin-build-env":{
-"drvPath":"/nix/store/svzimsnj8111yz3ph26zabqzi4m3b0ha-josm-plugin-build-env-19700-36539.drv",
+"drvPath":"/nix/store/zlm07xwhx7h120v476scxf9aabz8pwiw-josm-plugin-build-env-19700-36539.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2250,7 +2260,7 @@
 "version":"19700-36539"
 },
 "journal-brief":{
-"drvPath":"/nix/store/jqs72szsw237fxsa5l5b8khck8a3l6d3-journal-brief-1.1.8.drv",
+"drvPath":"/nix/store/g24vd10z0mvga1n07nwal3gil9sfr1v1-journal-brief-1.1.8.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2313,6 +2323,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -2363,6 +2374,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -2390,7 +2402,7 @@
 "version":"1.1.8"
 },
 "little-a-map":{
-"drvPath":"/nix/store/jrvqpsn0cx08xz419z0l44ika37xi0m2-little-a-map-0.13.13.drv",
+"drvPath":"/nix/store/1bcvxx2l1mr46cac2v56bq4zwxfrf30g-little-a-map-0.13.13.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -2514,7 +2526,7 @@
 "version":"0.13.13"
 },
 "mark-applier":{
-"drvPath":"/nix/store/v4i1kj8bbg98a7chplzkqmbz52allk21-mark-applier-0.5.0.drv",
+"drvPath":"/nix/store/4f1spm4yxrm3zji7cy2s0kaf9zzhii6x-mark-applier-0.5.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2609,7 +2621,7 @@
 "version":"0.5.0"
 },
 "meshtastic-url":{
-"drvPath":"/nix/store/7fk8wxxn11ild8y494ibsd1fq7p0nk5j-meshtastic-url.drv",
+"drvPath":"/nix/store/ykq54nr1rsiqgv0xkxridkcq1zrdyg23-meshtastic-url.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2663,7 +2675,7 @@
 "version":""
 },
 "minemap":{
-"drvPath":"/nix/store/5z1dqg6hhwjdjhly1cx687ygzshb2qg2-minemap-1.0.26.drv",
+"drvPath":"/nix/store/ffshykbp4ws6ljld7pgpqj75p29l92lq-minemap-1.0.26.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2736,7 +2748,7 @@
 "version":"1.0.26"
 },
 "office-hours":{
-"drvPath":"/nix/store/29rqlpba7hiliksil473w13qz5p4sfwa-office-hours-1.0.0.drv",
+"drvPath":"/nix/store/jpr8lj6dly2nv7jzf3iklj8rfjz31nrs-office-hours-1.0.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2809,7 +2821,7 @@
 "version":"1.0.0"
 },
 "on-mains-power":{
-"drvPath":"/nix/store/fwvzic6xkrd1m9aqgnmjpih7y5jch701-on-mains-power.drv",
+"drvPath":"/nix/store/dak952r6g0k4azxvlm264img6baam83k-on-mains-power.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2863,7 +2875,7 @@
 "version":""
 },
 "pngquant-interactive":{
-"drvPath":"/nix/store/jgifiy95k4g4dxcb1dsh2jj0iv89l10f-pngquant-interactive-0.2.1.drv",
+"drvPath":"/nix/store/gk2q35k4jfcfdzj4wl2aqxlvm7zff4dc-pngquant-interactive-0.2.1.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -2987,7 +2999,7 @@
 "version":"0.2.1"
 },
 "rssr":{
-"drvPath":"/nix/store/nm7bwmxv098bx0wy5lzfvdwr19lrld2n-rssr-0.7.1.drv",
+"drvPath":"/nix/store/i9jc7jr7zv6g3n432vkcziyv9cps4kym-rssr-0.7.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3113,7 +3125,7 @@
 "version":""
 },
 "spf-check":{
-"drvPath":"/nix/store/hpfb287anqawrzcwlbdjb01rp78kjrlh-spf-check-0-unstable-2023-11-20.drv",
+"drvPath":"/nix/store/najscqnflncbdl0ljrvpc60wbkxzrx00-spf-check-0-unstable-2023-11-20.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3290,7 +3302,7 @@
 "version":"0-unstable-2020-12-07"
 },
 "tile-stitch":{
-"drvPath":"/nix/store/f8a2n57rlragjqixwyz6kl5jp8f3wcc0-tile-stitch-0-unstable-2019-07-10.drv",
+"drvPath":"/nix/store/fxrghsr6jmgc5zn4a63i7xk9596y3wq8-tile-stitch-0-unstable-2019-07-10.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3362,7 +3374,7 @@
 "version":"0-unstable-2019-07-10"
 },
 "udon":{
-"drvPath":"/nix/store/99ivnrs5m3k96nl58q27n87dhdzhwv6a-udon-0.066.drv",
+"drvPath":"/nix/store/6p6kblvq19p122lwrg0bgq8msbqcim5h-udon-0.066.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3425,6 +3437,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -3475,6 +3488,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -3502,7 +3516,7 @@
 "version":"0.066"
 },
 "wireguard-vanity-address":{
-"drvPath":"/nix/store/nmlhwiqb5nvi3gvjbnlxmdsd4i4w4ic3-wireguard-vanity-address-0.4.0.drv",
+"drvPath":"/nix/store/wpqv4vjgz2jxk09dm8l9ag7ngilfa3kv-wireguard-vanity-address-0.4.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[

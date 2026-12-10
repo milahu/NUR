@@ -1,19 +1,19 @@
 {
 "name":"natsukium",
-"fetch_time":0.582,
-"eval_time":1.944,
+"fetch_time":0.739,
+"eval_time":1.62,
 "source":{
 "url":"https://github.com/natsukium/nur-packages",
-"rev":"db8829f0cb440b90b0ca10d7d3607174b1073209",
-"sha256":"0qn1qxjna8067gq1mdhf8wa2psf5w9gb0ffbm51b3f338hsn3laz",
+"rev":"f419fadc01019bb55ac9126cd59d405a88c8201e",
+"sha256":"0apnp4z1nrai7wfwm5j6f9xr5lfqlnrf0n7rw54zja4d72j753sk",
 "date":null
 },
-"source_storepath":"/nix/store/b6ww5w00dv64gz65vqcclm5mcp8y3ljh-source",
-"nixpkgs_storepath":"/nix/store/zny2ijhx8l2d7b514li42rahj2l1qrv6-source",
-"nur_combined_rev":"90843adbfe313cf9bfa219c3693f8c67a98fabf7",
+"source_storepath":"/nix/store/7sfy1x84vdqs8d17wjyjvnw83qldlqrn-source",
+"nixpkgs_storepath":"/nix/store/rsyacikvyxsz6a1m3z6v8kn3h04c7di8-source",
+"nur_combined_rev":"9075c26911b6357abdec5b708744779ac1bdd424",
 "packages":{
 "copyq":{
-"drvPath":"/nix/store/lrgq8dfigcbpfha39xx0nnfx3kw8y38l-CopyQ-16.0.0.drv",
+"drvPath":"/nix/store/48lyy1bjjyaj283q5bbbwkvisp8yj5zz-CopyQ-16.0.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -71,7 +71,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/zny2ijhx8l2d7b514li42rahj2l1qrv6-source/pkgs/by-name/co/copyq/package.nix",
+"file":"/nix/store/rsyacikvyxsz6a1m3z6v8kn3h04c7di8-source/pkgs/by-name/co/copyq/package.nix",
 "line":64
 },
 "name":"CopyQ-16.0.0",
@@ -178,7 +178,7 @@
 "version":"1.1.1"
 },
 "liga-hackgen-font":{
-"drvPath":"/nix/store/y4blm9b6ddbj40xf4hr3i4sl8yx1my2i-liga-hackgen-font-0.1.0.drv",
+"drvPath":"/nix/store/jgm4vwgl2xmzgqi1i6gsapbb9mkvjvc2-liga-hackgen-font-0.1.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -297,7 +297,7 @@
 "version":"0.1.0"
 },
 "liga-hackgen-nf-font":{
-"drvPath":"/nix/store/3d72ald6yvmj19ysvw6hskzsrb00dj77-liga-hackgen-nf-font-0.1.0.drv",
+"drvPath":"/nix/store/sdakxxqpp5blc2sd89qq98g7q38zz07s-liga-hackgen-nf-font-0.1.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -416,7 +416,7 @@
 "version":"0.1.0"
 },
 "ligaturizer":{
-"drvPath":"/nix/store/b045nkd1kh4ls8hylsaxmrn4132w13w3-ligaturizer-5.drv",
+"drvPath":"/nix/store/l8lwvhbqh932pcbk1066qrnrnjrpz038-ligaturizer-5.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -680,6 +680,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -841,6 +842,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -996,6 +998,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1031,7 +1034,7 @@
 "version":"0-unstable-2026-10-30"
 },
 "playwright-cli":{
-"drvPath":"/nix/store/z9k29w74kigzxjzh4qkng1z7v5h0j8yz-playwright-cli-0.1.22.drv",
+"drvPath":"/nix/store/zcxrcsc0rf4cg0mmbb6qny1lq7i6any0-playwright-cli-0.1.22.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1128,7 +1131,7 @@
 "version":"0.1.22"
 },
 "psipred":{
-"drvPath":"/nix/store/5lxvx493l3qin3a62kbj3ypqnnfqnc7z-psipred-4.0.drv",
+"drvPath":"/nix/store/g368z4dzajpwhbp2r1d4q5f2ha82k11g-psipred-4.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1236,7 +1239,7 @@
 "version":"0.3.4"
 },
 "qutebrowser":{
-"drvPath":"/nix/store/fnargrp2gksygxxjpvdl2ypnj7bkm31r-qutebrowser-3.7.0.drv",
+"drvPath":"/nix/store/vfjc8n3jcpn49kpy7h36b572fn0ijlfb-qutebrowser-3.7.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1300,6 +1303,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1340,7 +1344,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/zny2ijhx8l2d7b514li42rahj2l1qrv6-source/pkgs/by-name/qu/qutebrowser/package.nix",
+"file":"/nix/store/rsyacikvyxsz6a1m3z6v8kn3h04c7di8-source/pkgs/by-name/qu/qutebrowser/package.nix",
 "line":165
 },
 "name":"qutebrowser-3.7.0",
@@ -1391,7 +1395,7 @@
 "version":"3.7.0"
 },
 "skills-ref":{
-"drvPath":"/nix/store/dx8w66zlmaxa066kn6w11491liv4ks14-skills-ref-0-unstable-2026-11-04.drv",
+"drvPath":"/nix/store/41931y8cv6jbj5i7dfg7lm8b9dngssnr-skills-ref-0-unstable-2026-11-04.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1454,6 +1458,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1504,6 +1509,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -1531,7 +1537,7 @@
 "version":"0-unstable-2026-11-04"
 },
 "vimPlugins.claudecode-nvim":{
-"drvPath":"/nix/store/ibi9dg31fhl99pld72ylcvbma0009vmy-vimplugin-claudecode-nvim-unstable-2026-12-03.drv",
+"drvPath":"/nix/store/yjnya3pjdzkny72kki6xv7hfjcn9hfb4-vimplugin-claudecode-nvim-unstable-2026-12-03.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1659,6 +1665,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1684,7 +1691,7 @@
 "version":"2026-12-03"
 },
 "vimPlugins.skkeleton":{
-"drvPath":"/nix/store/vpcm7ji0f97jjza42nxi0c6aga2hflcd-vimplugin-skkeleton-unstable-2026-11-28.drv",
+"drvPath":"/nix/store/zz1x8a9l479r1kxh110a73b3a339ykg5-vimplugin-skkeleton-unstable-2026-11-28.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1812,6 +1819,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1837,7 +1845,7 @@
 "version":"2026-11-28"
 },
 "vimPlugins.vim-edgemotion":{
-"drvPath":"/nix/store/hnq4npq0i6zm2s19p98hlsq79fjy6mc9-vimplugin-vim-edgemotion-unstable-2017-12-26.drv",
+"drvPath":"/nix/store/qmhhp3rlzpwbvqzddryk8dharkr6lg5r-vimplugin-vim-edgemotion-unstable-2017-12-26.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1965,6 +1973,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",

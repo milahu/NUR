@@ -1,19 +1,19 @@
 {
 "name":"mirdukkkkk",
-"fetch_time":0.826,
-"eval_time":1.142,
+"fetch_time":0.825,
+"eval_time":0.909,
 "source":{
 "url":"https://github.com/mirdukkkkk/honeycomb",
-"rev":"ccc76edf9ad92fc0dd749d98240031fe05e8cb6e",
-"sha256":"1if340j4s6aidpnax7b1bds09gsssdjh8acddqddh3xyk0ksnmms",
+"rev":"5d0bb104038c4ef48aa94188ce74e46c4968f699",
+"sha256":"1ib6dnz6028rk1vk4zikly7bl41gxqz4pfkwmsb1228d6xq17ha7",
 "date":null
 },
-"source_storepath":"/nix/store/fyfgprgmki0d7drhpfzqh7wxqi1sprn6-source",
-"nixpkgs_storepath":"/nix/store/g50p5jviymrqv5118f9qhpbdg0g0klya-source",
-"nur_combined_rev":"277af31bdc0706f2ae1071a6659874dc0d1869a4",
+"source_storepath":"/nix/store/h75ql0c1l5bx7vxdc06cnd0fwzr443ya-source",
+"nixpkgs_storepath":"/nix/store/rsyacikvyxsz6a1m3z6v8kn3h04c7di8-source",
+"nur_combined_rev":"cd2ae8aa580b50955c7276dcc1372e92778bd036",
 "packages":{
 "beefetch":{
-"drvPath":"/nix/store/fdcgwvwn04bnw2jdklfwz56lwz11gvk6-beefetch-3.0.0.drv",
+"drvPath":"/nix/store/f3wpiy9w8x2zngvjvhbarvkqricnvh6l-beefetch-3.0.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -250,6 +250,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -404,6 +405,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -563,6 +565,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -588,7 +591,7 @@
 "version":"0.4.0"
 },
 "firefox-addons.media-harvest":{
-"drvPath":"/nix/store/29n21d32zih3q12gxgwsdx7lxsm3h97p-media-harvest-4.5.12.drv",
+"drvPath":"/nix/store/5858d23k7zniswqnj67qkdkjrhykgvwf-media-harvest-4.5.13.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -647,7 +650,7 @@
 "*://x.com/*",
 "*://*.x.com/*"
 ],
-"name":"media-harvest-4.5.12",
+"name":"media-harvest-4.5.13",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -728,6 +731,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -743,14 +747,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"media-harvest-4.5.12",
+"name":"media-harvest-4.5.13",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"media-harvest",
 "system":"x86_64-linux",
-"version":"4.5.12"
+"version":"4.5.13"
 },
 "firefox-addons.plasma-integration":{
 "drvPath":"/nix/store/sy7yixda5iwmw87snhid1d0p2bgs85yz-plasma-integration-2.2.1.drv",
@@ -891,6 +895,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1048,6 +1053,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1207,6 +1213,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1366,6 +1373,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1525,6 +1533,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1702,6 +1711,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1865,6 +1875,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1890,7 +1901,7 @@
 "version":"2.50.0"
 },
 "molten":{
-"drvPath":"/nix/store/99qivsaadj0bfk5451v4fd1kbjdzlsz1-molten-0.2.0.drv",
+"drvPath":"/nix/store/kssz02i4bd1n2gp9v1nam6ffw84ffl7h-molten-0.2.0.drv",
 "meta":{
 "available":true,
 "broken":false,
