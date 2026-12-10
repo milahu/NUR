@@ -39,10 +39,10 @@
   };
   opencode = {
     pname = "opencode";
-    version = "v2.4.6";
+    version = "v2.5.0";
     src = fetchurl {
-      url = "https://github.com/anomalyco/opencode/releases/download/v2.4.6/opencode-linux-x64.tar.gz";
-      sha256 = "sha256-/qAyNv6CXJ/N6+h53CJ9iAMVgGVnafs4dCzN18zpD6k=";
+      url = "https://github.com/anomalyco/opencode/releases/download/v2.5.0/opencode-linux-x64.tar.gz";
+      sha256 = "sha256-L5jM366yMLAs78IIjPVQvTW8TiURjR5N702pU6zT4Sg=";
     };
   };
   python-jwt = {
@@ -78,14 +78,14 @@
   };
   xgen = {
     pname = "xgen";
-    version = "172e5562e79c4d80449c65ed2b14c966af25f9a8";
+    version = "c46e53822a572044333cc51d37380fe187be84e2";
     src = fetchFromGitHub {
       owner = "xuri";
       repo = "xgen";
-      rev = "172e5562e79c4d80449c65ed2b14c966af25f9a8";
+      rev = "c46e53822a572044333cc51d37380fe187be84e2";
       fetchSubmodules = false;
-      sha256 = "sha256-mld5Mx/QaSSHHYhyud+NneBHghx6ONFdj5jm5NNWfPw=";
+      sha256 = "sha256-bcVmGvsR/o+/YomQT/Bbw8KWzRo/lZIUpd1eUI/B/Lk=";
     };
-    date = "2026-10-30";
+    date = "2026-12-05";
   };
 }
