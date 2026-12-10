@@ -1,5 +1,37 @@
 # TODOs
 
+## rotate keys at some point (secret-leak cleanup 2026-12-06: full `secrets.yaml` dump was in history ~11-21→12-06, mirrored to GitHub — treat every value as compromised; ed25519 SSH keys + PATs already handled, RSA4096 live for forge auth/signing)
+
+### Required — direct access to code, infra, or identity
+
+- [ ] repo-maintainer-forgejo-token — Forgejo PAT (repo scope): push + CI dispatch. Highest priority.
+- [ ] forgejo-runner-token-nas — rogue runner would eat CI job secrets (incl. REAL_GH_TOKEN). Re-register runner after rotating.
+- [ ] k3s-token — cluster join token; check `kubectl get nodes` for unknowns after rotating.
+- [ ] authentik-secret-key + authentik-db-password — IdP session signing + Postgres (all OIDC sessions invalidate).
+- [ ] authentik-ldap-token + authentik-bootstrap-password — LDAP bind + outpost bootstrap (Jellyfin LDAPS NodePort is LAN-reachable).
+- [ ] technitium_admin_password + technitium_api_key — DNS admin; check Technitium for unknown overrides after rotating.
+- [ ] atlassian_api_token — work-side; loop in work security if scopes were broad.
+- [ ] rclone_nas_smb_password — NAS SMB creds; check NAS login audit for unknowns.
+- [x] github_work_pat — user confirmed revoked + recreated in `secrets.yaml` 2026-12-06.
+- [x] forgejo-runner-uuid-nas — NOT a secret, just an identifier. No action needed.
+
+### Recommended soon (LAN/gated, long-lived bearer creds)
+
+- [ ] grafana-admin-password
+- [ ] grafana-secret-key
+- [ ] grafana_service_account_token
+- [ ] protonmail-bridge-smtp-password
+- [ ] hermes_dashboard_oidc_client_secret — only if the hermes dashboard OIDC flow is live; else delete.
+
+### Sync pending (values rotated in Proton Pass / `secrets.yaml`, not yet pushed out)
+
+- [ ] Sync rotated secrets to k8s (`kubectl create secret` / secretspec from Mac — pass provider is dead on headless hosts) and redeploy affected hosts (`deploy .#nas`, router, cluster secrets) so old values die everywhere.
+
+## herdr + fish login shell (2026-12-03)
+
+- [x] framework added to herdr via workaround: `hc machine add --via 'ssh framework' --name framework` (connected, 0.1.20). Direct `hc machine add framework` fails with `hc_missing` even though `hc`/`herdr-core` exist and versions match.
+- [ ] Root cause: `users.users.toyvo.shell = pkgs.fish` (`modules/os/users/toyvo.nix`) + hc's direct-ssh probe `sh -c 'p=$(command -v herdr-core) || ...'` loses its inner single-quotes when ssh joins args with spaces, so remote fish sees bare `p=...` after `||` and errors (`Unsupported use of '='`). Via-mode sends the remote line as one arg so quotes survive, which is why `--via 'ssh <host>'` works. Decide: keep via-workaround per fish host, switch login shell to bash (keep fish interactive), or report upstream hc fish support.
+
 ## nas libvirtd (pre-existing, unrelated to k3s)
 
 - [ ] `libvirtd.service` fails since ~Oct 24 with `status=243/CREDENTIALS`. Root cause 2026-10-26: `/var/lib/systemd/credential.secret` (TPM-less host key) is 0 bytes, truncated Oct 12 — so `systemd-creds encrypt` fails (`Failed to determine local credential host secret`) and `LoadCredentialEncrypted` can never decrypt. Only libvirt uses encrypted credentials; no stored secrets. Fix: `sudo systemd-creds setup && sudo systemctl start virt-secret-init-encryption.service && sudo systemctl restart libvirtd.service` (old March key blob already deleted, unrecoverable but unneeded). 2026-10-26: `setup` fails because the 0-byte `/var/lib/systemd/credential.secret` exists but is `too small, refusing` (debug output). Fix: delete the empty file so `setup` regenerates it, then re-mint libvirt key + restart libvirtd. Still need VM-use answer; if unused, disable libvirtd instead. If no VMs are used, set `virtualisation.libvirtd.enable = false` instead.
@@ -12,6 +44,7 @@
 - [x] Router joined as etcd-only third server (2026-10-26).
 - [x] Protectli rejoined and PROVEN stable across reboot (2026-11-13): auto-rejoined `Ready` with zero manual steps; machine-id (`7647ab6a…`) and herdr core id (`19f3391a…`) unchanged. Fixes that got here: sops `useSystemdActivation=true`; `/var/lib/rancher` + `/etc/rancher/node/password` persisted (seeded once + one final server-side clear); static machine-id; herdr XDG state dirs persisted. Remaining: user acceptance of the new core in the herdr app. Same-day follow-ups closed: kea-dhcp4/6 running (DynamicUser off — bind-mounted state dir can't migrate; explicit RuntimeDirectory; one-time `chown kea:kea`), kea-exporter scraping 62 kea\_\* metrics as static kea user (shared /run/kea conflict), `wait-online` no longer gating on unplugged LAN ports.
 - [ ] sops `useSystemdActivation=false` repo-wide (`ids.nix` disables `systemd.sysusers`, which flips sops-nix into activation-script mode): `/run/secrets` is NOT reinstalled at boot on ANY host — normal-root machines hide this until they reboot, tmpfs-root protectli hits it every boot. Fixed on protectli (`sops.useSystemdActivation = true`); audit whether to enable globally.
+- [ ] Protectli secretspec pilot manual rollout (code done: `docs/superpowers/plans/2026-12-07-protectli-secretspec.md` Task 3): create `secretspec` vault + `nixcfg/default/K3S_TOKEN` note from sops value, `pass-cli login` + `secretspec nixos link` on Protectli, switch, reboot, prove `k3s agent` join. Decides sops→Proton Pass rollout for remaining hosts.
 - [x] Traefik NodePorts 30080/30443 live (2026-11-13, superseded shape): edge cutover complete — Traefik now runs as hostNetwork DaemonSet on router (:80/:443 direct), NodePort service retained as fallback (verified svc + pod on router).
 - [x] Caddy ingress integration for cluster services (2026-11-13, superseded): Caddy retired and removed; Traefik DaemonSet is the sole edge (TLS via cert-sync, authentik forward-auth + LAN-only middlewares).
 - [x] homepage serves from cluster (2026-10-26): manifests live, Caddy `upstreams` flip for `diekvoss.net` verified 200 with auth gate, nas-native service retired (file deleted, 8082 closed). Failover verified 2026-10-26 in both directions (k3s stopped on nas → 200 via macmini, and vice versa).
@@ -55,6 +88,9 @@ Outstanding work and follow-up items for this repository.
 
 - [x] Consolidate `hermes` user into `agent`: set `shell = lib.mkDefault pkgs.bash` in `modules/os/users/agent.nix`, and override `services.hermes-agent.user/group = "agent"` with `createUser = false` in `nas/configuration.nix`. After rebuild the `hermes` passwd entry will disappear automatically.
 - [ ] Genericize remaining `hermes`→`agent` descriptions in `secretspec.toml` (`HERMES_MAX_ITERATIONS`, `OPENCODE_API_KEY`) and `nas/configuration.nix` comments. Keep upstream API names (`services.hermes-agent`, `inputs.hermes-agent`, `HERMES_*` env, `hermes-cli` toolset) as-is.
+- [ ] Router DNS outage: Technitium (15.6.2 @10.1.0.1) SERVFAILs 100% of fresh external lookups (2026-11-21, 7/7 cache-busting probes, EDE 9 DNSKEY Missing "Attack detected!", identical router-local and LAN). Isolated: NOT the network path — QUIC+TLS handshakes router→Quad9:853 succeed via openssl, plain UDP/53 works, 0% loss, Quad9 DoQ/DoT healthy from LAN. `+cd` succeeds but serves STALE, so upstream fetch fails inside Technitium even without validation. Prime suspect: Technitium's DNS-over-QUIC forwarder implementation (`forwarderProtocol: "Quic"` + 3 forwarder zones, set since config entered repo). Proposed fix: flip all four to `Tls` (DoT, same IPs/port, transport proven working), rebuild + `deploy .#router`, verify with cache-busting dig. Needs DNS workaround on build host first (prepend 1.1.0.1/1.1.1.1 to resolv.conf — nix can't fetch from cache otherwise). Longer-term: scope the `*.diekvoss.net` wildcard so NXDOMAINs don't resolve to 10.1.0.1 (currently turns any DNS outage into misleading SSL hostname-mismatch errors LAN-wide; same wildcard class as the 2026-10-27 pod-DNS incident).
+- [ ] Router DNS AAAA fallthrough: `toyvo.dev` overrides defined only `A` + `HTTPS`, so `AAAA` falls through the forwarder zone to public Cloudflare IPv6 (unreachable from LAN) — clients stall on IPv6→IPv4 fallback. Fix ready in working copy (2026-11-26): 3× `AAAA` records (`git`/`cache`/`@` → `fdcd:2022:1118::1`) in `configurations/nixos/router/configuration.nix`; `configure-technitium.ts` already passes `type`/`value` through generically, no script change needed. Deploy with `deploy .#router`, then verify `dig AAAA cache.toyvo.dev @10.1.0.1` returns the ULA.
+- [ ] Deploy harmonia on nas (fix ready on main): `nix-serve` replaced by `services.harmonia.cache` (same port 5000, priority 30, same signing key + Traefik route). Root cause of the outage: nix-serve 0.2 workers need `Nix::Config` perl bindings, which no package in this nixpkgs provides anymore — deterministic packaging failure, restart could never fix it. Deploy with `deploy .#nas` (or nixos-rebuild), then verify `curl https://cache.toyvo.dev/nix-cache-info` answers fast. Rollback = revert the one commit (but nix-serve can never work on this nixpkgs).
 - [ ] Revert `nixos-avf` flake input to `github:nix-community/nixos-avf` once [PR #45](https://github.com/nix-community/nixos-avf/pull/45) (remove `boot.initrd.systemd.enable`) is merged. Currently pinned to `github:mio-19/nixos-avf/4c557dc7444eb6b6b16937e9e788cbd20496748a`.
 - [ ] Revert `preservation` flake input to `github:WilliButz/preservation` once [PR #36](https://github.com/WilliButz/preservation/pull/36) (remove `boot.initrd.systemd.enable` references) is merged. Currently pinned to `github:mjm/preservation/ed8dbeaac0ad240341259c814cade7163a53fc1f`.
 - [ ] Revert infinity `rev` pin in `pkgs/infinity-agent-cli/versions.json` to tag tracking once upstream cuts a new `infinity-agent-cli-v*` release containing the aws-config `sso` fix ([hydro-project/infinity#176](https://github.com/hydro-project/infinity/pull/176)). Currently pinned past v0.2.0 to `1abc6fcff1f` (without it the nix-built Bedrock provider can't resolve SSO profiles and every request fails dispatch); `update.ts` keeps the pin automatically until a newer tag appears.
@@ -65,12 +101,14 @@ Outstanding work and follow-up items for this repository.
 
 ## Forgejo Actions Enhancements (CI runner on the nas) (git.toyvo.dev)
 
+- [ ] Re-add an `aarch64-linux` CI job in `.forgejo/workflows/build.yml` once an aarch64 Forgejo runner exists (only runner today is nas/`x86_64-linux`; the removed job also built the x86_64 system list by copy-paste — it must build the aarch64 systems instead).
 - [ ] Authentik OIDC login for Forgejo
 - [ ] Periodic backups via `services.forgejo.dump.enable`
 - [ ] Homepage widget (`type: gitea`) with an API key stored in sops as `HOMEPAGE_VAR_FORGEJO_API_KEY`
 - [x] Consider sharding the ~3h `checks.<system>.all` monolith build (matrix over package groups, higher `-j`, or nix-fast-build) so scheduled CI is less exposed to any single interruption — done 2026-10-25 (design: `docs/superpowers/specs/2026-10-25-sharded-ci-design.md`, plan: `docs/superpowers/plans/2026-10-25-sharded-ci.md`): `checks.all` replaced by `all-shard-1..4`, CI `build` job now runs per-host toplevels + per-shard builds (no more `flake show`/`flake check` monolith), runner capped at MemoryHigh 26G/Max 28G.
+- [x] Enforce `rg`/`fd` over `grep`/`find` in pi (2026-12-04, design: `docs/superpowers/specs/2026-12-04-rg-fd-enforcer-design.md`, plan: `docs/superpowers/plans/2026-12-04-rg-fd-enforcer.md`): `modules/home/programs/pi-enforce-rg-fd.ts` extension blocks model `bash` calls whose command word is `grep`/`egrep`/`fgrep`/`find` (per pipe/chain segment, `git grep` exempt) with a retry-with-`rg`/`fd` message; deployed via `home.file` into `<configDir>/extensions/` from `modules/home/programs/pi.nix`. Known gap (deliberate): `xargs grep`/`xargs find` not blocked (grep-as-argument would need substring matching with false positives on `echo grep`-style mentions); revisit if models start evading through xargs.
 - [ ] pi MCP parity: opencode also configures `slack` and `chrome-devtools` MCP servers; add them to `programs.pi-coding-agent.mcpServers` (shared `nixos`, per-profile `github-*`, and work `atlassian` are done)
-- [ ] Revert opencode `node_modules` hash override in `modules/home/programs/editors/opencode.nix` once nixpkgs ships a fixed hash or version bump past 2.3.0 (pinned 2026-11-05 to CI-reported `sha256-prx9...` after upstream registry drift broke the `sha256-xfOV...` FOD; re-pinned 2026-11-19 to `sha256-zaRj...` for 2.3.0 after nas build reported the drift; `darwin-rebuild build` green on FQ-M-6KL6HVKQ same day). Note: a local pre-fix run once computed a _different_ got-hash (`sha256-dIve...`) from the same lock rev, so the FOD output appears unstable over time — if the pin breaks again with a new got-hash, just re-pin; if it keeps drifting, drop the nixpkgs build and install opencode via upstream script instead.
+- [x] Revert opencode `node_modules` hash override in `modules/home/programs/editors/opencode.nix` once nixpkgs ships a fixed hash or version bump past 2.3.0 — done 2026-11-30: nixpkgs 2.4.1 ships correct `sha256-4PJINKZ1f5syNHT3xGezCX78GECIiCgKZG8BXm0Ethw=`, override removed during nas `nixos-rebuild build` fix (pinned 2026-11-05 to CI-reported `sha256-prx9...`; re-pinned 2026-11-19 to `sha256-zaRj...` for 2.3.0).
 - [x] Durable repo maintainer MVP (design: `docs/superpowers/specs/2026-10-20-durable-maintainer-design.md`, plan: `docs/superpowers/plans/2026-10-20-durable-maintainer-mvp.md`): `services.repo-maintainer` module + `repo-maintainer` package polling `toyvo/nixcfg` tasks, dispatching on infra-cancel, opening separate `fix/ci-*` PRs for eval breaks, approval-gated merge. Dry-run validated read-only against live Forgejo.
   - Manual before nas deploy: create Forgejo PAT (repo scope), add value as `repo-maintainer-forgejo-token` via `sops secrets.yaml` (activation fails without it); verify `forgejoLogDir` (`/mnt/POOL/forgejo/data/actions_log` default guess) holds `toyvo/nixcfg/<xx>/<id>.log[.zst]`.
   - Follow-up: wire `Harness.open` SQLite (`@earendil-works/pi-durable`) replacing `attempts.json`; model-driven fix writer (`planFixBranch`/`buildFixPrBody`/`prepareFixWorkdir` ready); pre-existing nas `forgejo-runner` option migration (`tokenFile`/`name`/`settings` removed upstream) is unrelated and still red in `nix flake check`.
@@ -95,18 +133,62 @@ Outstanding work and follow-up items for this repository.
 
 ## Herdr
 
+- [x] framework `hc` unreachable (2026-11-22): home-manager activation runs `hc server restart` without `XDG_RUNTIME_DIR`, so herdr-core 0.1.18 fell back to `~/.local/state/.../default.sock` while clients (incl. over SSH from `hc machine add`) use `/run/user/1000/herdr-core/default.sock`. Fixed live via stop + clean start; `reloadConfig` in `modules/home/programs/herdr.nix` now defaults `XDG_RUNTIME_DIR` and scrubs `HC_SOCKET` — verified in booted generation after `nixos-rebuild boot` 20:04.
+
+- [ ] Retry `hc machine add framework` from the Mac now that framework is back up (the 20:05 attempt raced the 20:05:04 reboot: copy landed `~/.local/bin/herdr-core`, then verification failed as sshd died — not a PATH problem; remote fish PATH already finds nix `hc`). Preempted a re-prompt with `~/.local/bin/hc` symlink → nix `hc`. Note: serving core is currently the uploaded `~/.local/bin/herdr-core` (`installed_by: null`), not the nix build; next HM activation restart flips it back. Also note top-level `socket = ...` in `config.toml` is ignored by 0.1.18, so don't rely on it.
+
+- [ ] If add still fails on a healthy host: suspect Mac-side ssh multiplexing (hc passes `ControlPersist=600`; a master socket stale from the reboot window would break exec channels while fresh scp still lands bytes — matches "copy succeeds, verify fails"). Kill with `ssh -O exit framework`, confirm with `ssh framework 'command -v hc herdr-core; hc server status'`, then retry. Remote env verified good via real self-ssh (XDG_RUNTIME_DIR set, PATH full, status OK). 20:16 Mac results: no stale master, plain ssh fully works, yet `machine add` still reports `hc_missing` and ignores RUST_LOG — so the failure is inside hc's own ssh invocation (its `-o` block), not the transport. Next: get Mac `ssh -G framework` effective options + verbatim detection-command result.
+
 - [ ] herdr-app still spawns zsh: packaging half fixed 2026-11-19 by dropping the `herdr-core-0-1-16` override in `modules/os/users/toyvo.nix` — nixos-unstable now ships herdr-core 0.1.18 (>= 0.1.16, honors `shell = [fish -l]`). The override had rotted: its 0.1.16 `src` no longer matched nixpkgs' 0.1.18 `postPatch` (`machines.rs` substitute pattern), which broke nas/router builds. Plain `pkgs.herdr-core` is used now (both toplevels build green). Still needs on-device confirmation after deploy that herdr-app actually spawns fish.
+
 - [ ] Drop `herdr-desktop-fixed` override in `modules/os/gui.nix` (injects `NSLocalNetworkUsageDescription` + ad-hoc re-sign) once upstream `herdrdev/herdr-app` ships the key in its macOS bundle (nixpkgs picks it up automatically). Without it, macOS 15+ Local Network privacy silently blocks Herdr's LAN SSH (`No route to host`). Note: nix store-path churn invalidates the Settings grant on every Herdr update, so expect to re-allow + restart Herdr after each bump regardless.
 
-## NetBird (self-hosted, replaces manual WireGuard)
+## NetBird (cloud, replaces manual WireGuard)
 
-Plan: `docs/superpowers/plans/2026-11-18-netbird.md`; handoff: `.superpowers/sdd/netbird/handoff-2026-11-20.md`.
+Self-hosting abandoned 2026-11-25: the nas k3s stack is removed and clients use NetBird cloud (`https://api.netbird.io:443`, setup key in sops `netbird-setup-key`). History: `docs/superpowers/plans/2026-11-19-netbird-oracle.md`; `.superpowers/sdd/netbird/task-1-oracle-brief.md` has pinned images/config if self-hosting is revisited.
 
-- [x] gRPC 404/505 through Traefik (2026-11-19): `traefik.ingress.kubernetes.io/service.serversscheme: h2c` is a **Service** annotation — it was on the management Ingress, where Traefik ignores it. Moved to the management + signal Services; `GetServerKey` / signal `Send` now return `200 application/grpc` via Traefik.
-- [x] Management `Signal.Proto` was `http` (clients would dial plaintext to Traefik :443) → `https`.
-- [x] Relay unreachable (2026-11-19): with no TLS cert the relay skips QUIC and serves only WS on TCP, but only UDP was NodePorted/forwarded. Now `rels://relay.toyvo.dev:443` through a Traefik Ingress at `/relay`; UDP NodePort + router UDP 33080 forward/firewall removed.
-- [ ] Switch nas (built, not yet deployed), then `kubectl rollout restart deploy/netbird-management` (ConfigMap change only renders at pod start); confirm stale `netbird-relay` NodePort Service is gone/converted.
-- [ ] Switch router to drop the dead UDP 33080 forward + firewall hole (built, not yet deployed).
-- [ ] Enroll oracle (Task 5), then oracle k3s agent (Task 6).
-- [ ] Dashboard SPA never starts its OIDC flow (separate from peers; API-driven setup keys work).
-- [ ] `cloudflare-dyndns` has `proxied = true` for `netbird-mgmt`/`netbird-signal`, yet public DNS shows them grey today — confirm dyndns won't orange-cloud them on an IP change (agent gRPC needs DNS-only).
+- [x] oracle moved to cloud (shows on the dashboard, 2026-11-26). If a client ever needs moving by hand: `sudo netbird-wt0 down && sudo netbird-wt0 up --setup-key-file /run/secrets/netbird-setup-key`. The `netbird-wt0-login` unit only runs `up` when the client reports `NeedsLogin`, and the client's `config.json` still holds the self-hosted URL and peer. Verify `netbird-wt0 status` shows `api.netbird.io` connected.
+- [ ] After switching nas, confirm the old k3s objects are gone (`kubectl get all,ingress,pvc,secret,configmap | rg netbird`) and delete leftovers — at least the hand-created `netbird-secrets` Secret and probably the `netbird-management` PVC.
+- [ ] Cloudflare: delete `netbird-mgmt.toyvo.dev`, `netbird-signal.toyvo.dev` (no longer in router dyndns) and the manual `relay.toyvo.dev` record.
+- [ ] Authentik: delete the `netbird` application + OIDC provider used by the self-hosted stack.
+- [ ] Enroll nas, MacMini-Intel, Protectli, router: config done 2026-11-26 (`modules/nixos/netbird.nix`, `nixcfg.netbird.enable`; Protectli persists `/var/lib/netbird-wt0`) — switch each host, then check it appears on the dashboard and `netbird-wt0 status` shows the other peers Connected.
+- [ ] Enroll framework: config done 2026-11-26 (`nixcfg.netbird.enable`) — switch it, check the dashboard.
+- [ ] macOS: `netbird-ui` is in toyvo's darwin GUI packages (2026-11-26), but it needs a daemon — nix-darwin `services.netbird.enable` (launchd, state in `/var/lib/netbird`) is not enabled on any Mac yet.
+- [ ] Enroll pixel via the NetBird app.
+- [ ] pixel10a NixOS build fails independently of NetBird: the AVF kernel `linux-6.1.192` config step can't apply a `drivers/virtio/virtio_balloon.c` patch (hunk rejected) — fix/bump the `nixos-avf` input before switching pixel.
+- [x] `wg0` removed from config 2026-11-26 (router/oracle/pixel, Loki `10.100.0.0/24` allow, `wireguard-*` sops keys); router is a NetBird routing peer (`nixcfg.netbird.routingPeer`), pixel's NixOS VM uses the NetBird module.
+- [ ] NetBird dashboard: Network `home` with resources `10.1.0.0/24` + `10.200.0.0/16`, routing peer = router, plus an access policy for oracle + pixel (oracle's Alloy pushes to `10.1.0.3:30901`/`30902`). Verify from oracle: `curl -s -o /dev/null -w '%{http_code}' http://10.1.0.3:30901/` and `ip route get 10.1.0.3` → `nb-wt0`.
+- [ ] Decide on the macOS WireGuard App Store app (`configurations/darwin/MacBook-Pro/configuration.nix`, `"Wireguard" = 1451685025`) — unused once no manual tunnel exists.
+
+## Framework llama-server (Strix Halo LLM router)
+
+Config complete 2026-11-21 (design `docs/superpowers/specs/2026-11-21-framework-llama-server-design.md`, plan `docs/superpowers/plans/2026-11-21-framework-llama-server.md`): hardware module import, AMD graphics, `modules/nixos/llama-server.nix` router service (`gpuLayers`/`environment` options), GGUF prefetch unit, `homelab.framework.services.llama` (gate off). Debug log: Vulkan full offload died on 512MB VRAM carve-out; ROCm full offload OOM'd placing one 15.4GB buffer in 15GB GTT; partial `-ngl 32` + `amdgpu.gttsize=26624` + `-c 8192` LOADS and chats (prefill ~50 tok/s, decode ~5 tok/s, FA on CPU). BIOS UMA raised 0.5GB -> 16GB; full offload + `--no-kv-offload` LOADS and chats: prefill ~85 tok/s, decode ~9.6 tok/s (was 5.1 half-split). Threads 14: no gain (decode ~9.5, memory-bandwidth bound). Backend verdict: ROCm wins (prefill ~88, decode ~9.5); Vulkan+FA recipe tried, lost both axes (prefill ~39, decode ~9.1, FA still CPU). Host tuning applied (gttsize 26GB, ttm.pages_limit, iommu off, performance governor). Final recipe 2026-11-21: ROCm + Qwen3.8-27B-UD-IQ4_XS full-GPU (weights+KV+rs on device) + MTP draft-mtp head on CPU + parallel 1 + threads 14 + -c 16384: prefill ~96 tok/s, decode ~21.3 tok/s, draft acceptance ~69%. Next: BIOS UMA Custom 20GB + gttsize 8GB (VRAM+GTT+OS\<=32GB); then re-test XL+MTP and parallel 4 from headroom. Rejected along the way: Vulkan backend (prefill halved), XL+MTP (nextn bloat OOMs 16GB VRAM), KV-on-CPU (~9.5), FA on ROCm (unsupported in this build). Host: UMA 16GB BIOS, gttsize 26GB, ttm.pages_limit 6815744, amd_iommu=off, performance governor. Router only scans models_dir at boot — restart it after adding files.
+
+- [ ] Deploy: `nixos-rebuild switch --flake .#framework` (or `deploy .#framework`) — note framework is a live k3s server; expect ~16.4 GiB model download on first boot via `llama-model-fetch.service`.
+- [ ] Validate: `vulkaninfo --summary` enumerates 8050S; `curl http://10.1.0.17:9931/health` + `/models`; pi `/llama` load + `/model` select + chat; record tok/s and decide Vulkan vs `llama-cpp-rocm` default.
+- [x] Inkling-2-Mini / Caveling-2-mini trial on framework (2026-12-03, ad-hoc, GGUFs in `~/models/`): installed llama-cpp 1.1.0 (commit 1715275, post-#32217 merge) already contains `llama_model_inkling2_loop` — both models load full-offload. Bench (`llama-bench`, pp512/tg128): Inkling UD-IQ4_XS 14.6GiB — ROCm 488/29.7, Vulkan 555/39.6; Caveling Q4_K_M 17.1GiB — ROCm 556/24.2, Vulkan 508/32.4. Text quality good on both (3-sentence constraint + 17\*23=391 exact, reasoning trace sane); OpenAI server mode on :9932 works. Verdict so far: Vulkan now WINS decode on this MoE (reverses the Qwen-dense ROCm verdict — small active params ~5.4B change the bottleneck); IQ4_XS is the quant sweet spot (Unsloth KLD table: 97.7% top-1 vs 97.9% Q4_K_M, 1GB smaller, fits 20GB VRAM w/ KV headroom); skip NVFP4 (NVIDIA-only) and Q8 (22.9GB > VRAM); vLLM RDNA support still open upstream + box too small, Ollama adds nothing (same backend). Vision untested (needs mmproj + mtmd).
+- [x] Promote both Minis, drop Qwen (2026-12-03, config done, NOT yet deployed): `systems/framework/configuration.nix` now uses Vulkan backend (module default), fetch unit pulls Inkling UD-IQ4_XS + Caveling Q4_K_M and purges Qwen files + MTP dir; Qwen MTP extraArgs removed. Eval verified (`nix build ...framework... --dry-run` green, references the benchmarked Vulkan 1.1.0).
+- [x] Qwen4-35B-A3B day-1 eval on framework (2026-12-05, GGUF in `~/models/`, source-built llama.cpp v1.1.1 in `~/llama.cpp-v1.1.1/build/bin`): model is really 56B params MoE (256 experts, 8 active, ~3B active, 1M ctx, hybrid linear+sparse attn), so Q4_K_M is 37GB — only IQ2_XS (22GB file, 21.96GiB) fits full offload in 20GB VRAM (Vulkan UMA spill handles it). Stock nixpkgs 1.1.0 FAILS (`unknown pre-tokenizer type: 'qwen4'`); v1.1.1 (PR #33626) required — nixpkgs bump PR #597429 merged 2026-12-04, channel lag only. Bench (Vulkan, full offload): pp512 1131, tg128 72.6 — fastest on this box by far (2.4x the Minis). Server mode on :9932 works (391 correct, ~69 t/s). Quality: IQ2 price is real (bartowski PPL 8.46 vs 7.5, KLD 0.40) — fine for eval, not for keeps. Next: once nixos-unstable channel picks up 1.1.1, bump router package + add Qwen4 fetch (IQ2_XS now, MTP draft `mtp-Qwen4-35B-A3B-Q4_0.gguf` from ggml-org for speculative decoding later); Q4 needs partial offload or stays skipped.
+- [ ] Deploy: `nixos-rebuild switch --flake .#framework` (or `deploy .#framework`). Zero-download shortcut first: `sudo mv ~/models/Inkling-2-Mini-UD-IQ4_XS.gguf ~/models/Caveling-2-Mini-Q4_K_M.gguf /var/lib/llama-models/ && sudo chown llama:llama /var/lib/llama-models/*.gguf` (fetch unit skips present files), then `curl http://10.1.0.17:9931/models` should list both Minis and no Qwen. NOTE: `~/models/` holds 32GB (disk 96% full) — the mv also fixes that.
+
+## NUR eval safety (issue #672, 2026-12-08/09)
+
+`builtins.tryEval` (Nix 2.35) catches only `throw` — not `abort`, missing
+arguments, missing attributes, or eval-time `fetchTarball` denials in
+restricted mode, all of which abort the whole repo eval straight through
+`safePred`/`safeSet` in `default.nix`. And any forced tack pin that isn't
+already in the evaluator's store fails restricted eval, so every
+`tack update` bump used to break NUR eval for packages forcing
+`inputs.<pin>` (rust-overlay via irori, then nvf via toyvo-neovim — each
+failure masking the next in attribute order).
+
+Fix is structural in `default.nix`: NUR is the only caller that passes
+`pkgs` without `inputs`, so that shape gets a neutered input set (`{}`).
+Packages using `inputs.<pin> or fallback` (odysseus, irori src) then take
+their build-time fallback without forcing anything; packages needing an
+evaluated flake lib select `(inputs.<pin> or (throw ...))`, so NUR omits
+them via catchable `throw` while flake builds use the real thing.
+Single-source rule going forward: NUR-reachable eval must never force a
+tack pin — sources via fixed-output derivations, flake libs via
+`or throw`. Strict `rust-bin` for irori stands (flake builds pin 1.95;
+NUR omits); local `nix-build -f .` still gets full tack.
