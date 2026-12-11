@@ -1,19 +1,19 @@
 {
 "name":"ijohanne",
-"fetch_time":0.652,
-"eval_time":2.391,
+"fetch_time":1.109,
+"eval_time":1.317,
 "source":{
 "url":"https://github.com/ijohanne/nur-packages",
-"rev":"daccdae3d6855a0cfba4c0b3d1dec0821ed3e437",
-"sha256":"10k4sz305n2r96bjbkflw99bg0qpxj1c84f0fcbr3cgx9a80bh15",
+"rev":"0a66209b7cf848961151b49812486485c33400ef",
+"sha256":"0bz3pj2bi2scnpnjqgk8y1mlf0azgvywb08yi4sl8aa5f187nsqf",
 "date":null
 },
-"source_storepath":"/nix/store/3c877mryfmzc1gghpwq03zl5fc162msp-source",
-"nixpkgs_storepath":"/nix/store/zny2ijhx8l2d7b514li42rahj2l1qrv6-source",
-"nur_combined_rev":"3eeef9a46fd915bf84d439a426e85f2a252b9498",
+"source_storepath":"/nix/store/bw65z4yp0vfghjmlr0vgh3l18l358n98-source",
+"nixpkgs_storepath":"/nix/store/rsyacikvyxsz6a1m3z6v8kn3h04c7di8-source",
+"nur_combined_rev":"5a62f4537a030d779e30d7419a04107e42cc34fc",
 "packages":{
 "agent-skills-cli":{
-"drvPath":"/nix/store/48ak8m0h7rrqzwg9rpjq2b7zv136p6pl-agent-skills-cli-1.1.7.drv",
+"drvPath":"/nix/store/nnk1f4vp3pd29r1wm6fgvxha5mfk5fjc-agent-skills-cli-1.1.7.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -92,7 +92,7 @@
 "version":"1.1.7"
 },
 "ccd-tools":{
-"drvPath":"/nix/store/1r7qxq7vwlx741vgidgf3s07qv2f8dn6-ccd-tools-0.1.0.drv",
+"drvPath":"/nix/store/dwmf0i50cqbm8ydvwhvsb64s38ii0c0b-ccd-tools-0.1.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -212,7 +212,7 @@
 "version":"0.1.0"
 },
 "discord-ai-bot":{
-"drvPath":"/nix/store/hsqk94a329kfbsb56klchjq7dskbc48s-discord-ai-bot-0.1.0.drv",
+"drvPath":"/nix/store/ipxv0jr45vl1p6n2smfjr6308i7q8i5p-discord-ai-bot-0.1.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -348,7 +348,7 @@
 "version":"0.1.0"
 },
 "firefox-hardened":{
-"drvPath":"/nix/store/270avl9l7lpcc5nyc4lgkyzdq688avjh-firefox-153.8.0esr.drv",
+"drvPath":"/nix/store/w6zfsji5g6mrqgnrcnk6qmm8wwdx9hsc-firefox-153.8.0esr.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -466,7 +466,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/zny2ijhx8l2d7b514li42rahj2l1qrv6-source/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-153.nix",
+"file":"/nix/store/rsyacikvyxsz6a1m3z6v8kn3h04c7di8-source/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-153.nix",
 "line":22
 },
 "maxSilent":14400,
@@ -1127,7 +1127,7 @@
 "version":""
 },
 "nixpkgs-firefox-addons":{
-"drvPath":"/nix/store/a5yh1z55fsb7y7cbrr29axmmnd35r1al-nixpkgs-firefox-addons-0.8.0.drv",
+"drvPath":"/nix/store/i0ajq4dlqq1vzdch4r913mynn2r2gpb6-nixpkgs-firefox-addons-0.8.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1188,7 +1188,7 @@
 ],
 "maintainersPosition":{
 "column":55,
-"file":"/nix/store/zny2ijhx8l2d7b514li42rahj2l1qrv6-source/pkgs/development/haskell-modules/generic-builder.nix",
+"file":"/nix/store/rsyacikvyxsz6a1m3z6v8kn3h04c7di8-source/pkgs/development/haskell-modules/generic-builder.nix",
 "line":1105
 },
 "name":"nixpkgs-firefox-addons-0.8.0",
@@ -1284,6 +1284,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1885,6 +1886,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
