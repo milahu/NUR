@@ -47,8 +47,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
       src
       ;
     inherit pnpm;
-    hash = "sha256-S7xM5GLxQahOk1Mpter2kCkSxyntfN1tEexGJSRjhLE=";
-    fetcherVersion = 4;
+    hash = "sha256-E0c3tAdFIUTcINB+kcoKOdfqA7JRoo4cYDyJ2jIeQpw=";
+    fetcherVersion = 5;
   };
 
   nativeBuildInputs = [
@@ -131,10 +131,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "Desktop download manager for files, torrents and streams";
     homepage = "https://github.com/AnInsomniacy/rayburst";
     changelog = "https://github.com/AnInsomniacy/rayburst/releases/tag/${finalAttrs.src.tag}";
-    license = with lib.licenses; [
-      mit
-      gpl2Plus
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        mit
+        gpl2Plus
+      ];
     sourceProvenance = with lib.sourceTypes; [
       fromSource
       # ships a binary of aria2c fork

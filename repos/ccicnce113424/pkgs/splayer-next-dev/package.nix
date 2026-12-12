@@ -55,8 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
       prePatch
       ;
     inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-2DjY+TM99LU6/FVYdeyo1gRoikc7AW50EHqo5Ij1UU4=";
+    fetcherVersion = 5;
+    hash = "sha256-3hNu70wwUY9kB6RiRPR+pwghySopAgZlsPxzqkDmrIM=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
@@ -193,11 +193,13 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Cross-platform desktop music player with rich lyric support and wide audio format compatibility";
     homepage = "https://github.com/SPlayer-Dev/SPlayer-Next";
     changelog = "https://github.com/SPlayer-Dev/SPlayer-Next/releases/tag/v${finalAttrs.version}";
-    license = with lib.licenses; [
-      agpl3Only
-      gpl3Only # ffmpeg_audio_sys
-      lgpl21Plus # bundled FFmpeg
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        agpl3Only
+        gpl3Only # ffmpeg_audio_sys
+        lgpl21Plus # bundled FFmpeg
+      ];
     sourceProvenance = with lib.sourceTypes; [
       fromSource
       binaryBytecode # resources/afp/afp.wasm.mjs

@@ -31,19 +31,11 @@ lib.makeScope pkgs.newScope (
 
     dav2d = self.callPackage ./dav2d/package.nix { };
 
+    discratcher = self.callPackage ./discratcher/package.nix { };
+
     doona-lite = self.doona-web.override { isLite = true; };
 
     doona-web = self.callPackage ./doona-web/package.nix { };
-
-    dorion-git =
-      let
-        info = lib.importJSON ./dorion-git/src-info.json;
-      in
-      self.callPackage ./dorion-git {
-        inherit (info) hash upstreamVersion;
-        cefInfo = info.cef;
-        sources = fetchedSrc.dorion-git;
-      };
 
     dxvk-gplall-bin-w32 = self.callPackage ./dxvk-gplall-bin rec {
       sources = fetchedSrc.dxvk-gplall;
