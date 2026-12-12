@@ -1,87 +1,163 @@
 error:
-… from call site
-  at ./packages.nix:38:20:
-    37|     in
-    38|     (lib.mapAttrs (_: packagePath: self.callPackage packagePath { }) packageFiles)
-      |                    ^
-    39|     // {
-
-… while calling anonymous lambda
-  at ./packages.nix:38:23:
-    37|     in
-    38|     (lib.mapAttrs (_: packagePath: self.callPackage packagePath { }) packageFiles)
-      |                       ^
-    39|     // {
-
-… from call site
-  at ./packages.nix:38:36:
-    37|     in
-    38|     (lib.mapAttrs (_: packagePath: self.callPackage packagePath { }) packageFiles)
-      |                                    ^
-    39|     // {
-
-… while calling anonymous lambda
-  at <nixpkgs> + /lib/customisation.nix:312:19:
-   311|     in
-   312|     autoArgs: fn: args:
-      |                   ^
-   313|     let
-
-… while calling a functor (an attribute set with a '__functor' attribute)
-  at <nixpkgs> + /lib/customisation.nix:327:7:
-   326|     if unpassedArgs == { } || all (value: value) (attrValues unpassedArgs) then
-   327|       makeOverridable f allArgs
+… while evaluating attribute 'cargoDeps' of derivation 'agent2api-3.6.8'
+  at <nixpkgs> + /pkgs/build-support/rust/build-rust-package/default.nix:96:7:
+    95|
+    96|       cargoDeps =
       |       ^
-   328|     else
+    97|         if cargoVendorDir != null then
+
+… while calling the 'derivationStrict' builtin
+  at «nix-internal»/derivation-internal.nix:37:12:
+    36|
+    37|   strict = derivationStrict drvAttrs;
+      |            ^
+    38|
+
+… while evaluating derivation 'cargo-vendor-dir'
+  whose name attribute is located at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:651:11
+
+… while evaluating attribute 'buildCommand' of derivation 'cargo-vendor-dir'
+  at <nixpkgs> + /pkgs/build-support/trivial-builders/default.nix:88:9:
+    87|         inherit name;
+    88|         buildCommand = lib.toFunction buildCommand finalAttrs;
+      |         ^
+    89|         passAsFile = defaultPassAsFile ++ (userAttrs.passAsFile or [ ]);
 
 … from call site
-  at <nixpkgs> + /lib/customisation.nix:157:9:
-   156|       mirrorArgs = g: {
-   157|         __functor = self: g;
-      |         ^
-   158|         __functionArgs = fArgs;
+  at <nixpkgs> + /pkgs/build-support/trivial-builders/default.nix:88:24:
+    87|         inherit name;
+    88|         buildCommand = lib.toFunction buildCommand finalAttrs;
+      |                        ^
+    89|         passAsFile = defaultPassAsFile ++ (userAttrs.passAsFile or [ ]);
 
-… while calling 'f''
-  at <nixpkgs> + /lib/customisation.nix:162:9:
-   161|       f' =
-   162|         origArgs:
-      |         ^
-   163|         let
+… while calling 'toFunction'
+  at <nixpkgs> + /lib/trivial.nix:1236:16:
+  1235|   */
+  1236|   toFunction = v: if isFunction v then v else k: v;
+      |                ^
+  1237|
 
 … while evaluating a branch condition
-  at <nixpkgs> + /lib/customisation.nix:178:9:
-   177|         in
-   178|         if isAttrs result then
-      |         ^
-   179|           result
-
-… while calling the 'isAttrs' builtin
-  at <nixpkgs> + /lib/customisation.nix:178:12:
-   177|         in
-   178|         if isAttrs result then
-      |            ^
-   179|           result
+  at <nixpkgs> + /lib/trivial.nix:1236:19:
+  1235|   */
+  1236|   toFunction = v: if isFunction v then v else k: v;
+      |                   ^
+  1237|
 
 … from call site
-  at <nixpkgs> + /lib/customisation.nix:164:20:
-   163|         let
-   164|           result = f origArgs;
-      |                    ^
-   165|
+  at <nixpkgs> + /lib/trivial.nix:1236:22:
+  1235|   */
+  1236|   toFunction = v: if isFunction v then v else k: v;
+      |                      ^
+  1237|
 
 … while calling anonymous lambda
-  at ./by-name/tw/twindesk/package.nix:1:1:
-     1| {
-      | ^
-     2|   pkgs,
+  at <nixpkgs> + /lib/trivial.nix:1144:5:
+  1143|     in
+  1144|     f:
+      |     ^
+  1145|     # Equivalent to `isLambda f || (f ? __functor && isFunction f.__functor && isFunction (f.__functor f))`
 
-… while calling the 'import' builtin
-  at ./by-name/tw/twindesk/package.nix:18:15:
-    17|   # Supply this repository's nixpkgs so the upstream flake lock is not needed.
-    18|   upstream = (import "${src}/flake.nix").outputs {
+… in the left operand of the OR (||) operator
+  at <nixpkgs> + /lib/trivial.nix:1148:5:
+  1147|     isLambda f
+  1148|     || (
+      |     ^
+  1149|       f ? __functor
+
+… while calling the 'isFunction' builtin
+  at <nixpkgs> + /lib/trivial.nix:1147:5:
+  1146|     # but faster when `f.__functor` and `f.__functor f` are both lambdas.
+  1147|     isLambda f
+      |     ^
+  1148|     || (
+
+… while calling the 'toString' builtin
+  at <nixpkgs> + /pkgs/build-support/rust/import-cargo-lock.nix:351:28:
+   350|
+   351|             for crate in ${toString depCrates}; do
+      |                            ^
+   352|               # Link the crate directory, removing the output path hash from the destination.
+
+… while calling the 'deepSeq' builtin
+  at <nixpkgs> + /pkgs/build-support/rust/import-cargo-lock.nix:125:15:
+   124|   # being evaluated otherwise, since there could be no git dependencies.
+   125|   depCrates = deepSeq gitShaOutputHash (map mkCrate depPackages);
       |               ^
-    19|     self = src.outPath;
+   126|
 
-… while realising the context of path '/nix/store/k180j1sqwx9mgssfdkfxvhcrdrgf96iy-source/flake.nix'
+… from call site
+  at <nixpkgs> + /pkgs/build-support/rust/import-cargo-lock.nix:138:22:
+   137|   # individually.
+   138|   gitShaOutputHash = mapAttrs' (
+      |                      ^
+   139|     nameVer: hash:
 
-error: path '/nix/store/hfpb0m3p4dy2y2ny0alwdxj3974hkf30-source.drv' is not valid
+… while calling 'mapAttrs''
+  at <nixpkgs> + /lib/attrsets.nix:1045:18:
+  1044|   */
+  1045|   mapAttrs' = f: set: listToAttrs (mapAttrsToList f set);
+      |                  ^
+  1046|
+
+… while calling the 'listToAttrs' builtin
+  at <nixpkgs> + /lib/attrsets.nix:1045:23:
+  1044|   */
+  1045|   mapAttrs' = f: set: listToAttrs (mapAttrsToList f set);
+      |                       ^
+  1046|
+
+… while evaluating the `name` attribute of an element of the list passed to builtins.listToAttrs
+  at <nixpkgs> + /pkgs/build-support/rust/import-cargo-lock.nix:145:7:
+   144|     {
+   145|       name = rev;
+      |       ^
+   146|       value = hash;
+
+… while calling the 'listToAttrs' builtin
+  at <nixpkgs> + /pkgs/build-support/rust/import-cargo-lock.nix:128:18:
+   127|   # Map package name + version to git commit SHA for packages with a git source.
+   128|   namesGitShas = listToAttrs (map nameGitSha (filter (pkg: hasGitPrefix pkg.source) depPackages));
+      |                  ^
+   129|
+
+… while calling the 'map' builtin
+  at <nixpkgs> + /pkgs/build-support/rust/import-cargo-lock.nix:128:31:
+   127|   # Map package name + version to git commit SHA for packages with a git source.
+   128|   namesGitShas = listToAttrs (map nameGitSha (filter (pkg: hasGitPrefix pkg.source) depPackages));
+      |                               ^
+   129|
+
+… while calling the 'filter' builtin
+  at <nixpkgs> + /pkgs/build-support/rust/import-cargo-lock.nix:128:47:
+   127|   # Map package name + version to git commit SHA for packages with a git source.
+   128|   namesGitShas = listToAttrs (map nameGitSha (filter (pkg: hasGitPrefix pkg.source) depPackages));
+      |                                               ^
+   129|
+
+… while calling the 'filter' builtin
+  at <nixpkgs> + /pkgs/build-support/rust/import-cargo-lock.nix:118:17:
+   117|   # safely skip it.
+   118|   depPackages = filter (p: p ? "source") packages;
+      |                 ^
+   119|
+
+… while calling the 'fromTOML' builtin
+  at <nixpkgs> + /pkgs/build-support/rust/import-cargo-lock.nix:107:20:
+   106|
+   107|   parsedLockFile = fromTOML lockFileContents;
+      |                    ^
+   108|
+
+… while evaluating the argument passed to builtins.fromTOML
+
+… while calling the 'readFile' builtin
+  at <nixpkgs> + /pkgs/build-support/rust/import-cargo-lock.nix:105:47:
+   104|   # shadows args.lockFileContents
+   105|   lockFileContents = if lockFile != null then readFile lockFile else args.lockFileContents;
+      |                                               ^
+   106|
+
+… while realising the context of path '/nix/store/hfp4ns3g9zpjzl2a838f3vx2q2vmhsw8-source/desktop-tauri/src-tauri/Cargo.lock'
+
+error: path '/nix/store/2q1n54k4jrsb80jynak94czsby168bgl-source.drv' is not valid
