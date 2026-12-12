@@ -111,7 +111,7 @@ Uncomment this if you use travis:
 <details>
 <summary><strong><code>librime</code></strong> — Rime Input Method Engine, the core library</summary>
 
-- **Version:** `1.17.0`
+- **Version:** `1.18.0`
 - **License:** BSD-3-Clause
 - **Homepage:** [https://rime.im/](https://rime.im/)
 - **Build:** `nix build github:XYenon/nur-packages#librime`
@@ -141,7 +141,7 @@ Uncomment this if you use travis:
 <details>
 <summary><strong><code>magpie</code></strong> — Manage models, providers, and accounts for AI coding agents in one place</summary>
 
-- **Version:** `0.1.6138`
+- **Version:** `0.1.6328`
 - **License:** MIT
 - **Homepage:** [https://github.com/yetone/magpie](https://github.com/yetone/magpie)
 - **Build:** `nix build github:XYenon/nur-packages#magpie`
@@ -231,7 +231,7 @@ Uncomment this if you use travis:
 <details>
 <summary><strong><code>pleroma</code></strong> — ActivityPub microblogging server</summary>
 
-- **Version:** `2.11.1`
+- **Version:** `2.12.0`
 - **License:** AGPL-3.0-only
 - **Homepage:** [https://pleroma.social](https://pleroma.social)
 - **Build:** `nix build github:XYenon/nur-packages#pleroma`
@@ -261,7 +261,7 @@ Uncomment this if you use travis:
 <details>
 <summary><strong><code>rime-moegirl</code></strong> — RIME dictionary file for entries from zh.moegirl.org.cn</summary>
 
-- **Version:** `20261024`
+- **Version:** `20261211`
 - **License:** Unlicense
 - **Homepage:** [https://github.com/outloudvi/mw2fcitx](https://github.com/outloudvi/mw2fcitx)
 - **Build:** `nix build github:XYenon/nur-packages#rime-moegirl`
@@ -281,7 +281,7 @@ Uncomment this if you use travis:
 <details>
 <summary><strong><code>vodozemac-bindings-kazv</code></strong> — Language bindings for vodozemac</summary>
 
-- **Version:** `1.0.0-unstable-2026-11-09`
+- **Version:** `1.0.0-unstable-2026-12-12`
 - **License:** Apache-2.0
 - **Homepage:** [https://r.lily-is.land/the-kazv-project/vodozemac-bindings](https://r.lily-is.land/the-kazv-project/vodozemac-bindings)
 - **Build:** `nix build github:XYenon/nur-packages#vodozemac-bindings-kazv`
