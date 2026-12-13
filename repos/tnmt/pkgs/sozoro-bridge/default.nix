@@ -9,20 +9,28 @@
 }:
 
 buildNpmPackage (finalAttrs: {
-  pname = "ccpocket-bridge";
-  version = "1.110.0";
+  pname = "sozoro-bridge";
+  version = "1.145.0";
 
   src = fetchFromGitHub {
     owner = "K9i-0";
-    repo = "ccpocket";
+    repo = "sozoro";
     rev = "bridge/v${finalAttrs.version}";
-    hash = "sha256-DYAF9+XcG0nZflYx6Mk3aBZVeU/OBLvzy+k+gpZCYgk=";
+    hash = "sha256-gSjYhBwMbZOJNixtlYmEG4UTtAZeOU/IW1drOTQ74+w=";
   };
 
-  patches = [ ./sdk-process-claude-path.patch ];
+  # Let the wrapper pin the Claude Code binary; upstream offers no option for
+  # pathToClaudeCodeExecutable. Anchored on a single line instead of a diff so
+  # the frequent upstream edits around it don't break the update job.
+  postPatch = ''
+    substituteInPlace packages/bridge/src/sdk-process.ts \
+      --replace-fail \
+        'permissionMode: this._permissionMode ?? "default",' \
+        'permissionMode: this._permissionMode ?? "default", ...(process.env.CLAUDE_CODE_EXECUTABLE ? { pathToClaudeCodeExecutable: process.env.CLAUDE_CODE_EXECUTABLE } : {}),'
+  '';
 
   npmWorkspace = "packages/bridge";
-  npmDepsHash = "sha256-8+tIN6l7VHiKsDaj65DBNL2EEAfpa6jGuQrs1VF3Dpk=";
+  npmDepsHash = "sha256-1GJ7t6Ge9+klCWw1aiGdZobEUAmnlG8pf/WWaH5+Hv0=";
 
   nodejs = nodejs_22;
 
@@ -33,9 +41,9 @@ buildNpmPackage (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    bridgeOut=$out/lib/node_modules/@ccpocket/bridge
+    bridgeOut=$out/lib/node_modules/sozoro-bridge
     mkdir -p "$bridgeOut"
-    cp -r packages/bridge/dist "$bridgeOut/"
+    cp -r packages/bridge/dist packages/bridge/relay "$bridgeOut/"
     cp packages/bridge/package.json "$bridgeOut/"
 
     # Hoisted deps live at the monorepo root; move the tree under the bridge
@@ -50,10 +58,10 @@ buildNpmPackage (finalAttrs: {
     fi
 
     # Self-referential workspace symlink dangles once node_modules is moved.
-    rm -f "$bridgeOut/node_modules/@ccpocket/bridge"
+    rm -f "$bridgeOut/node_modules/sozoro-bridge"
 
     # claude-agent-sdk 0.3.x ProcessTransport spawns child processes but never
-    # attaches an error listener to the child's stdin Writable. When ccpocket
+    # attaches an error listener to the child's stdin Writable. When sozoro
     # races two codex app-server children (history canonicaliser + main
     # session) the loser's stdin closes, the next async write emits EPIPE on
     # the Socket, and the unhandled error crashes the bridge. Silence those
@@ -63,14 +71,14 @@ buildNpmPackage (finalAttrs: {
       "$bridgeOut/node_modules/@anthropic-ai/claude-agent-sdk/sdk.mjs"
 
     mkdir -p $out/bin
-    ln -s "$bridgeOut/dist/cli.js" $out/bin/ccpocket-bridge
+    ln -s "$bridgeOut/dist/cli.js" $out/bin/sozoro-bridge
     chmod +x "$bridgeOut/dist/cli.js"
 
     runHook postInstall
   '';
 
   postFixup = ''
-    wrapProgram $out/bin/ccpocket-bridge \
+    wrapProgram $out/bin/sozoro-bridge \
       --set CLAUDE_CODE_EXECUTABLE ${claude-code}/bin/claude \
       --prefix PATH : ${lib.makeBinPath [ claude-code ]}
   '';
@@ -85,9 +93,14 @@ buildNpmPackage (finalAttrs: {
 
   meta = {
     description = "Bridge server connecting Claude Agent SDK and Codex CLI to mobile devices";
-    homepage = "https://github.com/K9i-0/ccpocket";
-    license = lib.licenses.unfree;
-    mainProgram = "ccpocket-bridge";
+    homepage = "https://github.com/K9i-0/sozoro";
+    # The bridge itself is MIT, but the wrapper pins the unfree claude-code;
+    # listing unfree keeps ci.nix from evaluating it without allowUnfree.
+    license = with lib.licenses; [
+      mit
+      unfree
+    ];
+    mainProgram = "sozoro-bridge";
     platforms = lib.platforms.linux;
   };
 })
