@@ -1,6 +1,9 @@
 {
-  lib,
+  config,
   hostConfig,
+  inputs,
+  lib,
+  pkgs,
   ...
 }:
 let
@@ -43,6 +46,9 @@ in
 {
   programs.t3code = lib.optionalAttrs hostConfig.isGraphical {
     enable = true;
+    package = pkgs.t3code.override {
+      codex = config.programs.codex.package;
+    };
 
     clientSettings = {
       composerRichTextEnabled = false;
@@ -70,7 +76,7 @@ in
         # }
         {
           provider = "codex";
-          model = "gpt-6.2-astra";
+          model = "gpt-6.3-astra";
         }
         {
           provider = "codex";
@@ -161,10 +167,6 @@ in
           driver = "cursor";
           enabled = true;
           config.binaryPath = "cursor-agent";
-        };
-        grok = {
-          driver = "grok";
-          enabled = false;
         };
         opencode = {
           driver = "opencode";
