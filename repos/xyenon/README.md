@@ -61,7 +61,7 @@ Uncomment this if you use travis:
 <details>
 <summary><strong><code>cocoa-way</code></strong> — Native macOS Wayland compositor for running Linux apps</summary>
 
-- **Version:** `2.1.3`
+- **Version:** `2.1.4`
 - **License:** GPL-3.0-only
 - **Homepage:** [https://github.com/J-x-Z/cocoa-way](https://github.com/J-x-Z/cocoa-way)
 - **Build:** `nix build github:XYenon/nur-packages#cocoa-way`
@@ -141,7 +141,7 @@ Uncomment this if you use travis:
 <details>
 <summary><strong><code>magpie</code></strong> — Manage models, providers, and accounts for AI coding agents in one place</summary>
 
-- **Version:** `0.1.6328`
+- **Version:** `0.1.6343`
 - **License:** MIT
 - **Homepage:** [https://github.com/yetone/magpie](https://github.com/yetone/magpie)
 - **Build:** `nix build github:XYenon/nur-packages#magpie`
@@ -291,7 +291,7 @@ Uncomment this if you use travis:
 <details>
 <summary><strong><code>waypipe-darwin</code></strong> — Proxy for Wayland clients optimized for macOS/Darwin</summary>
 
-- **Version:** `0.11.2-darwin.1-unstable-2026-10-02`
+- **Version:** `0.11.3-darwin.1-unstable-2026-12-12`
 - **License:** GPL-3.0-or-later
 - **Homepage:** [https://github.com/J-x-Z/waypipe-darwin](https://github.com/J-x-Z/waypipe-darwin)
 - **Build:** `nix build github:XYenon/nur-packages#waypipe-darwin`
