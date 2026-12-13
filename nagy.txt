@@ -1,652 +1,172 @@
+unpacking 'github:nagy/emacs-bruvtab/6baebf55bc2080e7b55d76d27c1ead1d546e0e45' into the Git cache...
 error:
-… while evaluating attribute 'paths' of derivation 'all-converters'
-  at <nixpkgs> + /pkgs/build-support/trivial-builders/default.nix:615:9:
-   614|         passAsFile = defaultPassAsFile;
-   615|         paths = mapPaths (path: "${path}${stripPrefix}") paths;
-      |         ^
-   616|         buildCommand = ''
+… while evaluating the attribute 'emacsPackages'
+  at ./default.nix:93:3:
+    92|
+    93|   emacsPackages = emacsPackagesForScope pkgs.emacs.pkgs pkgs.emacs.pkgs;
+      |   ^
+    94|
 
-… while calling anonymous lambda
-  at <nixpkgs> + /pkgs/build-support/trivial-builders/default.nix:576:13:
-   575|           map (
-   576|             path:
-      |             ^
-   577|             if path == null then
-
-… from call site
-  at <nixpkgs> + /pkgs/build-support/trivial-builders/default.nix:582:15:
-   581|             else
-   582|               f path
-      |               ^
-   583|           );
-
-… while calling anonymous lambda
-  at <nixpkgs> + /pkgs/build-support/trivial-builders/default.nix:615:27:
-   614|         passAsFile = defaultPassAsFile;
-   615|         paths = mapPaths (path: "${path}${stripPrefix}") paths;
-      |                           ^
-   616|         buildCommand = ''
-
-… while calling the 'derivationStrict' builtin
-  at «nix-internal»/derivation-internal.nix:37:12:
-    36|
-    37|   strict = derivationStrict drvAttrs;
-      |            ^
-    38|
-
-… while evaluating derivation 'convert-org-to-typst'
-  whose name attribute is located at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:651:11
-
-… while evaluating attribute 'text' of derivation 'convert-org-to-typst'
-  at <nixpkgs> + /pkgs/build-support/trivial-builders/default.nix:137:11:
-   136|           name
-   137|           text
-      |           ^
-   138|           executable
-
-… while calling the 'concatStringsSep' builtin
-  at <nixpkgs> + /pkgs/build-support/trivial-builders/default.nix:319:11:
-   318|         export PATH="${
-   319|           lib.concatStringsSep ":" (
-      |           ^
-   320|             (lib.optionals (runtimeInputs != [ ]) [ (lib.makeBinPath runtimeInputs) ])
+… while evaluating the attribute 'bruvtab'
+  at <nixpkgs> + /lib/attrsets.nix:977:47:
+   976|   */
+   977|   nameValuePair = name: value: { inherit name value; };
+      |                                               ^
+   978|
 
 … from call site
-  at <nixpkgs> + /pkgs/build-support/trivial-builders/default.nix:320:54:
-   319|           lib.concatStringsSep ":" (
-   320|             (lib.optionals (runtimeInputs != [ ]) [ (lib.makeBinPath runtimeInputs) ])
-      |                                                      ^
-   321|             ++ (lib.optionals inheritPath [ "$PATH" ])
-
-… while calling anonymous lambda
-  at <nixpkgs> + /lib/strings.nix:649:5:
-   648|     in
-   649|     paths: concatColons (concatPaths paths);
-      |     ^
-   650|
-
-… while calling the 'concatStringsSep' builtin
-  at <nixpkgs> + /lib/strings.nix:649:12:
-   648|     in
-   649|     paths: concatColons (concatPaths paths);
-      |            ^
-   650|
-
-… while calling the 'concatMap' builtin
-  at <nixpkgs> + /lib/strings.nix:649:26:
-   648|     in
-   649|     paths: concatColons (concatPaths paths);
-      |                          ^
-   650|
-
-… while calling anonymous lambda
-  at <nixpkgs> + /lib/strings.nix:647:32:
-   646|     let
-   647|       concatPaths = concatMap (path: if path != null then [ (getOutput' path + "/" + subDir) ] else [ ]);
-      |                                ^
-   648|     in
-
-… while evaluating a branch condition
-  at <nixpkgs> + /lib/strings.nix:647:38:
-   646|     let
-   647|       concatPaths = concatMap (path: if path != null then [ (getOutput' path + "/" + subDir) ] else [ ]);
-      |                                      ^
-   648|     in
-
-… while evaluating the attribute 'config'
-  at <nixpkgs> + /lib/modules.nix:408:9:
-   407|         options = checked options;
-   408|         config = checked (removeAttrs config [ "_module" ]);
-      |         ^
-   409|         _module = checked (config._module);
-
-… while calling the 'seq' builtin
-  at <nixpkgs> + /lib/modules.nix:408:18:
-   407|         options = checked options;
-   408|         config = checked (removeAttrs config [ "_module" ]);
-      |                  ^
-   409|         _module = checked (config._module);
-
-… while evaluating a branch condition
-  at <nixpkgs> + /lib/modules.nix:311:9:
-   310|       checkUnmatched =
-   311|         if config._module.check && config._module.freeformType == null && merged.unmatchedDefns != [ ] then
-      |         ^
-   312|           let
-
-… in the right operand of the AND (&&) operator
-  at <nixpkgs> + /lib/modules.nix:311:72:
-   310|       checkUnmatched =
-   311|         if config._module.check && config._module.freeformType == null && merged.unmatchedDefns != [ ] then
-      |                                                                        ^
-   312|           let
-
-… while evaluating the attribute 'unmatchedDefns'
-  at <nixpkgs> + /lib/modules.nix:1051:7:
-  1050|
-  1051|       unmatchedDefns =
-      |       ^
-  1052|         if configs == [ ] then
-
-… while calling the 'concatLists' builtin
-  at <nixpkgs> + /lib/modules.nix:1062:13:
-  1061|           if rawUnmatched == { } then
-  1062|             concatLists (catUnmatched (attrValues resultsByName))
-      |             ^
-  1063|           else
-
-… while evaluating a branch condition
-  at <nixpkgs> + /lib/modules.nix:1005:21:
-  1004|                   unmatchedDefns =
-  1005|                     if nested.unmatchedDefns == [ ] then
-      |                     ^
-  1006|                       [ ]
-
-… while evaluating the attribute 'unmatchedDefns'
-  at <nixpkgs> + /lib/modules.nix:1051:7:
-  1050|
-  1051|       unmatchedDefns =
-      |       ^
-  1052|         if configs == [ ] then
-
-… while calling the 'concatLists' builtin
-  at <nixpkgs> + /lib/modules.nix:1062:13:
-  1061|           if rawUnmatched == { } then
-  1062|             concatLists (catUnmatched (attrValues resultsByName))
-      |             ^
-  1063|           else
-
-… while evaluating a branch condition
-  at <nixpkgs> + /lib/modules.nix:1005:21:
-  1004|                   unmatchedDefns =
-  1005|                     if nested.unmatchedDefns == [ ] then
-      |                     ^
-  1006|                       [ ]
-
-… while evaluating the attribute 'unmatchedDefns'
-  at <nixpkgs> + /lib/modules.nix:1051:7:
-  1050|
-  1051|       unmatchedDefns =
-      |       ^
-  1052|         if configs == [ ] then
-
-… while calling the 'concatLists' builtin
-  at <nixpkgs> + /lib/modules.nix:1062:13:
-  1061|           if rawUnmatched == { } then
-  1062|             concatLists (catUnmatched (attrValues resultsByName))
-      |             ^
-  1063|           else
-
-… while calling the 'catAttrs' builtin
-  at <nixpkgs> + /lib/modules.nix:1062:26:
-  1061|           if rawUnmatched == { } then
-  1062|             concatLists (catUnmatched (attrValues resultsByName))
-      |                          ^
-  1063|           else
-
-… while calling anonymous lambda
-  at <nixpkgs> + /lib/modules.nix:918:19:
-   917|           (
-   918|             name: decls:
-      |                   ^
-   919|             # We're descending into attribute ‘name’.
-
-… while evaluating a branch condition
-  at <nixpkgs> + /lib/modules.nix:921:13:
-   920|             # Fast path for the overwhelmingly common case: a single option declaration.
-   921|             if length decls == 1 && (head decls).options._type or null == "option" then
-      |             ^
-   922|               {
-
-… in the right operand of the AND (&&) operator
-  at <nixpkgs> + /lib/modules.nix:921:34:
-   920|             # Fast path for the overwhelmingly common case: a single option declaration.
-   921|             if length decls == 1 && (head decls).options._type or null == "option" then
-      |                                  ^
-   922|               {
-
-… while evaluating the attribute 'options._type'
-  at <nixpkgs> + /lib/modules.nix:1024:19:
-  1023|                   pos = unsafeGetAttrPos n options;
-  1024|                   options = option;
-      |                   ^
-  1025|                 }) options
-
-… from call site
-  at <nixpkgs> + /lib/attrsets.nix:289:73:
-   288|       len = length attrPath;
-   289|       atDepth = n: if n == len then value else { ${elemAt attrPath n} = atDepth (n + 1); };
-      |                                                                         ^
-   290|     in
-
-… while calling 'atDepth'
-  at <nixpkgs> + /lib/attrsets.nix:289:17:
-   288|       len = length attrPath;
-   289|       atDepth = n: if n == len then value else { ${elemAt attrPath n} = atDepth (n + 1); };
-      |                 ^
-   290|     in
-
-… in the right operand of the update (//) operator
-  at <nixpkgs> + /lib/modules.nix:2379:12:
-  2378|         }
-  2379|         // optionalAttrs (toType != null) {
-      |            ^
-  2380|           type = toType;
-
-… from call site
-  at <nixpkgs> + /lib/modules.nix:2379:12:
-  2378|         }
-  2379|         // optionalAttrs (toType != null) {
-      |            ^
-  2380|           type = toType;
-
-… while calling 'optionalAttrs'
-  at <nixpkgs> + /lib/attrsets.nix:1479:25:
-  1478|   */
-  1479|   optionalAttrs = cond: as: if cond then as else { };
-      |                         ^
-  1480|
-
-… while evaluating a branch condition
-  at <nixpkgs> + /lib/attrsets.nix:1479:29:
-  1478|   */
-  1479|   optionalAttrs = cond: as: if cond then as else { };
-      |                             ^
-  1480|
-
-… from call site
-  at <nixpkgs> + /lib/modules.nix:2368:17:
-  2367|         let
-  2368|           opt = attrByPath to { } options;
-      |                 ^
-  2369|         in
-
-… while calling 'attrByPath'
-  at <nixpkgs> + /lib/attrsets.nix:89:24:
-    88|   attrByPath =
-    89|     attrPath: default: set:
-      |                        ^
-    90|     let
-
-… from call site
-  at <nixpkgs> + /lib/attrsets.nix:106:5:
-   105|     in
-   106|     attrByPath' 0 set;
-      |     ^
-   107|
-
-… while calling 'attrByPath''
-  at <nixpkgs> + /lib/attrsets.nix:93:12:
-    92|       attrByPath' =
-    93|         n: s:
-      |            ^
-    94|         (
-
-… from call site
-  at <nixpkgs> + /lib/attrsets.nix:102:35:
-   101|               in
-   102|               if s ? ${attr} then attrByPath' (n + 1) s.${attr} else default
-      |                                   ^
-   103|             )
-
-… while calling 'attrByPath''
-  at <nixpkgs> + /lib/attrsets.nix:93:12:
-    92|       attrByPath' =
-    93|         n: s:
-      |            ^
-    94|         (
-
-… from call site
-  at <nixpkgs> + /lib/attrsets.nix:102:35:
-   101|               in
-   102|               if s ? ${attr} then attrByPath' (n + 1) s.${attr} else default
-      |                                   ^
-   103|             )
-
-… while calling 'attrByPath''
-  at <nixpkgs> + /lib/attrsets.nix:93:12:
-    92|       attrByPath' =
-    93|         n: s:
-      |            ^
-    94|         (
-
-… from call site
-  at <nixpkgs> + /lib/attrsets.nix:102:35:
-   101|               in
-   102|               if s ? ${attr} then attrByPath' (n + 1) s.${attr} else default
-      |                                   ^
-   103|             )
-
-… while calling 'attrByPath''
-  at <nixpkgs> + /lib/attrsets.nix:93:12:
-    92|       attrByPath' =
-    93|         n: s:
-      |            ^
-    94|         (
-
-… from call site
-  at <nixpkgs> + /lib/attrsets.nix:102:55:
-   101|               in
-   102|               if s ? ${attr} then attrByPath' (n + 1) s.${attr} else default
-      |                                                       ^
-   103|             )
-
-… while calling anonymous lambda
-  at <nixpkgs> + /lib/modules.nix:1049:37:
-  1048|     {
-  1049|       matchedOptions = mapAttrs (n: v: v.matchedOptions) resultsByName;
-      |                                     ^
-  1050|
-
-… while evaluating the attribute 'matchedOptions'
-  at <nixpkgs> + /lib/modules.nix:923:17:
-   922|               {
-   923|                 matchedOptions = evalSingleOptionDecl (prefix ++ [ name ]) (head decls) (
-      |                 ^
-   924|                   rawDefinitionsByName.${name} or [ ]
-
-… from call site
-  at <nixpkgs> + /lib/modules.nix:923:34:
-   922|               {
-   923|                 matchedOptions = evalSingleOptionDecl (prefix ++ [ name ]) (head decls) (
-      |                                  ^
-   924|                   rawDefinitionsByName.${name} or [ ]
-
-… while calling 'evalSingleOptionDecl'
-  at <nixpkgs> + /lib/modules.nix:1214:5:
-  1213|     }:
-  1214|     defs:
-      |     ^
-  1215|     let
-
-… while evaluating a branch condition
-  at <nixpkgs> + /lib/modules.nix:1266:5:
-  1265|     in
-  1266|     if type.deprecationMessage != null then
-      |     ^
-  1267|       warn "The type `types.${type.name}' of option `${showOption loc}' defined in ${showFiles opt.declarations} is deprecated. ${type.deprecationMessage}" opt
-
-… while evaluating a branch condition
-  at <nixpkgs> + /lib/modules.nix:1217:9:
-  1216|       type =
-  1217|         if options.type.getSubModules or null != null then
-      |         ^
-  1218|           options.type.substSubModules (map (setDefaultModuleLocation _file) options.type.getSubModules)
-
-… while evaluating the attribute 'type.getSubModules'
-  at <nixpkgs> + /nixos/modules/services/hardware/bluetooth.nix:72:9:
-    71|       settings = mkOption {
-    72|         type = cfgFmt.type;
-      |         ^
-    73|         default = { };
-
-… from call site
-  at <nixpkgs> + /nixos/modules/services/hardware/bluetooth.nix:26:12:
-    25|
-    26|   cfgFmt = pkgs.formats.ini { };
-      |            ^
-    27|
-
-… while calling anonymous lambda
-  at <nixpkgs> + /lib/modules.nix:820:15:
-   819|       // mapAttrs (
-   820|         name: _:
-      |               ^
-   821|         addErrorContext ''while evaluating the module argument `${name}' in "${key}":'' (
-
-… while evaluating the module argument `pkgs' in "<nixpkgs> + /nixos/modules/services/hardware/bluetooth.nix":
-
-… noting that argument `pkgs` is not externally provided, so querying `_module.args` instead, requiring `config`
-
-… from call site
-  at <nixpkgs> + /lib/modules.nix:824:13:
-   823|             "noting that argument `${name}` is not externally provided, so querying `_module.args` instead, requiring `config`"
-   824|             config._module.args.${name}
-      |             ^
-   825|           )
-
-… while calling anonymous lambda
-  at <nixpkgs> + /lib/types.nix:1498:20:
-  1497|               if lazy then
-  1498|                 n: v: v.optionalValue.value or elemType.emptyValue.value or v.mergedValue
-      |                    ^
-  1499|               else
-
-… while evaluating the attribute 'optionalValue.value'
-  at <nixpkgs> + /lib/modules.nix:1494:5:
-  1493|
-  1494|     optionalValue = if isDefined then { value = mergedValue; } else { };
-      |     ^
-  1495|   };
-
-… while evaluating a branch condition
-  at <nixpkgs> + /lib/modules.nix:1494:21:
-  1493|
-  1494|     optionalValue = if isDefined then { value = mergedValue; } else { };
-      |                     ^
-  1495|   };
-
-… while evaluating the attribute 'values'
-  at <nixpkgs> + /lib/modules.nix:1417:11:
-  1416|         {
-  1417|           values =
-      |           ^
-  1418|             # Sort mkOrder properties.
-
-… while evaluating a branch condition
-  at <nixpkgs> + /lib/modules.nix:1419:13:
-  1418|             # Sort mkOrder properties.
-  1419|             if any (def: def.value._type or "" == "order") defsFiltered.values then
-      |             ^
-  1420|               sortProperties defsFiltered.values
-
-… while calling the 'any' builtin
-  at <nixpkgs> + /lib/modules.nix:1419:16:
-  1418|             # Sort mkOrder properties.
-  1419|             if any (def: def.value._type or "" == "order") defsFiltered.values then
-      |                ^
-  1420|               sortProperties defsFiltered.values
-
-… while calling anonymous lambda
-  at <nixpkgs> + /lib/modules.nix:1419:21:
-  1418|             # Sort mkOrder properties.
-  1419|             if any (def: def.value._type or "" == "order") defsFiltered.values then
-      |                     ^
-  1420|               sortProperties defsFiltered.values
-
-… while evaluating the attribute 'value._type'
-  at <nixpkgs> + /lib/modules.nix:1623:67:
-  1622|       strip =
-  1623|         def: if def.value._type or "" == "override" then def // { value = def.value.content; } else def;
-      |                                                                   ^
-  1624|     in
-
-… while evaluating the attribute 'value.content'
-  at <nixpkgs> + /lib/modules.nix:1805:22:
-  1804|     _type = "override";
-  1805|     inherit priority content;
-      |                      ^
-  1806|   };
-
-… from call site
-  at <nixpkgs> + /nixos/modules/misc/nixpkgs.nix:98:7:
-    97|     else
-    98|       import ../../.. {
-      |       ^
-    99|         inherit (cfg)
-
-… while calling anonymous lambda
-  at <nixpkgs> + /pkgs/top-level/impure.nix:12:1:
-    11|
-    12| {
-      | ^
-    13|   # We put legacy `system` into `localSystem`, if `localSystem` was not passed.
-
-… from call site
-  at <nixpkgs> + /pkgs/top-level/impure.nix:55:1:
-    54|
-    55| import ./. (
-      | ^
-    56|   removeAttrs args [ "system" ]
-
-… while calling anonymous lambda
-  at <nixpkgs> + /pkgs/top-level/default.nix:21:1:
-    20|
-    21| {
-      | ^
-    22|   # The system packages will be built on. See the manual for the
-
-… from call site
-  at <nixpkgs> + /pkgs/top-level/default.nix:108:6:
-   107|   checked =
-   108|     (throwIfNot (lib.isList overlays) "The overlays argument to nixpkgs must be a list.")
-      |      ^
-   109|       (throwIfNot (lib.all lib.isFunction overlays) "All overlays passed to nixpkgs must be functions.")
-
-… while calling 'throwIfNot'
-  at <nixpkgs> + /lib/trivial.nix:982:22:
-   981|   */
-   982|   throwIfNot = cond: msg: if cond then x: x else throw msg;
-      |                      ^
-   983|
-
-… while evaluating a branch condition
-  at <nixpkgs> + /lib/trivial.nix:982:27:
-   981|   */
-   982|   throwIfNot = cond: msg: if cond then x: x else throw msg;
-      |                           ^
-   983|
-
-… while calling the 'isList' builtin
-  at <nixpkgs> + /pkgs/top-level/default.nix:108:18:
-   107|   checked =
-   108|     (throwIfNot (lib.isList overlays) "The overlays argument to nixpkgs must be a list.")
-      |                  ^
-   109|       (throwIfNot (lib.all lib.isFunction overlays) "All overlays passed to nixpkgs must be functions.")
-
-… from call site
-  at <nixpkgs> + /nixos/modules/misc/nixpkgs.nix:101:11:
-   100|           config
-   101|           overlays
-      |           ^
-   102|           localSystem
-
-… while calling anonymous lambda
-  at <nixpkgs> + /lib/modules.nix:287:38:
-   286|             let
-   287|               recurse = mapAttrs (n: v: if v._type or null == "option" then v.value else recurse v);
-      |                                      ^
-   288|             in
-
-… while evaluating the attribute 'value'
-  at <nixpkgs> + /lib/modules.nix:1254:9:
-  1253|         options = [ ];
-  1254|         value = addErrorContext "while evaluating the option `${showOption loc}':" (
-      |         ^
-  1255|           if options ? apply then options.apply res.mergedValue else res.mergedValue
-
-… while evaluating the option `nixpkgs.overlays':
-
-… while evaluating the attribute 'mergedValue'
-  at <nixpkgs> + /lib/modules.nix:1428:5:
-  1427|     # Type-check the remaining definitions, and merge them. Or throw if no definitions.
-  1428|     mergedValue =
-      |     ^
-  1429|       if isDefined then
-
-… while evaluating the attribute 'value'
-  at <nixpkgs> + /lib/types.nix:1061:13:
-  1060|             headError = checkDefsForError check loc defs;
-  1061|             value = map (x: x.optionalValue.value or x.mergedValue) evals;
-      |             ^
-  1062|             valueMeta.list = map (v: v.checkedAndMerged.valueMeta) evals;
-
-… while calling the 'map' builtin
-  at <nixpkgs> + /lib/types.nix:1061:21:
-  1060|             headError = checkDefsForError check loc defs;
-  1061|             value = map (x: x.optionalValue.value or x.mergedValue) evals;
-      |                     ^
-  1062|             valueMeta.list = map (v: v.checkedAndMerged.valueMeta) evals;
-
-… while calling the 'filter' builtin
-  at <nixpkgs> + /lib/types.nix:1041:21:
-  1040|           let
-  1041|             evals = filter (x: x.optionalValue ? value) (
-      |                     ^
-  1042|               concatLists (
-
-… while calling anonymous lambda
-  at <nixpkgs> + /lib/types.nix:1041:29:
-  1040|           let
-  1041|             evals = filter (x: x.optionalValue ? value) (
-      |                             ^
-  1042|               concatLists (
-
-… while evaluating the attribute 'optionalValue'
-  at <nixpkgs> + /lib/modules.nix:1494:5:
-  1493|
-  1494|     optionalValue = if isDefined then { value = mergedValue; } else { };
-      |     ^
-  1495|   };
-
-… while evaluating a branch condition
-  at <nixpkgs> + /lib/modules.nix:1494:21:
-  1493|
-  1494|     optionalValue = if isDefined then { value = mergedValue; } else { };
-      |                     ^
-  1495|   };
-
-… while evaluating a branch condition
-  at <nixpkgs> + /lib/modules.nix:1379:7:
-  1378|       # original singleton straight to the type merge.
-  1379|       if
-      |       ^
-  1380|         length defs == 1
-
-… in the right operand of the AND (&&) operator
-  at <nixpkgs> + /lib/modules.nix:1381:9:
-  1380|         length defs == 1
-  1381|         && addErrorContext "while evaluating definitions from `${(head defs).file}':" (
-      |         ^
-  1382|           !(head defs).value ? _type
-
-… while evaluating definitions from `./modules/emacs.nix':
-
-… in the argument of the not operator
-  at <nixpkgs> + /lib/modules.nix:1382:12:
-  1381|         && addErrorContext "while evaluating definitions from `${(head defs).file}':" (
-  1382|           !(head defs).value ? _type
-      |            ^
-  1383|         )
-
-… while evaluating the attribute 'value'
-  at <nixpkgs> + /lib/types.nix:1051:25:
-  1050|                         inherit file;
-  1051|                         value = def';
-      |                         ^
-  1052|                       }
-
-… while calling the 'elemAt' builtin
-  at <nixpkgs> + /lib/lists.nix:346:43:
-   345|   */
-   346|   imap1 = f: list: genList (n: f (n + 1) (elemAt list n)) (length list);
+  at <nixpkgs> + /lib/filesystem.nix:405:43:
+   404|               # call .nix files
+   405|               "${removeNixSuffix name}" = callPackage path { };
       |                                           ^
-   347|
+   406|             }
+
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/customisation.nix:312:19:
+   311|     in
+   312|     autoArgs: fn: args:
+      |                   ^
+   313|     let
+
+… while calling a functor (an attribute set with a '__functor' attribute)
+  at <nixpkgs> + /lib/customisation.nix:327:7:
+   326|     if unpassedArgs == { } || all (value: value) (attrValues unpassedArgs) then
+   327|       makeOverridable f allArgs
+      |       ^
+   328|     else
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:157:9:
+   156|       mirrorArgs = g: {
+   157|         __functor = self: g;
+      |         ^
+   158|         __functionArgs = fArgs;
+
+… while calling 'f''
+  at <nixpkgs> + /lib/customisation.nix:162:9:
+   161|       f' =
+   162|         origArgs:
+      |         ^
+   163|         let
+
+… while evaluating a branch condition
+  at <nixpkgs> + /lib/customisation.nix:178:9:
+   177|         in
+   178|         if isAttrs result then
+      |         ^
+   179|           result
+
+… while calling the 'isAttrs' builtin
+  at <nixpkgs> + /lib/customisation.nix:178:12:
+   177|         in
+   178|         if isAttrs result then
+      |            ^
+   179|           result
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:164:20:
+   163|         let
+   164|           result = f origArgs;
+      |                    ^
+   165|
+
+… while calling anonymous lambda
+  at ./pkgs/emacs-packages/bruvtab.nix:1:1:
+     1| { pkgs, emacs, ... }:
+      | ^
+     2| (builtins.getFlake "github:nagy/emacs-bruvtab/6baebf55bc2080e7b55d76d27c1ead1d546e0e45")
+
+… while calling the 'getFlake' builtin
+  at ./pkgs/emacs-packages/bruvtab.nix:2:2:
+     1| { pkgs, emacs, ... }:
+     2| (builtins.getFlake "github:nagy/emacs-bruvtab/6baebf55bc2080e7b55d76d27c1ead1d546e0e45")
+      |  ^
+     3| .packages.${pkgs.stdenv.hostPlatform.system}.bruvtab.override
+
+… while calling anonymous lambda
+  at «flakes-internal»/call-flake.nix:15:1:
+    14| # This is `prim_fetchFinalTree`.
+    15| fetchTreeFinal:
+      | ^
+    16|
+
+… while evaluating the attribute 'root.result'
+  at «flakes-internal»/call-flake.nix:94:7:
+    93|     {
+    94|       result =
+      |       ^
+    95|         if node.flake or true then
+
+… in the left operand of the update (//) operator
+  at «flakes-internal»/call-flake.nix:75:9:
+    74|       result =
+    75|         outputs
+      |         ^
+    76|         # We add the sourceInfo attribute for its metadata, as they are
+
+… from call site
+  at «flakes-internal»/call-flake.nix:72:17:
+    71|
+    72|       outputs = flake.outputs (inputs // { self = result; });
+      |                 ^
+    73|
+
+… while calling 'outputs'
+  at /nix/store/plh3vk4lgzazdpgqfp41r9ghrbma6rf9-source/flake.nix:23:5:
+    22|   outputs =
+    23|     inputs@{
+      |     ^
+    24|       flake-parts,
+
+… from call site
+  at /nix/store/plh3vk4lgzazdpgqfp41r9ghrbma6rf9-source/flake.nix:30:5:
+    29|     }:
+    30|     flake-parts.lib.mkFlake { inherit inputs; } {
+      |     ^
+    31|       imports = [
+
+… while calling anonymous lambda
+  at «flakes-internal»/call-flake.nix:68:37:
+    67|
+    68|       inputs = mapAttrs (inputName: inputSpec: allNodes.${resolveInput inputSpec}.result) (
+      |                                     ^
+    69|         node.inputs or { }
+
+… while evaluating the attribute 'flake-parts.result'
+  at «flakes-internal»/call-flake.nix:94:7:
+    93|     {
+    94|       result =
+      |       ^
+    95|         if node.flake or true then
+
+… in the condition of the assert statement
+  at «flakes-internal»/call-flake.nix:96:11:
+    95|         if node.flake or true then
+    96|           assert builtins.isFunction flake.outputs;
+      |           ^
+    97|           result
+
+… while calling the 'isFunction' builtin
+  at «flakes-internal»/call-flake.nix:96:18:
+    95|         if node.flake or true then
+    96|           assert builtins.isFunction flake.outputs;
+      |                  ^
+    97|           result
 
 … while calling the 'import' builtin
-  at ./modules/emacs.nix:319:8:
-   318|     nixpkgs.overlays = lib.mkIf cfg.useEmacsOverlay [
-   319|       (import (
-      |        ^
-   320|         flakes.emacs-overlay or (builtins.fetchTarball {
+  at «flakes-internal»/call-flake.nix:66:15:
+    65|
+    66|       flake = import (outPath + "/flake.nix");
+      |               ^
+    67|
 
 … while realising the context of a path
 
-… while calling the 'fetchTarball' builtin
-  at ./modules/emacs.nix:320:34:
-   319|       (import (
-   320|         flakes.emacs-overlay or (builtins.fetchTarball {
-      |                                  ^
-   321|           # updated 2026-11-30
+… while calling the 'fetchFinalTree' builtin
+  at «flakes-internal»/call-flake.nix:56:11:
+    55|           # Note: lock file entries are always final.
+    56|           fetchTreeFinal (node.info or { } // removeAttrs node.locked [ "dir" ]);
+      |           ^
+    57|
 
-error: access to URI 'https://github.com/nix-community/emacs-overlay/archive/e13c4a64f3fde141b3063e4a75ed8950c1c53745.tar.gz' is forbidden in restricted mode
+error: access to URI 'github:hercules-ci/flake-parts/024633cd702b10285db5cb19b40ad48d2399ba60?narHash=sha256-zTwuwezD0w3hpga6a6P8emidzAZFyWqlNeRBlpWOOl8%3D' is forbidden in restricted mode
