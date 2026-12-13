@@ -15,14 +15,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "pelagica";
-  version = "4.7.0";
+  version = "4.17.0";
 
   src = fetchFromGitHub {
     owner = "PelagicaApp";
     repo = "pelagica";
     # Upstream tags releases without a `v` prefix.
     tag = finalAttrs.version;
-    hash = "sha256-HYRZJEYV2XjqR8pkBol5CxUg1PNfhIFx/LsQH4gIEtk=";
+    hash = "sha256-AyP0O0F/Tk+zinAZ+ocqMFsrUkQJo4xj1Rf6BG9hobE=";
   };
 
   # The Wails app lives in `desktop/`; the repo root is the pnpm workspace root.
@@ -32,7 +32,7 @@ buildGoModule (finalAttrs: {
   # `go mod vendor` fails resolving the Windows-only WebView2 loader embeds in
   # wails; proxying the module cache sidesteps the vendor tree entirely.
   proxyVendor = true;
-  vendorHash = "sha256-6RTuwHfmBh6OeCEpa87/27MqlyZm1gs4XnlTzKWv+dU=";
+  vendorHash = "sha256-4C5m4oRsnRUbeJAwJsQawM/ZcnhWEBPhDOGCAtyD+ng=";
 
   # The vendor derivation inherits nativeBuildInputs and preBuild, but has no
   # pnpmDeps and no need for the frontend bundle.
@@ -59,7 +59,7 @@ buildGoModule (finalAttrs: {
       ;
     pnpm = pnpm_10;
     fetcherVersion = 4;
-    hash = "sha256-vu8lo5iXtapHR6dqJs0vk9ZTzVZhCwL0Ijv0xYXHfuA=";
+    hash = "sha256-31CFDlNRcKEjYKwyOQzDKIxDrUhRg+3hbLRX4VcFuuI=";
   };
 
   nativeBuildInputs = [
@@ -99,8 +99,14 @@ buildGoModule (finalAttrs: {
   postInstall = ''
     mv $out/bin/pelagica-desktop $out/bin/pelagica
 
-    install -Dm644 build/linux/pelagica.desktop \
-      $out/share/applications/pelagica.desktop
+    # Newer releases name the launcher after the Wails application ID.
+    if [ -f build/linux/org.wails.pelagica.desktop ]; then
+      install -Dm644 build/linux/org.wails.pelagica.desktop \
+        $out/share/applications/org.wails.pelagica.desktop
+    else
+      install -Dm644 build/linux/pelagica.desktop \
+        $out/share/applications/pelagica.desktop
+    fi
     install -Dm644 build/appicon.png \
       $out/share/icons/hicolor/512x512/apps/pelagica.png
   '';
