@@ -1,19 +1,19 @@
 {
 "name":"zimeg",
-"fetch_time":0.879,
-"eval_time":0.547,
+"fetch_time":0.577,
+"eval_time":0.805,
 "source":{
 "url":"https://github.com/zimeg/nur-packages",
-"rev":"a604e52aa260e3a73db5e14a55060dcf18ed2c67",
-"sha256":"13dzryzagx3r9hm3g6r2d4wdq9vjgc58y0pp2mg14zyfaqxy529q",
+"rev":"661d9792d5746338df66cf93344b1d1bd72cffa7",
+"sha256":"1yx6rlkzfh1h76vpm8c29l67ahfzbhmaf7x7d3lpghj0jk39v1hp",
 "date":null
 },
-"source_storepath":"/nix/store/hygbj1b3d7gaai0rf0v1crvvni29fnhb-source",
-"nixpkgs_storepath":"/nix/store/4q5n7ijgai8nd387l8m39lzg0nbxrch2-source",
-"nur_combined_rev":"f2097455560656638cffefba6547e6d95e2d3255",
+"source_storepath":"/nix/store/687scf9m7lbv8lqxb2xaqzc51sisa7za-source",
+"nixpkgs_storepath":"/nix/store/ki5ajrg4jjawqrnrvv6mzfy7pwqbymgb-source",
+"nur_combined_rev":"f414fb2c2eddff8e5409b578f8683fe2fe2b063e",
 "packages":{
 "changesets":{
-"drvPath":"/nix/store/z87wb7g84hdria5l2idgqln3y7w7ccxs-changesets-cli-2.29.7.drv",
+"drvPath":"/nix/store/kkxavqzn27z4192k08nnfdvb592w7708-changesets-cli-2.29.7.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -63,7 +63,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/hygbj1b3d7gaai0rf0v1crvvni29fnhb-source/pkgs/changesets/default.nix",
+"file":"/nix/store/687scf9m7lbv8lqxb2xaqzc51sisa7za-source/pkgs/changesets/default.nix",
 "line":30
 },
 "name":"changesets-cli-2.29.7",
@@ -165,7 +165,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/hygbj1b3d7gaai0rf0v1crvvni29fnhb-source/pkgs/etime/default.nix",
+"file":"/nix/store/687scf9m7lbv8lqxb2xaqzc51sisa7za-source/pkgs/etime/default.nix",
 "line":39
 },
 "name":"etime-1.1.1",
@@ -225,7 +225,7 @@
 "version":"1.1.1"
 },
 "jtt-nvim":{
-"drvPath":"/nix/store/zndph0ll28xgv9m64a7cf9dpmjqn4x02-vimplugin-jtt.nvim-unversioned.drv",
+"drvPath":"/nix/store/avqkn0avhhxra27wfwb83g6dicpv1wy7-vimplugin-jtt.nvim-unversioned.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -353,6 +353,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -382,7 +383,7 @@
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/breuleux/jurigged/releases/tag/v27.05pre1133038.7687e73ff439",
+"changelog":"https://github.com/breuleux/jurigged/releases/tag/v27.05pre1140914.5845f98838c9",
 "description":"Hot reloading for Python",
 "homepage":"https://github.com/breuleux/jurigged",
 "identifiers":{
@@ -442,6 +443,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -461,7 +463,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/hygbj1b3d7gaai0rf0v1crvvni29fnhb-source/pkgs/jurigged/default.nix",
+"file":"/nix/store/687scf9m7lbv8lqxb2xaqzc51sisa7za-source/pkgs/jurigged/default.nix",
 "line":82
 },
 "name":"jurigged-0.5.8",
@@ -496,6 +498,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -578,7 +581,7 @@
 "version":"0.1.10-beta"
 },
 "newsflash-nvim":{
-"drvPath":"/nix/store/l55q7c5snxr8v6kflvqipwghslb44f57-vimplugin-newsflash.nvim-0.1.0.drv",
+"drvPath":"/nix/store/2b1rf2i3wnrlgx6cy533ilmyy7qjmpm4-vimplugin-newsflash.nvim-0.1.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -706,6 +709,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -731,7 +735,7 @@
 "version":"0.1.0"
 },
 "proximity-nvim":{
-"drvPath":"/nix/store/gbzlj7dkmlhp7vjbbnlhxk9vx6xfz69g-vimplugin-proximity.nvim-0.1.1.drv",
+"drvPath":"/nix/store/hlg7ms1mwx6xi2n3mmx2b3961amyjqd3-vimplugin-proximity.nvim-0.1.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -859,6 +863,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -935,7 +940,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/hygbj1b3d7gaai0rf0v1crvvni29fnhb-source/pkgs/quill/default.nix",
+"file":"/nix/store/687scf9m7lbv8lqxb2xaqzc51sisa7za-source/pkgs/quill/default.nix",
 "line":32
 },
 "name":"quill-0.5.1",
@@ -995,7 +1000,7 @@
 "version":"0.5.1"
 },
 "recon":{
-"drvPath":"/nix/store/alkd2bcwjc4p5n8xrvz36rcqcdg0mq6k-recon-0.6.1-unstable-2026-06-25.drv",
+"drvPath":"/nix/store/sianv1kqhxf9kv3l8877n87hayn0zikd-recon-0.6.1-unstable-2026-06-25.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -1056,7 +1061,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/hygbj1b3d7gaai0rf0v1crvvni29fnhb-source/pkgs/recon/default.nix",
+"file":"/nix/store/687scf9m7lbv8lqxb2xaqzc51sisa7za-source/pkgs/recon/default.nix",
 "line":26
 },
 "name":"recon-0.6.1-unstable-2026-06-25",
@@ -1176,7 +1181,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/hygbj1b3d7gaai0rf0v1crvvni29fnhb-source/pkgs/zsh-wd/default.nix",
+"file":"/nix/store/687scf9m7lbv8lqxb2xaqzc51sisa7za-source/pkgs/zsh-wd/default.nix",
 "line":38
 },
 "name":"wd-0.7.0",
