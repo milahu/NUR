@@ -17,28 +17,31 @@
   nix-update-script,
 }:
 let
-  version = "0-unstable-2026-07-06";
+  version = "0-unstable-2026-11-07";
   src = fetchFromGitea {
     domain = "git.uninsane.org";
     owner = "shelvacu";
     repo = "pynixos";
-    rev = "0d0b2f515f3e48bb804c969b8f2529fa5ebd516b";
-    hash = "sha256-Bix1sBV/icWapcishxI0y18ee8j+CTkSZUFytz4MA9w=";
+    rev = "335995ac6e27e77cb2fbbc7c844f44f4f604e22c";
+    hash = "sha256-S4yfLdIFRM6oYexX8T89HgtC8xGtbYcZk4mtgbXvjAg=";
   };
   overlay = import "${src}/overlay.nix";
   finalPkgs = pkgs.extend overlay;
   inherit (finalPkgs.python314Packages) pynixos;
 in
-  src.overrideAttrs (base: {
-    # attributes required by update scripts
-    pname = "pynixos";
-    inherit src version;
+src.overrideAttrs (base: {
+  # attributes required by update scripts
+  pname = "pynixos";
+  inherit src version;
 
-    passthru = base.passthru // {
-      inherit overlay pynixos;
-      pkgs = overlay finalPkgs pkgs;
-      updateScript = nix-update-script {
-        extraArgs = [ "--version" "branch" ];
-      };
+  passthru = base.passthru // {
+    inherit overlay pynixos;
+    pkgs = overlay finalPkgs pkgs;
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--version"
+        "branch"
+      ];
     };
-  })
+  };
+})

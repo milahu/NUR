@@ -1,5 +1,5 @@
 #!/usr/bin/env -S NIX_BUILD_SHELL=/bin/sh nix-shell
-#!nix-shell -i bash ../../../../integrations/nix-shell --arg f 'ps: [ ps.bash ps.nettools ps.openssh ps.rsync ps.sane-scripts.vpn ]'
+#!nix-shell -i bash ../../../.. -A static-nix-shell.mkBash --arg packages 'ps: [ ps.bash ps.net-tools ps.openssh ps.rsync ps.sane-vpn ]'
 
 # rsync password auth doesn't work with rsync.net.
 # ssh keyfile auth *does* work, so i use that.
@@ -24,7 +24,7 @@ parseArgs() {
   while [ "$#" -ne 0 ]; do
     local arg=$1
     shift
-    if (( ${#dirs[@]} )); then
+    if ((${#dirs[@]})); then
       # all remaining arguments are to be forwarded to the subcommand
       dirs+=("$arg")
     else
@@ -63,12 +63,12 @@ main() {
 
     local now=$(date '+%s')
     echo "syncing '$dir' to '$remote_dir'"
-    echo "$now" > "$dir"/zzz-rsync-net/last-attempted
+    echo "$now" >"$dir"/zzz-rsync-net/last-attempted
     # N.B.: manual flags instead of `-a -> -rlptgoD` because device files have a max path length which is too restricted
     # TODO: add `sane-vpn do unmetered --`, after fixing pasta/sane-vpn to preserve capabilities + not create a new user namespace unconditionally.
     # until then, don't run over cellular!
     if rsync --exclude="$RN_ID" -e "ssh -i $RN_ID" --mkpath -rlptgov --delete "$dir" "$remote_dir"; then
-      echo "$now" > "$dir"/zzz-rsync-net/last-completed
+      echo "$now" >"$dir"/zzz-rsync-net/last-completed
       rc=0$rc
     else
       rc=1

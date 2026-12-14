@@ -10,7 +10,7 @@
   sane.ports.ports."80" = {
     protocol = [ "tcp" ];
     visibleTo.lan = true;
-    visibleTo.ovpns = true;  # so that letsencrypt can procure a cert for the mx record
+    visibleTo.ovpns = true; # so that letsencrypt can procure a cert for the mx record
     visibleTo.doof = true;
     description = "colin-http-uninsane.org";
   };
@@ -24,18 +24,6 @@
   services.nginx.enable = true;
 
   users.users.nginx.extraGroups = [ "anubis" ];
-  # nginxStable is one release behind nginxMainline.
-  # nginx itself recommends running mainline; nixos defaults to stable.
-  # services.nginx.package = pkgs.nginxMainline;
-  # XXX(2024-07-31): nixos defaults to zlib-ng -- supposedly more performant, but spams log with
-  # "gzip filter failed to use preallocated memory: ..."
-  # XXX(2025-07-24): "gzip filter" spam is gone => use default nginx package
-  # services.nginx.package = pkgs.nginxMainline.override { zlib = pkgs.zlib; };
-  services.nginx.appendConfig = ''
-    # use 1 process per core.
-    # may want to increase worker_connections too, but `ulimit -n` must be increased first.
-    worker_processes auto;
-  '';
 
   # this is the standard `combined` log format, with the addition of $host
   # so that we have the virtualHost in the log.
@@ -49,14 +37,13 @@
   # enables gzip and sets gzip_comp_level = 5
   services.nginx.recommendedGzipSettings = true;
   # enables zstd and sets zstd_comp_level = 9
-  # services.nginx.recommendedZstdSettings = true;  #< XXX(2025-07-18): nginx zstd integration is unmaintained in NixOS
+  # services.nginx.recommendedZstdSettings = true;  # XXX(2025-07-18): nginx zstd integration is unmaintained in NixOS
   # enables OCSP stapling (so clients don't need contact the OCSP server -- i do instead)
   # - doesn't seem to, actually: <https://www.ssllabs.com/ssltest/analyze.html?d=uninsane.org>
   # caches TLS sessions for 10m
   services.nginx.recommendedTlsSettings = true;
   # enables sendfile, tcp_nopush, tcp_nodelay, keepalive_timeout 65
   services.nginx.recommendedOptimisation = true;
-
 
   # serve any site not otherwise declared, if it's static.
   # because we define it dynamically, SSL isn't trivial. support only http
@@ -82,15 +69,30 @@
   security.acme.defaults.email = "admin.acme@uninsane.org";
 
   sane.persist.sys.byStore.plaintext = [
-    { user = "acme"; group = "acme"; path = "/var/lib/acme"; method = "bind"; }
+    {
+      user = "acme";
+      group = "acme";
+      path = "/var/lib/acme";
+      method = "bind";
+    }
   ];
   sane.persist.sys.byStore.private = [
-    { user = "colin"; group = "users"; path = "/var/www/sites"; method = "bind"; }
+    {
+      user = "colin";
+      group = "users";
+      path = "/var/www/sites";
+      method = "bind";
+    }
   ];
   sane.persist.sys.byStore.ephemeral = [
     # logs *could* be persisted to private storage, but then there's the issue of
     # "what if servo boots, isn't unlocked, and the whole / tmpfs is consumed by logs"
-    { user = "nginx"; group = "nginx"; path = "/var/log/nginx"; method = "bind"; }
+    {
+      user = "nginx";
+      group = "nginx";
+      path = "/var/log/nginx";
+      method = "bind";
+    }
   ];
 
   # create a self-signed SSL certificate for use with literally any domain.

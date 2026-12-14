@@ -6,8 +6,8 @@
 }:
 static-nix-shell.mkYsh {
   pname = "addon-version-lister";
-  pkgs = {
-    inherit 
+  packages = {
+    inherit
       common-updater-scripts
       coreutils
       curl

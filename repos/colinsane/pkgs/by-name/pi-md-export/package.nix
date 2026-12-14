@@ -7,13 +7,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "pi-md-export";
-  version = "0.5.11";
+  version = "0.5.14";
 
   src = fetchFromGitHub {
     owner = "w-winter";
     repo = "dot314";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-46/XwU3g2X0HbLwo91ogYboKmAHrAoN/gIczFP/XESA=";
+    hash = "sha256-a4ORLLD3yL7+pTAqc6/E3x4aqDkLYSTZEoksi/8eX+k=";
   };
 
   nativeBuildInputs = [

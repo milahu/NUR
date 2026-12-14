@@ -11,11 +11,11 @@
 
 python3.pkgs.buildPythonPackage rec {
   pname = "cocoindex";
-  version = "1.0.25";
+  version = "1.4.0";
 
   src = fetchPypi {
     inherit pname version;
-    sha256 = "sha256-+qx5AFS5QEoS4I/giy0ZR48nRqUVucyLiX4OV/N0FXo=";
+    sha256 = "sha256-nsoP1NtPmZ9Zr50r2LYc6NOpg3uyMauNDS8lOEdeS5E=";
   };
 
   pyproject = true;
@@ -25,7 +25,7 @@ python3.pkgs.buildPythonPackage rec {
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit src;
     name = "${pname}-${version}";
-    hash = "sha256-dAaD11a7NzZRUUl44ehDOjecRsEFlk4XqL90vvkxeUE=";
+    hash = "sha256-tscETZE0J1iA7nkB8Y1yMZd0ekejaG1cJn5vzQoMBDA=";
   };
 
   nativeBuildInputs = with rustPlatform; [
@@ -44,6 +44,8 @@ python3.pkgs.buildPythonPackage rec {
     msgspec
   ];
 
+  pythonRelaxDeps = [ "watchdog" ];
+
   pythonImportsCheck = [ "cocoindex" ];
 
   passthru.updateScript = nix-update-script { };
@@ -53,5 +55,6 @@ python3.pkgs.buildPythonPackage rec {
     homepage = "https://github.com/cocoindex-io/cocoindex";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ colinsane ];
+    platforms = lib.platforms.linux;
   };
 }

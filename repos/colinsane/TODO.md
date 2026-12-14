@@ -1,4 +1,6 @@
 ## BUGS
+
+- gPodder can't download youtube videos
 - alacritty Ctrl+N frequently fails to `cd` to the previous directory
 - `rmDbusServices` may break sandboxing
   - e.g. if the package ships a systemd unit which references $out, then make-sandboxed won't properly update that unit.
@@ -21,8 +23,13 @@
   - repro by `systemctl stop sftpgo` on servo, then watching `mnt-.servo_ftp.{mount,timer}` on desko
 - `ovpns` (and presumably `doof`) net namespaces aren't firewalled
   - not great because things like `bitmagnet` expose unprotected admin APIs by default!
+- strengthen my networking against MTU mismatches
+  - wireguard tunnels should use path-based MTU discovery?
+  - wireguard tunnels should detect failed heartbeats and restart (with delay)
+    - that should fix my stale VLAN stuff with the ISP
 
 ## REFACTORING:
+
 - hoist `updateTargets`/etc out of `default.nix`
   - this can be an "ordinary" package which crawls the `sane` packageset.
 - implement some easy way to check that all `sane` packages build.
@@ -40,34 +47,35 @@
   - nixos options: networking.networkmanager.ensureProfiles.profiles
 
 ### sops/secrets
+
 - user secrets could just use `gocryptfs`, like with ~/private?
   - can gocryptfs support nested filesystems, each with different perms (for desko, moby, etc)?
 - consider `agefs` (FUSE) instead of `sops` => activation scripts no longer required
   - <https://discourse.nixos.org/t/agefs-agenix-as-a-fuse-filesystem/70576>
 
 ### upstreaming
+
 - upstream blueprint-compiler cross fixes -> nixpkgs
 - upstream cargo cross fixes -> nixpkgs
 - upstream `gps-share` package -> nixpkgs
 
 #### upstreaming to non-nixpkgs repos
+
 - gnome-calls: retry net connection when DNS is down
 - gtk: build schemas even on cross compilation: <https://github.com/NixOS/nixpkgs/pull/247844>
 - linux: upstream PinePhonePro device trees
   - especially the rt5640 profiles, and in a way which doesn't require alsa-ucm (see my notes in pkgs.pine64-alsa-ucm)
 - nwg-panel: configurable media controls
-- nwg-panel / playerctl hang fix (i think nwg-panel is what should be patched here)
 
 #### easy/granular nixpkgs improvements
+
 - set `strictDeps = true` on every package (one-by-one): <https://github.com/NixOS/nixpkgs/issues/178468>
 
-
 ## IMPROVEMENTS:
-- adopt `treefmt` for this repo (formats nix, markdown, etc)
-- nix: auto-gc roots _based on age_
-  - <https://github.com/linyinfeng/angrr>
-  - or: add a `post-build-hook` (`man nix.conf`) to add *every* built derivation as a gc root (or profile);
-    - then i can gc based on build date
+
+- `scripts/deploy` should infer the machine from `--deriv`
+- `scripts/deploy` should support multipl `--deriv` options specified in series
+- `scripts/deploy` should allow `--parallel` build/eval
 - sane-deadlines: show day of the week for upcoming items
   - and only show on "first" terminal opened; not on Ctrl+N terminals
 - curlftpfs: replace with something better
@@ -82,7 +90,6 @@
 - associate `http(s)://*.pdf` with my pdf handler
   - can't do that because lots of applications don't handle URIs
   - could workaround using a wrapper that downloads the file and then passes it to the program
-- geary: replace with envelope
 - gnome calls: implement dialpad for SIP accounts (DTMF): <https://gitlab.gnome.org/GNOME/calls/-/issues/715>
 - port diff activationScript to dix
   - <https://github.com/faukah/dix>
@@ -91,8 +98,11 @@
 - enable `optnix` as a better `man configuration.nix`
   - <https://git.sr.ht/~watersucks/optnix>
 - use `pkgsStatic` or `pkgsCross.musl64` where applicable, for much improved perf?
+- port `moby` to `pkgsCross.aarch64-multiplatform.pkgsMusl`
 
-### security/resilience
+### security/resilience/perf
+
+- enable stdenv hardening flags
 - /mnt/desko/home, etc, shouldn't include secrets (~/private)
   - 95% of its use is for remote media access and stuff which isn't in VCS (~/records)
 - harden systemd services:
@@ -109,7 +119,7 @@
   - port sandboxing to apparmor (ditch bunpen)
   - sandbox `nix`
   - enforce that all `environment.packages` has a sandbox profile (or explicitly opts out)
-  - enforce granular dbus sandboxing (bunpen-dbus-*)
+  - enforce granular dbus sandboxing (bunpen-dbus-\*)
 - make gnome-keyring-daemon less monolithic
   - no reason every application with _a_ secret needs to see _all_ secrets
   - check out oo7-daemon?
@@ -122,6 +132,9 @@
 - remove remaining users of `sudo`
 
 ### user experience
+
+- git: integrate better diff'ing
+  - <https://github.com/ivankovic/omnidiff>
 - setup a real calendar system, for recurring events and specific events
 - rofi: enable mouse mode?
 - mpv: add media looping controls (e.g. loop song, loop playlist)
@@ -153,9 +166,9 @@
     - i.e. mock joysticks, for use with SuperTux and SuperTuxKart
 - install mobile-friendly games:
   - Shattered Pixel Dungeon (nixpkgs `shattered-pixel-dungeon`; doesn't cross-compile b/c openjdk/libIDL) <https://github.com/ebolalex/shattered-pixel-dungeon>
-  - UnCiv (Civ V clone; nixpkgs `unciv`; doesn't cross-compile):  <https://github.com/yairm210/UnCiv>
+  - UnCiv (Civ V clone; nixpkgs `unciv`; doesn't cross-compile): <https://github.com/yairm210/UnCiv>
   - Simon Tatham's Puzzle Collection (not in nixpkgs) <https://git.tartarus.org/?p=simon/puzzles.git>
-  - Shootin Stars  (Godot; not in nixpkgs) <https://gitlab.com/greenbeast/shootin-stars>
+  - Shootin Stars (Godot; not in nixpkgs) <https://gitlab.com/greenbeast/shootin-stars>
   - numberlink (generic name for Flow Free). not packaged in Nix
   - Neverball (https://neverball.org/screenshots.php). nix: as `neverball`
   - blurble (https://linuxphoneapps.org/games/app.drey.blurble/). nix: not as of 2024-02-05
@@ -175,6 +188,7 @@
 - Sonarr / radarr for auto-DL of TV torrents
 
 #### moby
+
 - moby: port battery support to something upstreamable
 - moby: install transito/mobroute public transit app: <https://sr.ht/~mil/mobroute/> <https://git.sr.ht/~mil/transito>
   - see: <https://github.com/NixOS/nixpkgs/pull/335613>
@@ -191,6 +205,7 @@
 - hardware upgrade (OnePlus)?
 
 #### non-moby
+
 - RSS: integrate a paywall bypass
   - e.g. self-hosted [ladder](https://github.com/everywall/ladder) (like 12ft.io)
 - RSS: have podcasts get downloaded straight into ~/Videos/...
@@ -200,7 +215,7 @@
 - checkout LM-studio / image generation
 - firefox: persist history
   - just not cookies or tabs
-- have xdg-open parse `<repo:...> URIs (or adjust them so that it _can_ parse)
+- have xdg-open parse `<repo:...>` URIs (or adjust them so that it _can_ parse)
 - sane-bt-search: show details like 5.1 vs stereo, h264 vs h265
   - maybe just color these "keywords" in all search results?
 - sane-bt-search: show seeder/leecher count for bitmagnet results
@@ -215,6 +230,7 @@
 - email: auto-sync to desktop for offline searching (maildir + rsync?)
 
 ## NEW FEATURES:
+
 - migrate MAME cabinet to nix (cadey)
 - dedicated nix itgmania machine
 - enable IPv6

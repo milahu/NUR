@@ -10,20 +10,19 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "cocoindex-code";
-  version = "0.2.42";
+  version = "0.2.44";
   pyVersion = "1.0.0.dev20260625";
 
   src = fetchFromGitHub {
     owner = "cocoindex-io";
     repo = "cocoindex-code";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-P4gVzC12KAN1suDOpK9BKMHyg1/eqIf6HgQDoMwEyBg=";
+    hash = "sha256-LWw+RAgTjDqEjvKCqOOEPKQg41BnZ78f8DNaiQlmdog=";
     leaveDotGit = true;
   };
 
   patches = [
     ./find-ccc-from-path.patch
-    ./mcp-compat.patch
   ];
 
   pyproject = true;

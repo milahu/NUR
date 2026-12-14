@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.services.jackett;
@@ -6,7 +11,12 @@ in
 {
   sane.persist.sys.byStore.private = [
     # TODO: mode? we only need this to save Indexer creds ==> migrate to config?
-    { user = "jackett"; group = "jackett"; path = "/var/lib/jackett"; method = "bind"; }
+    {
+      user = "jackett";
+      group = "jackett";
+      path = "/var/lib/jackett";
+      method = "bind";
+    }
   ];
   services.jackett.enable = true;
 
@@ -15,7 +25,7 @@ in
   systemd.services.jackett = {
     serviceConfig.ExecStartPre = [
       # abort if public IP is not as expected
-      "${lib.getExe pkgs.sane-scripts.ip-check} --no-upnp --expect ${config.sane.netns.ovpns.wg.address.ipv4}"
+      "${lib.getExe pkgs.sane-ip-check} --no-upnp --expect ${config.sane.netns.ovpns.wg.address.ipv4}"
     ];
     # patch in `--ListenPublic` so that it's reachable from the netns veth.
     # this also makes it reachable from the VPN pub address. oh well.
@@ -27,7 +37,7 @@ in
     serviceConfig.StateDirectory = "jackett";
     serviceConfig.LockPersonality = true;
     serviceConfig.NoNewPrivileges = true;
-    # serviceConfig.MemoryDenyWriteExecute = true;  #< Failed to create CoreCLR, HRESULT: 0x80004005
+    # serviceConfig.MemoryDenyWriteExecute = true;  # Failed to create CoreCLR, HRESULT: 0x80004005
     serviceConfig.PrivateDevices = true;
     serviceConfig.PrivateMounts = true;
     serviceConfig.PrivateTmp = true;
@@ -47,7 +57,10 @@ in
     serviceConfig.RestrictNamespaces = true;
     serviceConfig.RestrictSUIDSGID = true;
     serviceConfig.SystemCallArchitectures = "native";
-    serviceConfig.SystemCallFilter = [ "@system-service" "~@privileged" ];
+    serviceConfig.SystemCallFilter = [
+      "@system-service"
+      "~@privileged"
+    ];
   };
 
   # jackett torrent search
@@ -66,4 +79,3 @@ in
 
   sane.dns.zones."uninsane.org".inet.CNAME."jackett" = "native";
 }
-

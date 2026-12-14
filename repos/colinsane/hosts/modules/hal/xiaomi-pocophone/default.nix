@@ -14,7 +14,12 @@
 ### powering down the phone
 # - `fastboot oem poweroff`
 #   then unplug USB
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.sane.hal.xiaomi-pocophone;
   # margins for the camera cutout (top) and rounded corners in general (bot).
@@ -44,9 +49,19 @@ in
     hardware.deviceTree.name = "qcom/sdm845-xiaomi-beryllium-tianma.dtb";
     hardware.deviceTree.overlays = [
       # {
+      #   # TODO(2026-12-06): re-enable and disable `0168-arm64-dts-qcom-sdm845-xiaomi-beryllium-common-add-su`
+      #   # but doing that today loses headphone out
+      #   name = "sdm845-xiaomi-beryllium-audio";
+      #   dtsFile = ./sdm845-xiaomi-beryllium-audio.dtso;
+      # }
+      # {
       #   name = "sdm845-xiaomi-beryllium-mbhc";
       #   dtsFile = ./sdm845-xiaomi-beryllium-mbhc.dtso;
       # }
+      {
+        name = "sdm845-xiaomi-beryllium-battery";
+        dtsFile = ./sdm845-xiaomi-beryllium-battery.dtso;
+      }
     ];
 
     # N.B.: much of this section was derived via GPT-5.6 with the goal of enabling WiFi.
@@ -95,7 +110,11 @@ in
     # boot.kernelPackages = pkgs.linuxPackagesFor pkgs.linux-postmarketos-qcom-sdm845;
     # boot.kernelPackages = pkgs.linuxPackagesFor pkgs.vanilla-mobile-nixos.pkgs.linuxKernels.linux_sdm845;
     boot.kernelPackages = pkgs.linuxPackagesFor pkgs.linux-xiaomi-pocophone-sane-min;
-    boot.extraModulePackages = [ config.boot.kernelPackages.pocophone-wcd934x ];
+    boot.extraModulePackages = [
+      config.boot.kernelPackages.pmi8998-fg
+      config.boot.kernelPackages.pocophone-wcd934x
+      config.boot.kernelPackages.tas2559
+    ];
 
     # options imported from vanilla-mobile-nixos
     # boot.initrd.includeDefaultModules = false;
@@ -139,9 +158,9 @@ in
       # the two would compete for the same service-registry endpoint.
       # "qcom_pd_mapper"
       # these are likely not *all* necessary
-      "fastrpc"  #< disable logspam: `qcom,fastrpc 5c00000.remote_proc:glink-edge.fastrpcglink-apps-dsp.-1.-1: rpmsg_dev_probe: failed: -22`
-      "qcom_fastrpc"  #< disable logspam: `qcom,fastrpc 5c00000.remote_proc:glink-edge.fastrpcglink-apps-dsp.-1.-1: rpmsg_dev_probe: failed: -22`
-      "ipa"  #< causes a kernel panic on boot (vanilla-mobile-nixos knows about this and i've reproduced the bug on their 7.1 kernel)
+      "fastrpc" # disable logspam: `qcom,fastrpc 5c00000.remote_proc:glink-edge.fastrpcglink-apps-dsp.-1.-1: rpmsg_dev_probe: failed: -22`
+      "qcom_fastrpc" # disable logspam: `qcom,fastrpc 5c00000.remote_proc:glink-edge.fastrpcglink-apps-dsp.-1.-1: rpmsg_dev_probe: failed: -22`
+      "ipa" # causes a kernel panic on boot (vanilla-mobile-nixos knows about this and i've reproduced the bug on their 7.1 kernel)
     ];
 
     sane.programs.alsa-ucm-conf.suggestedPrograms = [
@@ -149,33 +168,41 @@ in
     ];
 
     nixpkgs.overlays = [
-      (self: super: let
-        maxVersion = 99;
-        versions = super.lib.range 0 maxVersion;
-        wlrootsName = v: if v == 0 then "wlroots" else "wlroots_0_${toString v}";
-      in
-        builtins.foldl' (acc: name: acc // {
-          "${name}" = super."${name}".overrideAttrs (prevAttrs: {
-            patches = (prevAttrs.patches or []) ++ [
-              (self.replaceVars ./wlroots-display-cutout.patch {
-                inherit displayMarginTop displayMarginBot;
-              })
-            ];
-          });
-        }) {} (map wlrootsName versions)
+      (
+        self: super:
+        let
+          maxVersion = 99;
+          versions = super.lib.range 0 maxVersion;
+          wlrootsName = v: if v == 0 then "wlroots" else "wlroots_0_${toString v}";
+        in
+        builtins.foldl' (
+          acc: name:
+          acc
+          // {
+            "${name}" = super."${name}".overrideAttrs (prevAttrs: {
+              patches = (prevAttrs.patches or [ ]) ++ [
+                (self.replaceVars ./wlroots-display-cutout.patch {
+                  inherit displayMarginTop displayMarginBot;
+                })
+              ];
+            });
+          }
+        ) { } (map wlrootsName versions)
       )
     ];
 
-    sane.programs.sway.config.extra_lines = let
-      phyH = 2246.0;
-      logH = phyH - displayMarginTop - displayMarginBot;
-      scale = phyH / logH;
-      offset = -displayMarginTop / logH;
-    in lib.mkAfter ''
-      # XXX(2026-08-29): Pocophone has a camera cutout + rounded corners;
-      # we truncate & scale the display at a lower layer (wlroots) to avoid those:
-      # touchscreen needs that same transform.
-      input "0:0:nt36672a-ts" calibration_matrix 1 0 0 0 ${toString scale} ${toString offset}
-    '';
+    sane.programs.sway.config.extra_lines =
+      let
+        phyH = 2246.0;
+        logH = phyH - displayMarginTop - displayMarginBot;
+        scale = phyH / logH;
+        offset = -displayMarginTop / logH;
+      in
+      lib.mkAfter ''
+        # XXX(2026-08-29): Pocophone has a camera cutout + rounded corners;
+        # we truncate & scale the display at a lower layer (wlroots) to avoid those:
+        # touchscreen needs that same transform.
+        input "0:0:nt36672a-ts" calibration_matrix 1 0 0 0 ${toString scale} ${toString offset}
+      '';
   };
 }

@@ -44,10 +44,12 @@ let
 
       bun install \
         --cpu="*" \
+        --os="*" \
+        --libc="*" \
         --frozen-lockfile \
         --ignore-scripts \
         --no-progress \
-        --os="*"
+        --production
 
       runHook postBuild
     '';
@@ -63,13 +65,13 @@ let
 
     dontFixup = true;
 
-    outputHash = "sha256-XXBze+4kf6h1qjKLek8gWUqpYVEFVr90N3OiBiyJwa0=";
+    outputHash = "sha256-9uOHWwUcerV0noveFSaUvfpaQhwnfCsX6wph5HMph9c=";
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";
   };
 
 in
-rustPlatform.buildRustPackage (finalAttrs: {
+rustPlatform.buildRustPackage {
   inherit pname src version;
 
   cargoHash = "sha256-iMTd+hIuhcjiZWyWrVJDSNBIP+JgbCyS3I7YjQ1emDw=";
@@ -107,7 +109,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     typescript
   ];
   buildInputs = [
-    glib-networking  # else "TLS is not available"
+    glib-networking # else "TLS is not available"
     openssl
     webkitgtk_4_1
   ];
@@ -122,4 +124,4 @@ rustPlatform.buildRustPackage (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ colinsane ];
   };
-})
+}

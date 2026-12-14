@@ -1,0 +1,52 @@
+[formatter.mbake]
+command = "mbake"
+includes = ["Makefile", "*/Makefile", "*.mk"]
+options = ["format"]
+
+[formatter.mdformat]
+command = "mdformat"
+options = ["--wrap", "keep"]
+includes = ["*.md"]
+
+[formatter.nixfmt]
+command = "nixfmt"
+includes = ["*.nix"]
+
+[formatter.nix-shell-python]
+command = "treefmt-nix-shell"
+includes = ["*"]
+excludes = ["*.*"]
+
+[formatter.prettier]
+command = "prettier"
+options = ["--write"]
+includes = ["*.js", "*.json", "*.ts", "*.yaml"]
+excludes = [
+  # exclude generated code (until i can fix their generators?)
+  "pkgs/by-name/nanogpt-data/models.json",
+]
+
+[formatter.ruff]
+command = "ruff"
+options = ["format"]
+includes = ["*.py"]
+
+[formatter.rustfmt]
+command = "rustfmt"
+options = ["--edition", "2024", "--config", "skip_children=true"]
+includes = ["*.rs"]
+
+[formatter.shfmt]
+command = "shfmt"
+options = ["-w", "-i", "2", "-ci"]
+includes = ["*.sh"]
+
+[formatter.stylua]
+# stylua takes its config from stylua.toml, .editorconfig, or CLI (`options`)
+command = "stylua"
+includes = ["*.lua"]
+
+[formatter.tombi]
+command = "tombi"
+includes = ["*.toml"]
+options = ["format", "--offline"]

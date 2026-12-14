@@ -22,21 +22,12 @@ let
   cfg = config.sane.programs.zsh;
 in
 {
-  imports = [
-    ./starship.nix
-  ];
-
   sane.programs.zsh = {
-    configOption = with lib; mkOption {
-      default = {};
-      type = types.submodule {
-        options.starship = mkOption {
-          type = types.bool;
-          default = true;
-          description = "enable starship prompt";
-        };
-        options.guiIntegrations = mkOption {
-          type = types.bool;
+    configOption = lib.mkOption {
+      default = { };
+      type = lib.types.submodule {
+        options.guiIntegrations = lib.mkOption {
+          type = lib.types.bool;
           default = config.sane.programs.guiApps.enabled;
           description = ''
             integrate with things like VTE, so that windowing systems can show the PWD in the title.
@@ -49,7 +40,11 @@ in
     # XXX(2025-12-08): statically compiled zsh loads faster than glibc
     # packageUnwrapped = pkgs.pkgsStatic.zsh;
 
-    sandbox.enable = false;  # TODO: i could at least sandbox the prompt (starship)!
+    suggestedPrograms = [
+      "starship"
+    ];
+
+    sandbox.enable = false;
     persist.byStore.private = [
       # we don't need to full zsh dir -- just the history file --
       # but zsh will sometimes backup the history file and symlinking just the file messes things up
@@ -58,7 +53,6 @@ in
 
     fs.".config/zsh/.zshrc".symlink.target = ./zshrc;
   };
-
 
   # enable zsh completions
   environment.pathsToLink = lib.mkIf cfg.enabled [ "/share/zsh" ];
@@ -78,33 +72,33 @@ in
       "exi5" = "exit";
       "exiy" = "exit";
       # overcome poor defaults
-      "lsof" = "lsof -P";  #< lsof: use port *numbers*, not names
+      "lsof" = "lsof -P"; # lsof: use port *numbers*, not names
       "quit" = "exit";
-      "tcpdump" = "tcpdump -n";  #< tcpdump: use port *numbers*, not names
+      "tcpdump" = "tcpdump -n"; # tcpdump: use port *numbers*, not names
     };
     setOptions = [
       # docs: `man zshoptions`
       # customizations:
-      "AUTO_CD"  # type directory name to go there
-      "AUTO_MENU"  # show auto-complete menu on double-tab
-      "CDABLE_VARS"  # allow auto-cd to use my `hash` aliases -- not just immediate subdirs
+      "AUTO_CD" # type directory name to go there
+      "AUTO_MENU" # show auto-complete menu on double-tab
+      "CDABLE_VARS" # allow auto-cd to use my `hash` aliases -- not just immediate subdirs
       # "CLOBBER"  # (zsh default) allow `foo > bar.txt` to overwrite bar.txt
       # "CORRECT"  # try to correct typo'd commands
       # "EXTENDED_HISTORY"  # save timestamps and duration in history file
-      "GLOB_DOTS"  # make `echo ~/*` include "hidden" .-prefixed entries
-      "GLOB_STAR_SHORT"  # allow `**` as shorthand for `**/*` (i.e. recursive glob)
-      "HIST_EXPIRE_DUPS_FIRST"  # when history file needs to be trimmed, remove oldest _non-unique_ entry instead of just the oldest entry.
-      "HIST_FCNTL_LOCK"  # (nixos default) more reliable locking/concurrency over history file
-      "HIST_FIND_NO_DUPS"  # when searching history, skip over entries which have already been shown
-      "HIST_IGNORE_DUPS"  # (nixos default) when a command is invoked twice in a row, only add it to history file once
-      "INTERACTIVE_COMMENTS"  # allow comments even in interactive shells
-      "NO_BEEP"  # don't beep on invalid line-editor operations (e.g. bad completions)
-      "NO_CORRECT"  # don't try to correct commands
+      "GLOB_DOTS" # make `echo ~/*` include "hidden" .-prefixed entries
+      "GLOB_STAR_SHORT" # allow `**` as shorthand for `**/*` (i.e. recursive glob)
+      "HIST_EXPIRE_DUPS_FIRST" # when history file needs to be trimmed, remove oldest _non-unique_ entry instead of just the oldest entry.
+      "HIST_FCNTL_LOCK" # (nixos default) more reliable locking/concurrency over history file
+      "HIST_FIND_NO_DUPS" # when searching history, skip over entries which have already been shown
+      "HIST_IGNORE_DUPS" # (nixos default) when a command is invoked twice in a row, only add it to history file once
+      "INTERACTIVE_COMMENTS" # allow comments even in interactive shells
+      "NO_BEEP" # don't beep on invalid line-editor operations (e.g. bad completions)
+      "NO_CORRECT" # don't try to correct commands
       # "NULL_GLOB"  # make globs which yield 0 results not be an error
-      "PIPE_FAIL"  # when `cmd_a | cmd_b`, make $? be non-zero if *any* of cmd_a or cmd_b fail
-      "PUSHD_SILENT"  # `pushd`: don't print directory stack
-      "RM_STAR_SILENT"  # disable `rm *` confirmations
-      "SHARE_HISTORY"  # share history across all zsh instances
+      "PIPE_FAIL" # when `cmd_a | cmd_b`, make $? be non-zero if *any* of cmd_a or cmd_b fail
+      "PUSHD_SILENT" # `pushd`: don't print directory stack
+      "RM_STAR_SILENT" # disable `rm *` confirmations
+      "SHARE_HISTORY" # share history across all zsh instances
     ];
 
     # .zshenv config:
@@ -226,6 +220,12 @@ in
         _cdNamed nixpkgs "$@"
       }
 
+      function offline() {
+        # run some command in a sandbox that lacks network access, but is otherwise about the same.
+        setopt local_options err_return nounset pipefail
+        bunpen --bunpen-private-lo --bunpen-path / --bunpen-cap all --bunpen-try-keep-users --bunpen-keep-pid "$@"
+      }
+
       function repo() {
         # navigate to a local checkout of the source code for repo (i.e. package) $1
         eval $(sane-clone "$1")
@@ -258,23 +258,46 @@ in
         fi
       }
 
-      # HACK to support `git work NEW_DIR`, `git pr FOO`, ...: in order for this to `cd` into NEW_DIR,
-      # it has to run as a shell function -- not a subprocess.
-      # TODO: this should live in the `git-sane` package itself.
+      # this achieves two things:
+      # 1. allow select git subcommands to execute within the shell, instead of as a subprocess (`git work ...`, `git pr ...`).
+      # 2. give higher precedence to git extensions than git builtins (e.g. `git cherry-pick` will prefer a `git-cherry-pick` binary over the builtin).
       function git() {
         emulate -L zsh
         setopt err_return nounset pipefail
-        if [[ "$1" == "pr" ]]; then
+        if [ "$#" -ne 0 ] && command -v "git-$1" > /dev/null; then
+          local subcommand=$1
           shift
-          local dir=$(command git pr "$@")
-          cd "$dir"
-        elif [[ "$1" == "work" ]]; then
-          shift
-          local dir=$(command git work "$@")
-          cd "$dir"
+          # allow extensions to override builtin git behavior (e.g. git-sane's `git-cherry-pick` extension)
+          "git-$subcommand" "$@"
         else
+          # default git resolution
           command git "$@"
         fi
+      }
+      # HACK: expand `git cp=cherry-pick` alias here instead of inside git
+      # because git's alias expansion would route that to the builtin `cherry-pick`, not my git-sane `git-cherry-pick`.
+      function git-cp() {
+        emulate -L zsh
+        setopt err_return nounset pipefail
+        git cherry-pick "$@"
+      }
+
+      # HACK to support `git work NEW_DIR`, `git pr FOO`, ...: in order for this to `cd` into NEW_DIR,
+      # it has to run as a shell function -- not a subprocess.
+      # TODO: this should live in the `git-sane` package itself.
+      function git-pr() {
+        emulate -L zsh
+        setopt err_return nounset pipefail
+        local dir
+        dir=$(command git pr "$@")
+        cd "$dir"
+      }
+      function git-work() {
+        emulate -L zsh
+        setopt err_return nounset pipefail
+        local dir
+        dir=$(command git work "$@")
+        cd "$dir"
       }
     '';
 

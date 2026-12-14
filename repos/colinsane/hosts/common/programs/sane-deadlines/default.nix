@@ -1,19 +1,26 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.sane.programs.sane-deadlines;
 in
 {
   sane.programs.sane-deadlines = {
-    configOption = with lib; mkOption {
-      default = {};
-      type = types.submodule {
-        options.showOnLogin = mkOption {
-          type = types.bool;
-          default = true;
+    configOption =
+      with lib;
+      mkOption {
+        default = { };
+        type = types.submodule {
+          options.showOnLogin = mkOption {
+            type = types.bool;
+            default = true;
+          };
         };
       };
-    };
-    packageUnwrapped = pkgs.sane-scripts.deadlines;
+    packageUnwrapped = pkgs.sane-deadlines;
 
     sandbox.extraHomePaths = [ "knowledge/planner/deadlines.tsv" ];
 

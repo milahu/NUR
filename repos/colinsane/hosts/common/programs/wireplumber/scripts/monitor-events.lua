@@ -1,13 +1,13 @@
 #!/usr/bin/env -S NIX_BUILD_SHELL=/bin/sh nix-shell
 --[[
-#!nix-shell -i wpexec ../../../../../integrations/nix-shell --arg f 'ps: [ ps.wireplumber ]'
+#!nix-shell -i wpexec ../../../../.. -A static-nix-shell.mkShell  --arg packages 'ps: [ ps.wireplumber ]'
 --]]
 -- Dump all Wireplumber events as they occur
 -- use like `wpexec ./monitor-events.lua`
 
 dumputils = require("./dump-common")
 
-SimpleEventHook {
+SimpleEventHook({
   name = "monitor-events",
   -- after = ...
   -- before = ...
@@ -16,8 +16,8 @@ SimpleEventHook {
       -- Constraint { "event.type", "=", "select-target" },
     },
   },
-  execute = function (event)
+  execute = function(event)
     print(dumputils:dump_event(event))
-  end
-}:register()
+  end,
+}):register()
 print("monitoring... do something like play/pause media, change volume, etc")

@@ -6,19 +6,19 @@
 }:
 mkPiExtension (finalAttrs: {
   pname = "pi-codex-goal";
-  version = "0.6.0";
+  version = "0.7.19";
 
   src = fetchFromGitHub {
     owner = "fitchmultz";
     repo = "pi-codex-goal";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gGhwq5pGsQd2T+oeh6m1VzcEhDWmpJpzrxcbGQakcv4=";
+    hash = "sha256-IU4r2rSrBGPSMM8R4hfubLVClfeAIKJ360WQod081BQ=";
   };
 
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-tRjaqSoYUZBAdj6ID3UmQFxHsLODMI9jCFeaPA88ywc=";
+  npmDepsHash = "sha256-xzi/D6VQQOFM/mk0hediTWkl90M3DYzIy1s4gYE0vIQ=";
 
-  dontNpmBuild = true;  # package.json defines no build script
+  dontNpmBuild = true; # package.json defines no build script
 
   passthru.updateScript = nix-update-script { };
 
@@ -27,5 +27,6 @@ mkPiExtension (finalAttrs: {
     homepage = "https://github.com/fitchmultz/pi-codex-goal";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ colinsane ];
+    platforms = lib.platforms.linux;
   };
 })

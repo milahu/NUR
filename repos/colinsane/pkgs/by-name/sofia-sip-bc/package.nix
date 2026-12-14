@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitLab,
   testers,
+  unstableGitUpdater,
   autoreconfHook,
   glib,
   openssl,
@@ -12,14 +13,14 @@ stdenv.mkDerivation (finalAttrs: {
   # Belledonne Communications' sofia-sip fork.
   # they stopped tagging releases after 1.13.45bc (2020-11-06)
   pname = "sofia-sip-bc";
-  version = "1.13.45bc-unstable-2024-08-05";
+  version = "1.13.45bc-unstable-2026-11-24";
 
   src = fetchFromGitLab {
     domain = "gitlab.linphone.org";
     owner = "BC/public/external";
     repo = "sofia-sip";
-    rev = "b924a57e8eeb24e8b9afc5fd0fb9b51d5993fe5d";
-    hash = "sha256-1VbKV+eAJ80IMlubNl7774B7QvLv4hE8SXANDSD9sRU=";
+    rev = "ef462d86e7b15fd3fe9257fa29e09012c719f01a";
+    hash = "sha256-QNBGo7XcuAzfrY8hn5T2BDIoWVufbli/RPEPNtD7UyA=";
   };
 
   nativeBuildInputs = [
@@ -36,15 +37,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
 
-  doCheck = true;  # XXX(2025-10-23): checkPhase is a no-op
+  doCheck = true; # XXX(2025-10-23): checkPhase is a no-op
 
   passthru = {
     tests.pkg-config = testers.hasPkgConfigModules {
       package = finalAttrs.finalPackage;
-      versionCheck = false;  #< pc version won't match for unstable versions
+      versionCheck = false; # pc version won't match for unstable versions
     };
-    # TODO: enable updateScript?
-    # updateScript = unstableGitUpdater { };
+    updateScript = unstableGitUpdater { };
   };
 
   meta = {
@@ -58,4 +58,3 @@ stdenv.mkDerivation (finalAttrs: {
     ];
   };
 })
-

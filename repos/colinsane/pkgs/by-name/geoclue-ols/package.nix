@@ -1,12 +1,14 @@
 {
+  unstableGitUpdater,
   lib,
   fetchFromGitea,
   fastcluster,
   python3,
   stdenvNoCC,
-}: stdenvNoCC.mkDerivation {
+}:
+stdenvNoCC.mkDerivation {
   pname = "ols";
-  version = "0.1.0-unstable-2024-06-30";
+  version = "0-unstable-2024-07-01";
 
   src = fetchFromGitea {
     # my dev branch has a few changes:
@@ -62,6 +64,10 @@
   doCheck = true;
   doInstallCheck = true;
   strictDeps = true;
+
+  passthru.updateScript = unstableGitUpdater {
+    branch = "dev-sane";
+  };
 
   meta = {
     homepage = "https://codeberg.org/tpikonen/ols";

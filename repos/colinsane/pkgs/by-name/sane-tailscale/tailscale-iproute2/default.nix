@@ -7,16 +7,17 @@
 let
   ipCmd = static-nix-shell.mkYsh {
     pname = "ip";
-    pkgs = {
+    packages = {
       inherit
         iproute2
         systemd
         ;
     };
     srcRoot = ./.;
-    doInstallCheck = false;  #< doesn't implement required `--help` command
+    doInstallCheck = false; # doesn't implement required `--help` command
   };
-in symlinkJoin {
+in
+symlinkJoin {
   name = "tailscale-iproute2";
   paths = [
     ipCmd

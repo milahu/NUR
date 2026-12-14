@@ -6,19 +6,19 @@
 }:
 mkPiExtension (finalAttrs: {
   pname = "pi-subagents";
-  version = "0.76.1";
+  version = "0.90.0";
 
   src = fetchFromGitHub {
     owner = "nicobailon";
     repo = "pi-subagents";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-D+JOBUu/RsYMcG+Cj5my9LYXmzzq9bEP0fCbZEEKGLI=";
+    hash = "sha256-I8vK89gZ2o6nTL3N0vvE2/BHJVGJMS4m/VspBlsGYvE=";
   };
 
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-GPk3Laq4lu8l83goXcZY2jGqguF1tgpOtvVBObDtM3E=";
+  npmDepsHash = "sha256-AEDzp967lZpG3cIqGm9IUHf5ewZpQLHzdbtH0OPPhec=";
 
-  dontNpmBuild = true;  # package.json defines no build script
+  dontNpmBuild = true; # package.json defines no build script
 
   postInstall = ''
     # the binary is an "installer", not useful.
@@ -33,5 +33,6 @@ mkPiExtension (finalAttrs: {
     homepage = "https://github.com/nicobailon/pi-subagents";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ colinsane ];
+    platforms = lib.platforms.linux;
   };
 })

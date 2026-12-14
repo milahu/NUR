@@ -3,7 +3,8 @@
   fetchFromGitHub,
   python3,
   stdenv,
-}: stdenv.mkDerivation (finalAttrs: {
+}:
+stdenv.mkDerivation (finalAttrs: {
   # pname = "mypackage";
   # version = "0.1-unstable-2024-06-04";
 
@@ -43,7 +44,7 @@
 
   nativeCheckInputs = [
     # python3.pkgs.pytestCheckHook
-    # python3.pkgs.pythonImportsCheckHook  #< or put in `nativeInstallCheckInputs` and set `doInstallCheck = true;`
+    # python3.pkgs.pythonImportsCheckHook  # or put in `nativeInstallCheckInputs` and set `doInstallCheck = true;`
   ];
 
   pythonImportsCheck = [
@@ -51,6 +52,12 @@
   ];
 
   doCheck = true;
+
+  passthru = {
+    # if `pythonModule` isn't set, then `python3.withPackages (_: [ MY_PACKAGE ])` will silently skip you.
+    # this is the sane equivalent to `python3.pkgs.toPythonModule self`.
+    pythonModule = python3;
+  };
 
   meta = with lib; {
     # homepage = "https://example.com";

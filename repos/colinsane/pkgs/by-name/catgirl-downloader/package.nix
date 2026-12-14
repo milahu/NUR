@@ -12,24 +12,25 @@
   pkg-config,
   python3,
   stdenv,
-  testers,
   wrapGAppsHook4,
 }:
 let
-  pythonEnv = python3.withPackages (ps: with ps; [
-    pygobject3
-    requests
-  ]);
+  pythonEnv = python3.withPackages (
+    ps: with ps; [
+      pygobject3
+      requests
+    ]
+  );
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "catgirl-downloader";
-  version = "0.5";
+  version = "0.6.1";
 
   src = fetchFromGitHub {
     owner = "NyarchLinux";
     repo = "CatgirlDownloader";
     rev = finalAttrs.version;
-    hash = "sha256-+RyQOgqPZN3AnVdd5mtgppQ/z51VIEeEsiW2RFTnVbk=";
+    hash = "sha256-SuPsQQjMg+4xB4tIhrNirM17/iX23zxTILYeWQ4a2qk=";
   };
 
   # fix meson to use the host python when cross compiling.
@@ -54,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     gtk4
     libadwaita
-    # pythonEnv  #< not needed as we patch it in directly
+    # pythonEnv  # not needed as we patch it in directly
   ];
 
   strictDeps = true;
@@ -73,5 +74,6 @@ stdenv.mkDerivation (finalAttrs: {
     description = "GTK4 application that downloads images of catgirl based on https://nekos.moe";
     maintainers = with lib.maintainers; [ colinsane ];
     mainProgram = "catgirldownloader";
+    platforms = lib.platforms.linux;
   };
 })

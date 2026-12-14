@@ -2,6 +2,7 @@
 {
   buildPackages,
   kernel,
+  kmodigest,
   lib,
   stdenv,
 }:
@@ -22,7 +23,9 @@ stdenv.mkDerivation {
   '';
 
   hardeningDisable = [ "pic" ];
-  nativeBuildInputs = kernel.moduleBuildDependencies;
+  nativeBuildInputs = kernel.moduleBuildDependencies ++ [
+    kmodigest
+  ];
 
   makeFlags = [
     "KERNEL_DIR=$(buildRoot)"
@@ -32,7 +35,8 @@ stdenv.mkDerivation {
     "HOSTCC=${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc"
     "HOSTLD=${buildPackages.stdenv.cc.bintools}/bin/${buildPackages.stdenv.cc.targetPrefix}ld"
     "ARCH=${stdenv.hostPlatform.linuxArch}"
-  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+  ]
+  ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
     "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
   ];
 
@@ -42,6 +46,11 @@ stdenv.mkDerivation {
   '';
 
   postInstall = ''
+    # sign the module the same way the in-tree ones are signed, so that `aggregateModules`
+    # can merge its `.ko.cer` into `modules.cer` (see nixpkgs `kernel/build.nix`):
+    find $out -name '*.ko' -exec kmodigest {} \;
+
+    # the modules shipped in-tree are .xz, so if i want to replace those i need to also xz this module:
     find $out -name '*.ko' -exec xz {} \;
   '';
 

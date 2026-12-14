@@ -8,19 +8,19 @@
 }:
 mkPiExtension (finalAttrs: {
   pname = "pi-mcp-adapter";
-  version = "5.1.0";
+  version = "7.0.1";
 
   src = fetchFromGitHub {
     owner = "nicobailon";
     repo = "pi-mcp-adapter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DODOWOQqx3hSKlz7TrFmseXlv4d72lFQWdfv9ZJMt2w=";
+    hash = "sha256-OyHd9Se7HDjbu8K668Q8/Z+sq83apfqHoKn72N8PBqg=";
   };
 
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-ccmPYFOUUieubN52qvFMDu6gq9bYKQRkUpcPjKXNZ7w=";
+  npmDepsHash = "sha256-aTPDIK8yuNtgcteESbIgBOuGdpO2RnpajpcInuiBnmw=";
 
-  dontNpmBuild = true;  # package.json defines no build script
+  dontNpmBuild = true; # package.json defines no build script
 
   postPatch = ''
     # needs to be executable to have its shebang patched
@@ -29,7 +29,7 @@ mkPiExtension (finalAttrs: {
 
   passthru.updateScript = updater-tools.requireAll [
     (update-guard.days 3)
-    (nix-update-script {})
+    (nix-update-script { })
   ];
 
   meta = {

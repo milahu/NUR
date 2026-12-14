@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   # 2023/09/06: nixpkgs `transmission` defaults to old 3.00
@@ -23,17 +28,17 @@ let
         --replace-fail 'set(TR_USER_AGENT_PREFIX "''${TR_SEMVER}")' 'set(TR_USER_AGENT_PREFIX "3.00")'
     '';
   });
-  download-dir = "/var/media/torrents";  #< keep in sync with consts embedded in `torrent-done`
+  download-dir = "/var/media/torrents"; # keep in sync with consts embedded in `torrent-done`
   torrent-done = pkgs.static-nix-shell.mkBash {
     pname = "torrent-done";
     srcRoot = ./.;
-    pkgs = {
+    packages = {
       inherit (pkgs)
         acl
         coreutils
         findutils
         rsync
-      ;
+        ;
     };
     merge = "prepend";
   };
@@ -41,14 +46,24 @@ in
 {
   sane.persist.sys.byStore.private = [
     # TODO: mode? we need this specifically for the stats tracking in .config/
-    { user = "transmission"; group = config.users.users.transmission.group; path = "/var/lib/transmission"; method = "bind"; }
-    { user = "transmission"; group = config.users.users.transmission.group; path = "/var/backup/torrents"; method = "bind"; }
+    {
+      user = "transmission";
+      group = config.users.users.transmission.group;
+      path = "/var/lib/transmission";
+      method = "bind";
+    }
+    {
+      user = "transmission";
+      group = config.users.users.transmission.group;
+      path = "/var/backup/torrents";
+      method = "bind";
+    }
   ];
   users.users.transmission.extraGroups = [ "media" ];
 
   services.transmission.enable = true;
   services.transmission.package = package;
-  #v setting `group` this way doesn't tell transmission to `chown` the files it creates
+  # vvv setting `group` this way doesn't tell transmission to `chown` the files it creates
   #  it's a nixpkgs setting which just runs the transmission daemon as this group
   services.transmission.group = "media";
 
@@ -61,7 +76,7 @@ in
   services.transmission.settings = {
     # DOCUMENTATION/options list: <https://github.com/transmission/transmission/blob/main/docs/Editing-Configuration-Files.md#options>
 
-    # message-level = 3;  #< enable for debug logging. 0-3, default is 2.
+    # message-level = 3;  # enable for debug logging. 0-3, default is 2.
     # ovpns.veth.netns.ipv4 => allow rpc only from the root servo ns. it'll tunnel things to the net, if need be.
     rpc-bind-address = config.sane.netns.ovpns.veth.netns.ipv4;
     #rpc-host-whitelist = "bt.uninsane.org";
@@ -78,7 +93,7 @@ in
     port-forwarding-enabled = false;
 
     # hopefully, make the downloads world-readable
-    # umask = 0;  #< default is 2: i.e. deny writes from world
+    # umask = 0;  # default is 2: i.e. deny writes from world
 
     # force peer connections to be encrypted
     encryption = 2;
@@ -117,13 +132,13 @@ in
     environment.TR_DEBUG = "1";
     serviceConfig.ExecStartPre = [
       # abort if public IP is not as expected
-      "${lib.getExe pkgs.sane-scripts.ip-check} --no-upnp --expect ${config.sane.netns.ovpns.wg.address.ipv4}"
+      "${lib.getExe pkgs.sane-ip-check} --no-upnp --expect ${config.sane.netns.ovpns.wg.address.ipv4}"
     ];
 
     serviceConfig.Restart = "on-failure";
     serviceConfig.RestartSec = "30s";
-    serviceConfig.BindPaths = [ "/var/media" ];  #< so it can move completed torrents into the media library
-    unitConfig.RequiresMountsFor = [ "/var/media" ];  # ensure the media is available *before* binding /var/media into the mount ns else the actual media will never appear in the daemon's namespace.
+    serviceConfig.BindPaths = [ "/var/media" ]; # so it can move completed torrents into the media library
+    unitConfig.RequiresMountsFor = [ "/var/media" ]; # ensure the media is available *before* binding /var/media into the mount ns else the actual media will never appear in the daemon's namespace.
     serviceConfig.SystemCallFilter = lib.mkForce [
       # the torrent-done script does stuff which fails the nixos default syscall filter.
       # allow a bunch of stuff, speculatively, to hopefully fix that:
@@ -170,8 +185,11 @@ in
 
   sane.dns.zones."uninsane.org".inet.CNAME."bt" = "native";
   sane.ports.ports."51413" = {
-    protocol = [ "tcp" "udp" ];
-    # visibleTo.ovpns = true;  #< not needed: it runs in the ovpns namespace
+    protocol = [
+      "tcp"
+      "udp"
+    ];
+    # visibleTo.ovpns = true;  # not needed: it runs in the ovpns namespace
     description = "colin-bittorrent";
   };
 
@@ -182,6 +200,7 @@ in
     ${config.systemd.services.transmission.environment.CURL_CA_BUNDLE} r,
 
     owner /var/lib/transmission/.config/transmission-daemon/** rw,
+    owner /var/lib/transmission/.config/transmission-daemon/lock rwk,
     ${download-dir}/** rw,
 
     profile dirs {
@@ -208,9 +227,10 @@ in
       include <abstractions/base>
       include <abstractions/consoles>
       include "${
-        pkgs.apparmorRulesFromClosure
-          { name = "torrent-done"; additionalRules = [ "$path/bin/** pixr" ]; }
-          [ torrent-done ]
+        pkgs.apparmorRulesFromClosure {
+          name = "torrent-done";
+          additionalRules = [ "$path/bin/** pixr" ];
+        } [ torrent-done ]
       }"
       mr ${lib.getExe torrent-done},
       /var/media/** rw,
@@ -218,4 +238,3 @@ in
     }
   '';
 }
-

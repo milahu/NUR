@@ -1,5 +1,5 @@
 #!/usr/bin/env -S NIX_BUILD_SHELL=/bin/sh nix-shell
-#!nix-shell -i bash ../../../integrations/nix-shell --arg f 'ps: [ ps.bash ps.rofi ps.sane-open ]'
+#!nix-shell -i bash ../../.. -A static-nix-shell.mkBash --arg packages 'ps: [ ps.bash ps.rofi ps.sane-open ]'
 
 set -e
 
@@ -15,7 +15,7 @@ usage() {
 main() {
   while [ "$#" -gt 0 ]; do
     case "$1" in
-      (-h|--help)
+      (-h | --help)
         usage 0
         ;;
       (*)
@@ -26,11 +26,11 @@ main() {
   done
 
   local query
-  query=$(\
+  query=$(
     rofi -dmenu \
-    -p ' [query]' \
-    -theme-str 'prompt { text-color: var(fg0); } textbox-prompt-colon { text-color: var(accent0); }' \
-    </dev/null \
+      -p ' [query]' \
+      -theme-str 'prompt { text-color: var(fg0); } textbox-prompt-colon { text-color: var(accent0); }' \
+      </dev/null
   ) || true
   if [ -z "${query:-}" ]; then
     exit 0

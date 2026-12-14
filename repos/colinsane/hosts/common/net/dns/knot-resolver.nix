@@ -17,13 +17,13 @@ in
       # be compatible with systemd-resolved
       # "127.0.0.53"
       # or don't be compatible with systemd-resolved, but with libc and pasta instead
-      #   see <pkgs/by-name/sane-scripts/src/sane-vpn>
+      #   see <pkgs/by-name/sane-vpn/sane-vpn>
       "127.0.0.1"
       # enable IPv6, or don't; unbound is spammy when IPv6 is enabled but unroutable
       # "::1"
     ];
 
-    networking.resolvconf.useLocalResolver = false;  #< we manage resolvconf explicitly, above
+    networking.resolvconf.useLocalResolver = false; # we manage resolvconf explicitly, above
     networking.resolvconf.extraConfig = ''
       # DNS serviced by `knot-resolver` recursive resolver
       name_servers='127.0.0.1'
@@ -48,7 +48,8 @@ in
           # freebind = true => allow binding to a non-yet-available address
           freebind = false;
         }
-      ] ++ lib.optionals (hostCfg != null && hostCfg.wg-home.ip != null) [
+      ]
+      ++ lib.optionals (hostCfg != null && hostCfg.wg-home.ip != null) [
         {
           # allow wireguard clients to use us as a recursive resolver (only needed for servo)
           interface = hostCfg.wg-home.ip;
@@ -66,7 +67,7 @@ in
         # "pool.ntp.org."
         # TODO: excluding `ntpns.org.` might not be required.
         # it might be we just exclude the specific ntp server (i.e. `*.nixos.pool.ntp.org`)
-        "ntpns.org."  # `NS pool.ntp.org. {a,b,c...}.ntpns.org.`
+        "ntpns.org." # `NS pool.ntp.org. {a,b,c...}.ntpns.org.`
       ];
     };
 
@@ -74,12 +75,12 @@ in
       # hardening (systemd-analyze security knot-resolver)
       # upstream .service file sets AmbientCapabilities, CapabilityBoundingSet
       serviceConfig.LockPersonality = true;
-      # serviceConfig.MemoryDenyWriteExecute = true;  #< XXX(2025-12-27): required
+      # serviceConfig.MemoryDenyWriteExecute = true;  # XXX(2025-12-27): required
       serviceConfig.NoNewPrivileges = true;
       serviceConfig.PrivateDevices = true;
       serviceConfig.PrivateMounts = true;
       serviceConfig.PrivateTmp = true;
-      # serviceConfig.PrivateUsers = true;  #< XXX(2025-12-27): required
+      # serviceConfig.PrivateUsers = true;  # XXX(2025-12-27): required
       serviceConfig.ProcSubset = "pid";
       serviceConfig.ProtectClock = true;
       serviceConfig.ProtectControlGroups = true;
@@ -97,7 +98,7 @@ in
       serviceConfig.SystemCallArchitectures = "native";
       serviceConfig.SystemCallFilter = [
         "@system-service"
-        # "~@privileged"  #< XXX(2025-12-27): required
+        # "~@privileged"  # XXX(2025-12-27): required
         "~@resources"
       ];
     };

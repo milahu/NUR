@@ -8,12 +8,12 @@
 }:
 stdenvNoCC.mkDerivation {
   pname = "uassets";
-  version = "0-unstable-2026-10-03";
+  version = "0-unstable-2026-12-10";
   src = fetchFromGitHub {
     owner = "uBlockOrigin";
     repo = "uAssets";
-    rev = "f4a8e4d3515be69e7c352f29fd8ea37d76a1fb30";
-    hash = "sha256-xJzfHVGun/UJPdh4+wY0iPsi0ZNlfCMZiaO1lujCvz8=";
+    rev = "3868c32f1fcd88413116abe472b8af66b1366674";
+    hash = "sha256-u0HHlxRSD75K9gUQE7ZDHj4H0bbx5AecR14oTW7mUq8=";
   };
 
   dontBuild = true;
@@ -32,13 +32,17 @@ stdenvNoCC.mkDerivation {
     update-guard.weekly
     (nix-update-script {
       # XXX(2024/05/26): why does `--version unstable` not work, but `--version branch` *does*??
-      extraArgs = [ "--version" "branch" ];
+      extraArgs = [
+        "--version"
+        "branch"
+      ];
     })
   ];
 
   meta = {
-    homepage = "https://github.com/uBlockOrigin/uAssets";
     description = "official uBlock Origin filter lists";
+    homepage = "https://github.com/uBlockOrigin/uAssets";
     maintainers = with lib.maintainers; [ colinsane ];
+    platforms = lib.platforms.linux;
   };
 }

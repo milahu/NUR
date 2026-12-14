@@ -2,8 +2,8 @@
 { pkgs, ... }:
 {
   sane.programs.nvtop = {
-    packageUnwrapped = pkgs.nvtopPackages.full.override {
-      nvidia = false;  #< cuda_compat fails to build
+    packageUnwrapped = pkgs.nvtop.override {
+      nvidia = false; # cuda_compat fails to build
     };
     sandbox.keepPidsAndProc = true;
     sandbox.tryKeepUsers = true;

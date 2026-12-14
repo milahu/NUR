@@ -13,14 +13,14 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "opencellid";
-  version = "0-unstable-2026-10-03";
+  version = "0-unstable-2026-12-10";
 
   src = fetchFromGitea {
     domain = "git.uninsane.org";
     owner = "colin";
     repo = "opencellid-mirror";
-    rev = "736851ddb687d1a45cea1a3e1344710360feee54";
-    hash = "sha256-t4v6Nr3M8Qu2TI6Y3FERBHNul3ZxPbUkp7bmh8BXa9I=";
+    rev = "b100377467128d5302bf925ec512440e1476e86a";
+    hash = "sha256-qPClXyM7aWaXczbjOJNw9eeDjGeTynVLtDbF9+kV1rk=";
   };
 
   dontBuild = true;
@@ -36,11 +36,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   passthru = {
     updateFromMirror = nix-update-script {
-      extraArgs = [ "--version" "branch" ];
+      extraArgs = [
+        "--version"
+        "branch"
+      ];
     };
     opencellid-update-script = writeShellApplication {
       name = "opencellid-update-script";
-      runtimeInputs = [ curl git gzip ];
+      runtimeInputs = [
+        curl
+        git
+        gzip
+      ];
       text = ''
         set -x
         pushd "$(mktemp -d opencellid.XXXXXXXX --tmpdir)"

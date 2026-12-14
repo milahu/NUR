@@ -8,34 +8,38 @@
   updater-tools,
 }:
 let
-  version = "0-unstable-2026-10-09";
+  version = "0-unstable-2026-12-10";
   src = fetchFromGitHub {
     owner = "natsukium";
     repo = "mcp-servers-nix";
-    rev = "e83025295abcb387d9e632cc6d405460d9b31e41";
-    hash = "sha256-9WXOn/l1HeeZ8iiOuecRXrUnyMwJzuWQRDqzV2C6Z68=";
+    rev = "2fa3b879cdd0530c4ef63db171d577d918895461";
+    hash = "sha256-cKMFZpIJ3UK657SWyHE9N01ij+OZOz1z2nc7xyPOj+s=";
   };
   flake = flake-inputs.import-flake {
     inherit src;
   };
   overlay = flake.overlays.default;
-  packages = let
-    self = pkgs.extend overlay;
-  in
+  packages =
+    let
+      self = pkgs.extend overlay;
+    in
     overlay self pkgs;
-in src.overrideAttrs (base: {
+in
+src.overrideAttrs (base: {
   # attributes required by update scripts.
   # the main output of this derivation is `pkgs.mcp-servers-nix.flake.outputs`.
+  inherit src version;
   pname = "mcp-servers-nix";
-  src = src;
-  version = version;
 
   passthru = base.passthru // {
     inherit flake overlay packages;
     updateScript = updater-tools.requireAll [
       (update-guard.days 2)
       (nix-update-script {
-        extraArgs = [ "--version" "branch" ];
+        extraArgs = [
+          "--version"
+          "branch"
+        ];
       })
     ];
   };

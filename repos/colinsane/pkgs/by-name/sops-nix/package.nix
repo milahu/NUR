@@ -5,40 +5,39 @@
   nix-update-script,
 }:
 let
-  version = "assets-unstable-2026-10-04";
+  version = "assets-unstable-2026-12-05";
   src = applyPatches {
     src = fetchFromGitHub {
       owner = "Mic92";
       repo = "sops-nix";
-      rev = "dcd241ba97088c22569d1573286e1b9daad340c0";
-      hash = "sha256-4GuMPW90JSxXWDPUB9M+1m7fYbe3H0apOd86/zBQ2Kw=";
+      rev = "c60841d57ffe90c58b845298e873b63cca15afdd";
+      hash = "sha256-Y/JIHTnMlOabDfyaSBubWGLDIVGihLEUuoMhFvQKaDo=";
     };
-    # XXX(2026-09-16): nixpkgs dropped buildGo125Module; package builds fine with 1.26 instead.
-    postPatch = ''
-      substituteInPlace pkgs/sops-install-secrets/default.nix \
-        --replace-fail buildGo125Module buildGo126Module
-    '';
   };
   flake = flake-inputs.import-flake {
     inherit src;
     # overrides.nixpkgs = ??
   };
-in src.overrideAttrs (base: {
+in
+src.overrideAttrs (base: {
   # attributes required by update scripts.
   # the main output of this derivation is `pkgs.sops-nix.nixosModules.sops`.
+  inherit src version;
   pname = "sops-nix";
-  src = src;
-  version = version;
+  postPatch = null;
 
   passthru = base.passthru // {
+    inherit flake;
+    # inherit (flake) nixosModules overlays;
     # modules/sops is free-standing.
     # prefer to `import sops-nix.nixosModules.sops` directly,
     # and avoid the whole flake wrangling.
     nixosModules.sops = "${src}/modules/sops";
-    # inherit (flake) nixosModules overlays;
-    inherit flake;
     updateScript = nix-update-script {
-      extraArgs = [ "--version" "branch" ];
+      extraArgs = [
+        "--version"
+        "branch"
+      ];
     };
   };
 })

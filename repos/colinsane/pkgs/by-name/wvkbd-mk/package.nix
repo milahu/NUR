@@ -1,4 +1,5 @@
 {
+  unstableGitUpdater,
   cairo,
   fetchFromGitHub,
   glib,
@@ -43,6 +44,8 @@ stdenv.mkDerivation {
   ];
   installFlags = [ "PREFIX=$(out)" ];
 
+  passthru.updateScript = unstableGitUpdater { };
+
   meta = {
     homepage = "https://github.com/federvieh/wvkbd";
     description = "On-screen keyboard for wlroots optimized for one finger input";
@@ -60,4 +63,3 @@ stdenv.mkDerivation {
     mainProgram = "wvkbd-anihortes";
   };
 }
-
