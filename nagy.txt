@@ -1,11 +1,10 @@
-unpacking 'github:nagy/emacs-bruvtab/6baebf55bc2080e7b55d76d27c1ead1d546e0e45' into the Git cache...
 error:
 … while evaluating the attribute 'emacsPackages'
-  at ./default.nix:93:3:
-    92|
-    93|   emacsPackages = emacsPackagesForScope pkgs.emacs.pkgs pkgs.emacs.pkgs;
+  at ./default.nix:114:3:
+   113|
+   114|   emacsPackages = emacsPackagesForScope pkgs.emacs.pkgs pkgs.emacs.pkgs;
       |   ^
-    94|
+   115|
 
 … while evaluating the attribute 'bruvtab'
   at <nixpkgs> + /lib/attrsets.nix:977:47:
@@ -72,16 +71,485 @@ error:
 
 … while calling anonymous lambda
   at ./pkgs/emacs-packages/bruvtab.nix:1:1:
-     1| { pkgs, emacs, ... }:
+     1| {
       | ^
-     2| (builtins.getFlake "github:nagy/emacs-bruvtab/6baebf55bc2080e7b55d76d27c1ead1d546e0e45")
+     2|   emacs,
+
+… while evaluating the attribute 'package'
+  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:631:11:
+   630| {
+   631|   inherit package lintCheck;
+      |           ^
+   632|   devShell = devShell';
+
+… while calling a functor (an attribute set with a '__functor' attribute)
+  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:527:13:
+   526|   # overridden `src` would ship the fork's code with the configured tests.
+   527|   package = lib.makeOverridable (
+      |             ^
+   528|     {
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:157:9:
+   156|       mirrorArgs = g: {
+   157|         __functor = self: g;
+      |         ^
+   158|         __functionArgs = fArgs;
+
+… while calling 'f''
+  at <nixpkgs> + /lib/customisation.nix:162:9:
+   161|       f' =
+   162|         origArgs:
+      |         ^
+   163|         let
+
+… while evaluating a branch condition
+  at <nixpkgs> + /lib/customisation.nix:178:9:
+   177|         in
+   178|         if isAttrs result then
+      |         ^
+   179|           result
+
+… while calling the 'isAttrs' builtin
+  at <nixpkgs> + /lib/customisation.nix:178:12:
+   177|         in
+   178|         if isAttrs result then
+      |            ^
+   179|           result
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:164:20:
+   163|         let
+   164|           result = f origArgs;
+      |                    ^
+   165|
+
+… while calling anonymous lambda
+  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:528:5:
+   527|   package = lib.makeOverridable (
+   528|     {
+      |     ^
+   529|       emacs ? cfg.emacs,
+
+… while calling a functor (an attribute set with a '__functor' attribute)
+  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:533:5:
+   532|     }:
+   533|     melpaBuild (
+      |     ^
+   534|       {
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:869:7:
+   868|       # Adds the fixed-point style support
+   869|       __functor =
+      |       ^
+   870|         self: fpargs:
+
+… while calling '__functor'
+  at <nixpkgs> + /lib/customisation.nix:870:15:
+   869|       __functor =
+   870|         self: fpargs:
+      |               ^
+   871|         transformDrv (
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:871:9:
+   870|         self: fpargs:
+   871|         transformDrv (
+      |         ^
+   872|           constructDrv (
+
+… while calling 'id'
+  at <nixpkgs> + /lib/trivial.nix:63:8:
+    62|   */
+    63|   id = x: x;
+      |        ^
+    64|
+
+… while calling a functor (an attribute set with a '__functor' attribute)
+  at <nixpkgs> + /lib/customisation.nix:872:11:
+   871|         transformDrv (
+   872|           constructDrv (
+      |           ^
+   873|             final:
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:869:7:
+   868|       # Adds the fixed-point style support
+   869|       __functor =
+      |       ^
+   870|         self: fpargs:
+
+… while calling '__functor'
+  at <nixpkgs> + /lib/customisation.nix:870:15:
+   869|       __functor =
+   870|         self: fpargs:
+      |               ^
+   871|         transformDrv (
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:871:9:
+   870|         self: fpargs:
+   871|         transformDrv (
+      |         ^
+   872|           constructDrv (
+
+… while calling 'id'
+  at <nixpkgs> + /lib/trivial.nix:63:8:
+    62|   */
+    63|   id = x: x;
+      |        ^
+    64|
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:872:11:
+   871|         transformDrv (
+   872|           constructDrv (
+      |           ^
+   873|             final:
+
+… while calling 'mkDerivation'
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:225:18:
+   224|   */
+   225|   mkDerivation = fnOrAttrs: makeDerivationExtensible (toFunction fnOrAttrs);
+      |                  ^
+   226|
+
+… from call site
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:225:29:
+   224|   */
+   225|   mkDerivation = fnOrAttrs: makeDerivationExtensible (toFunction fnOrAttrs);
+      |                             ^
+   226|
+
+… while calling 'makeDerivationExtensible'
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:229:5:
+   228|   makeDerivationExtensible =
+   229|     rattrs:
+      |     ^
+   230|     let
+
+… from call site
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:308:22:
+   307|
+   308|       finalPackage = mkDerivationSimple overrideAttrs args;
+      |                      ^
+   309|
+
+… from call site
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:236:14:
+   235|       # An infinite recursion here can be caused by having the attribute names of expression `e` in `.overrideAttrs(finalAttrs: previousAttrs: e)` depend on `finalAttrs`. Only the attribute values of `e` can depend on `finalAttrs`.
+   236|       args = rattrs (args // { inherit finalPackage overrideAttrs; });
+      |              ^
+   237|       #              ^^^^
+
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/customisation.nix:873:13:
+   872|           constructDrv (
+   873|             final:
+      |             ^
+   874|             let
+
+… in the right operand of the update (//) operator
+  at <nixpkgs> + /lib/customisation.nix:877:56:
+   876|             in
+   877|             removeAttrs previous excludeDrvArgNames // extendDrvArgs final previous
+      |                                                        ^
+   878|           )
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:877:56:
+   876|             in
+   877|             removeAttrs previous excludeDrvArgNames // extendDrvArgs final previous
+      |                                                        ^
+   878|           )
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:875:52:
+   874|             let
+   875|               previous = if isFunction fpargs then fpargs final else fpargs;
+      |                                                    ^
+   876|             in
+
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/customisation.nix:873:13:
+   872|           constructDrv (
+   873|             final:
+      |             ^
+   874|             let
+
+… in the right operand of the update (//) operator
+  at <nixpkgs> + /lib/customisation.nix:877:56:
+   876|             in
+   877|             removeAttrs previous excludeDrvArgNames // extendDrvArgs final previous
+      |                                                        ^
+   878|           )
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:877:56:
+   876|             in
+   877|             removeAttrs previous excludeDrvArgNames // extendDrvArgs final previous
+      |                                                        ^
+   878|           )
+
+… while evaluating a branch condition
+  at <nixpkgs> + /lib/customisation.nix:875:26:
+   874|             let
+   875|               previous = if isFunction fpargs then fpargs final else fpargs;
+      |                          ^
+   876|             in
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:875:29:
+   874|             let
+   875|               previous = if isFunction fpargs then fpargs final else fpargs;
+      |                             ^
+   876|             in
+
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/trivial.nix:1144:5:
+  1143|     in
+  1144|     f:
+      |     ^
+  1145|     # Equivalent to `isLambda f || (f ? __functor && isFunction f.__functor && isFunction (f.__functor f))`
+
+… in the left operand of the OR (||) operator
+  at <nixpkgs> + /lib/trivial.nix:1148:5:
+  1147|     isLambda f
+  1148|     || (
+      |     ^
+  1149|       f ? __functor
+
+… while calling the 'isFunction' builtin
+  at <nixpkgs> + /lib/trivial.nix:1147:5:
+  1146|     # but faster when `f.__functor` and `f.__functor f` are both lambdas.
+  1147|     isLambda f
+      |     ^
+  1148|     || (
+
+… in the left operand of the update (//) operator
+  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:559:10:
+   558|       }
+   559|       // lib.optionalAttrs (postPatch' != "") { postPatch = postPatch'; }
+      |          ^
+   560|       // lib.optionalAttrs testsEnabled {
+
+… from call site
+  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:559:10:
+   558|       }
+   559|       // lib.optionalAttrs (postPatch' != "") { postPatch = postPatch'; }
+      |          ^
+   560|       // lib.optionalAttrs testsEnabled {
+
+… while calling 'optionalAttrs'
+  at <nixpkgs> + /lib/attrsets.nix:1479:25:
+  1478|   */
+  1479|   optionalAttrs = cond: as: if cond then as else { };
+      |                         ^
+  1480|
+
+… while evaluating a branch condition
+  at <nixpkgs> + /lib/attrsets.nix:1479:29:
+  1478|   */
+  1479|   optionalAttrs = cond: as: if cond then as else { };
+      |                             ^
+  1480|
+
+… from call site
+  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:454:16:
+   453|   # `postPatch` is the escape hatch and may build on the annotated patches.
+   454|   postPatch' = lib.concatMapStrings programPatch programAnnotations + cfg.postPatch;
+      |                ^
+   455|
+
+… while calling 'concatMapStrings'
+  at <nixpkgs> + /lib/strings.nix:146:25:
+   145|   */
+   146|   concatMapStrings = f: list: concatStrings (map f list);
+      |                         ^
+   147|
+
+… while calling the 'concatStringsSep' builtin
+  at <nixpkgs> + /lib/strings.nix:146:31:
+   145|   */
+   146|   concatMapStrings = f: list: concatStrings (map f list);
+      |                               ^
+   147|
+
+… while calling the 'map' builtin
+  at <nixpkgs> + /lib/strings.nix:146:46:
+   145|   */
+   146|   concatMapStrings = f: list: concatStrings (map f list);
+      |                                              ^
+   147|
+
+… while calling the 'concatMap' builtin
+  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:349:24:
+   348|
+   349|   programAnnotations = lib.concatMap (
+      |                        ^
+   350|     file:
+
+… while calling the 'map' builtin
+  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:80:5:
+    79|   elispFiles =
+    80|     map
+      |     ^
+    81|       (file: {
+
+… while calling the 'filter' builtin
+  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:86:9:
+    85|       (
+    86|         lib.filter (file: lib.hasSuffix ".el" (toString file)) (lib.filesystem.listFilesRecursive cleanSrc)
+      |         ^
+    87|       );
+
+… from call site
+  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:86:65:
+    85|       (
+    86|         lib.filter (file: lib.hasSuffix ".el" (toString file)) (lib.filesystem.listFilesRecursive cleanSrc)
+      |                                                                 ^
+    87|       );
+
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/filesystem.nix:242:5:
+   241|     in
+   242|     dir: lib.flatten (internalFunc dir);
+      |     ^
+   243|
+
+… from call site
+  at <nixpkgs> + /lib/filesystem.nix:242:10:
+   241|     in
+   242|     dir: lib.flatten (internalFunc dir);
+      |          ^
+   243|
+
+… while calling 'flatten'
+  at <nixpkgs> + /lib/lists.nix:444:13:
+   443|   */
+   444|   flatten = x: if isList x then concatMap flatten x else [ x ];
+      |             ^
+   445|
+
+… while evaluating a branch condition
+  at <nixpkgs> + /lib/lists.nix:444:16:
+   443|   */
+   444|   flatten = x: if isList x then concatMap flatten x else [ x ];
+      |                ^
+   445|
+
+… while calling the 'isList' builtin
+  at <nixpkgs> + /lib/lists.nix:444:19:
+   443|   */
+   444|   flatten = x: if isList x then concatMap flatten x else [ x ];
+      |                   ^
+   445|
+
+… from call site
+  at <nixpkgs> + /lib/filesystem.nix:242:23:
+   241|     in
+   242|     dir: lib.flatten (internalFunc dir);
+      |                       ^
+   243|
+
+… while calling 'internalFunc'
+  at <nixpkgs> + /lib/filesystem.nix:237:9:
+   236|       internalFunc =
+   237|         dir:
+      |         ^
+   238|         (lib.mapAttrsToList (
+
+… from call site
+  at <nixpkgs> + /lib/filesystem.nix:238:10:
+   237|         dir:
+   238|         (lib.mapAttrsToList (
+      |          ^
+   239|           name: type: if type == "directory" then internalFunc (dir + "/${name}") else dir + "/${name}"
+
+… while calling 'mapAttrsToList'
+  at <nixpkgs> + /lib/attrsets.nix:1079:23:
+  1078|   */
+  1079|   mapAttrsToList = f: attrs: attrValues (mapAttrs f attrs);
+      |                       ^
+  1080|
+
+… while calling the 'attrValues' builtin
+  at <nixpkgs> + /lib/attrsets.nix:1079:30:
+  1078|   */
+  1079|   mapAttrsToList = f: attrs: attrValues (mapAttrs f attrs);
+      |                              ^
+  1080|
+
+… while calling the 'mapAttrs' builtin
+  at <nixpkgs> + /lib/attrsets.nix:1079:42:
+  1078|   */
+  1079|   mapAttrsToList = f: attrs: attrValues (mapAttrs f attrs);
+      |                                          ^
+  1080|
+
+… while calling the 'readDir' builtin
+  at <nixpkgs> + /lib/filesystem.nix:240:12:
+   239|           name: type: if type == "directory" then internalFunc (dir + "/${name}") else dir + "/${name}"
+   240|         ) (builtins.readDir dir));
+      |            ^
+   241|     in
+
+… while calling the 'path' builtin
+  at <nixpkgs> + /lib/sources.nix:452:17:
+   451|       filter = if filter == null then _: _: true else filter;
+   452|       outPath = path {
+      |                 ^
+   453|         inherit name;
+
+… while evaluating a branch condition
+  at <nixpkgs> + /lib/sources.nix:454:11:
+   453|         inherit name;
+   454|         ${if filter != null then "filter" else null} = filter;
+      |           ^
+   455|         path = origSrc;
+
+… while evaluating a branch condition
+  at <nixpkgs> + /lib/sources.nix:168:9:
+   167|       filter =
+   168|         if orig.filter == null then
+      |         ^
+   169|           filter
+
+… while evaluating the attribute 'filter'
+  at <nixpkgs> + /lib/sources.nix:430:7:
+   429|       origSrc = if isFiltered then src.origSrc else src;
+   430|       filter = if isFiltered then src.filter else null; # make sure to handle this!
+      |       ^
+   431|       name = if isFiltered then src.name else "source";
+
+… while evaluating a branch condition
+  at <nixpkgs> + /lib/sources.nix:430:16:
+   429|       origSrc = if isFiltered then src.origSrc else src;
+   430|       filter = if isFiltered then src.filter else null; # make sure to handle this!
+      |                ^
+   431|       name = if isFiltered then src.name else "source";
+
+… while evaluating the attribute 'src'
+  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:36:7:
+    35|       emacs
+    36|       src
+      |       ^
+    37|       name
+
+… while evaluating the attribute 'src'
+  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:36:7:
+    35|       emacs
+    36|       src
+      |       ^
+    37|       name
 
 … while calling the 'getFlake' builtin
-  at ./pkgs/emacs-packages/bruvtab.nix:2:2:
-     1| { pkgs, emacs, ... }:
-     2| (builtins.getFlake "github:nagy/emacs-bruvtab/6baebf55bc2080e7b55d76d27c1ead1d546e0e45")
-      |  ^
-     3| .packages.${pkgs.stdenv.hostPlatform.system}.bruvtab.override
+  at ./pkgs/emacs-packages/bruvtab.nix:9:14:
+     8| let
+     9|   upstream = builtins.getFlake "github:nagy/emacs-bruvtab/6baebf55bc2080e7b55d76d27c1ead1d546e0e45";
+      |              ^
+    10|   # `bruvtab' is not a nixpkgs attribute, so the CLI cannot be a
 
 … while calling anonymous lambda
   at «flakes-internal»/call-flake.nix:15:1:
