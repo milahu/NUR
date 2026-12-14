@@ -8,7 +8,7 @@
 
 { pkgs ? import <nixpkgs> { } }:
 
-{
+rec {
   # The `lib`, `modules`, and `overlays` names are special
   lib = import ./lib { inherit pkgs; }; # functions
   modules = import ./modules; # NixOS modules
@@ -20,11 +20,23 @@
   python3Packages = pkgs.lib.recurseIntoAttrs
     (pkgs.python3Packages.callPackage ./pkgs/python-pkgs { });
 
-  self-service-password = pkgs.callPackage ./pkgs/self-service-password { };
+  # Expose the sslyze CLI as a regular application as well.
+  sslyze = pkgs.python3Packages.toPythonApplication python3Packages.sslyze;
+
+  # Vendored copy of a package that nixpkgs dropped, kept for its dependents.
+  smarty4 = pkgs.callPackage ./pkgs/smarty4 { };
+
+  self-service-password = pkgs.callPackage ./pkgs/self-service-password { inherit smarty4; };
 
   unflac = pkgs.callPackage ./pkgs/unflac { };
 
-  kalico = pkgs.callPackage ./pkgs/kalico { };
+  # Upstream source of Kalico, exposed separately so nix-update can bump the
+  # version and hash (the `kalico` package itself builds from a prepared tree).
+  kalico-src = import ./pkgs/kalico/source.nix { inherit (pkgs) fetchFromGitHub; };
+
+  kalico = pkgs.callPackage ./pkgs/kalico {
+    inherit (kalico-src) src version;
+  };
 
   kalico-plugins = pkgs.callPackage ./pkgs/kalico/plugins { };
 }
