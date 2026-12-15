@@ -1,0 +1,151 @@
+error:
+… while evaluating attribute 'nativeBuildInputs' of derivation 'equicord-2026-12-14'
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:719:11:
+   718|           depsBuildBuild = buildBuildOutputs;
+   719|           nativeBuildInputs = buildHostOutputs;
+      |           ^
+   720|           depsBuildTarget = buildTargetOutputs;
+
+… while calling the 'map' builtin
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:563:13:
+   562|           else
+   563|             map (drv: getDev drv.__spliced.buildHost or drv) (
+      |             ^
+   564|               checkDependencyList "nativeBuildInputs" nativeBuildInputs'
+
+… from call site
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:564:15:
+   563|             map (drv: getDev drv.__spliced.buildHost or drv) (
+   564|               checkDependencyList "nativeBuildInputs" nativeBuildInputs'
+      |               ^
+   565|             );
+
+… while calling 'checkDependencyList''
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:490:26:
+   489|       checkDependencyList' =
+   490|         positions: name: deps:
+      |                          ^
+   491|         if all isSingularDependency deps then
+
+… while evaluating a branch condition
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:491:9:
+   490|         positions: name: deps:
+   491|         if all isSingularDependency deps then
+      |         ^
+   492|           deps
+
+… while calling the 'all' builtin
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:491:12:
+   490|         positions: name: deps:
+   491|         if all isSingularDependency deps then
+      |            ^
+   492|           deps
+
+… while calling 'isSingularDependency'
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:136:26:
+   135|
+   136|   isSingularDependency = dep: dep == null || isDerivation dep || isString dep || isPath dep;
+      |                          ^
+   137|
+
+… in the left operand of the OR (||) operator
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:136:79:
+   135|
+   136|   isSingularDependency = dep: dep == null || isDerivation dep || isString dep || isPath dep;
+      |                                                                               ^
+   137|
+
+… in the left operand of the OR (||) operator
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:136:63:
+   135|
+   136|   isSingularDependency = dep: dep == null || isDerivation dep || isString dep || isPath dep;
+      |                                                               ^
+   137|
+
+… in the left operand of the OR (||) operator
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:136:43:
+   135|
+   136|   isSingularDependency = dep: dep == null || isDerivation dep || isString dep || isPath dep;
+      |                                           ^
+   137|
+
+… from call site
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:136:31:
+   135|
+   136|   isSingularDependency = dep: dep == null || isDerivation dep || isString dep || isPath dep;
+      |                               ^
+   137|
+
+… while calling anonymous lambda
+  at ./pkgs/equicord/default.nix:39:30:
+    38|
+    39|     nativeBuildInputs = map (input:
+      |                              ^
+    40|       if builtins.isAttrs input && builtins.match "pnpm(_[0-9]+)?" (input.pname or "") != null
+
+… from call site
+  at ./pkgs/equicord/default.nix:20:6:
+    19|   pnpm =
+    20|     (callPackage "${path}/pkgs/development/tools/pnpm/generic-rust.nix" {
+      |      ^
+    21|       version = "12.28.0";
+
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/customisation.nix:312:19:
+   311|     in
+   312|     autoArgs: fn: args:
+      |                   ^
+   313|     let
+
+… while evaluating a branch condition
+  at <nixpkgs> + /lib/customisation.nix:326:5:
+   325|     # if nonempty, check if the function has defaults for those other args
+   326|     if unpassedArgs == { } || all (value: value) (attrValues unpassedArgs) then
+      |     ^
+   327|       makeOverridable f allArgs
+
+… in the left operand of the OR (||) operator
+  at <nixpkgs> + /lib/customisation.nix:326:28:
+   325|     # if nonempty, check if the function has defaults for those other args
+   326|     if unpassedArgs == { } || all (value: value) (attrValues unpassedArgs) then
+      |                            ^
+   327|       makeOverridable f allArgs
+
+… while calling the 'removeAttrs' builtin
+  at <nixpkgs> + /lib/customisation.nix:322:22:
+   321|       # arguments that weren't passed automatically to the function
+   322|       unpassedArgs = removeAttrs fargs (attrNames allArgs);
+      |                      ^
+   323|
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:315:15:
+   314|       f = if isFunction fn then fn else import fn;
+   315|       fargs = functionArgs f;
+      |               ^
+   316|
+
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/trivial.nix:1109:5:
+  1108|     in
+  1109|     f:
+      |     ^
+  1110|     if f ? __functor then
+
+… while evaluating a branch condition
+  at <nixpkgs> + /lib/trivial.nix:1110:5:
+  1109|     f:
+  1110|     if f ? __functor then
+      |     ^
+  1111|       f.__functionArgs or (
+
+… while calling the 'import' builtin
+  at <nixpkgs> + /lib/customisation.nix:314:41:
+   313|     let
+   314|       f = if isFunction fn then fn else import fn;
+      |                                         ^
+   315|       fargs = functionArgs f;
+
+… while realising the context of path '/nix/store/k8x08mkrzw8x46qnzvycsxqrfs1jrw10-2bjq9csc1f88l6d2nscd7wa8k9r7f1cw-source/pkgs/development/tools/pnpm/generic-rust.nix'
+
+error: path '/nix/store/k8x08mkrzw8x46qnzvycsxqrfs1jrw10-2bjq9csc1f88l6d2nscd7wa8k9r7f1cw-source' is not valid
