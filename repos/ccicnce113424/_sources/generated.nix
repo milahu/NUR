@@ -176,16 +176,16 @@
   };
   open-orpheus-dev = {
     pname = "open-orpheus-dev";
-    version = "a6ced1eac39d68b0b5ae77691bd098d2cea8f188";
+    version = "b84b2812afc1c43ff00ae2cb4fe830d56a534481";
     src = fetchFromGitHub {
       owner = "YUCLing";
       repo = "open-orpheus";
-      rev = "a6ced1eac39d68b0b5ae77691bd098d2cea8f188";
+      rev = "b84b2812afc1c43ff00ae2cb4fe830d56a534481";
       fetchSubmodules = true;
-      sha256 = "sha256-UAbjsZrBsv4qyJbv+r3WGqXE+9lArAOstE6BovMgvtM=";
+      sha256 = "sha256-Jkk9GSw4Cwsx9i7Fzk4xj1p/fW/JLu7kqRZwbgpgx/0=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-UAbjsZrBsv4qyJbv+r3WGqXE+9lArAOstE6BovMgvtM=/Cargo.lock";
+      lockFile = ./. + "/sha256-Jkk9GSw4Cwsx9i7Fzk4xj1p_fW_JLu7kqRZwbgpgx_0=/Cargo.lock";
       outputHashes = {
         "font-kit-0.14.3" = "sha256-1/5w7y6XhNNg7jRZmJazM188v6vWkdYHn+94WqmJpMg=";
         "freetype-sys-0.23.0" = "sha256-erVVW/EX4ijAR5vIXLAAO4CE+PU9t3qGPj1Mp7/EV9I=";
@@ -224,17 +224,17 @@
   };
   pipewire-bluez5-lhdc-git = {
     pname = "pipewire-bluez5-lhdc-git";
-    version = "d1837286c60e305d006ab7efe92682efc753bcf2";
+    version = "82ef15831a20cf553112b4685b0cd56b288177f8";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/pipewire/pipewire.git";
-      rev = "d1837286c60e305d006ab7efe92682efc753bcf2";
+      rev = "82ef15831a20cf553112b4685b0cd56b288177f8";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-M5/JJR/BtQ9uA1eRq3VD2I8R2pAXSoMXfirAn2G/clE=";
+      sha256 = "sha256-xzzPYIQzZFZrs54Gm7U+F2ys+l+ThUul6y2Ml2q43rc=";
     };
-    date = "2026-12-14";
+    date = "2026-12-15";
   };
   pwasio = {
     pname = "pwasio";
@@ -250,16 +250,16 @@
   };
   rayburst-beta = {
     pname = "rayburst-beta";
-    version = "v4.1.4-beta.2";
+    version = "v4.1.4-beta.3";
     src = fetchFromGitHub {
       owner = "AnInsomniacy";
       repo = "rayburst";
-      rev = "v4.1.4-beta.2";
+      rev = "v4.1.4-beta.3";
       fetchSubmodules = false;
-      sha256 = "sha256-BmRRaWEYn4R4MP/I//am8b8THeMpkB5GvLdp8bpZInQ=";
+      sha256 = "sha256-L1X2jeCa+xO9JLT5x3VcUgDNrnNiqyEY6i+Asd7WJDw=";
     };
     cargoLock."src-tauri/Cargo.lock" = {
-      lockFile = ./. + "/sha256-BmRRaWEYn4R4MP_I__am8b8THeMpkB5GvLdp8bpZInQ=/src-tauri/Cargo.lock";
+      lockFile = ./. + "/sha256-L1X2jeCa+xO9JLT5x3VcUgDNrnNiqyEY6i+Asd7WJDw=/src-tauri/Cargo.lock";
       outputHashes = {
         
       };
@@ -267,21 +267,21 @@
   };
   reboot-to-windows = {
     pname = "reboot-to-windows";
-    version = "7fac7b82b55f7735f28cb2b7b4180de26e8343d7";
+    version = "67a953861af8cf2cc649d6c176cbc29512dd6a8a";
     src = fetchFromGitHub {
       owner = "ccicnce113424";
       repo = "reboot-to-windows";
-      rev = "7fac7b82b55f7735f28cb2b7b4180de26e8343d7";
+      rev = "67a953861af8cf2cc649d6c176cbc29512dd6a8a";
       fetchSubmodules = false;
-      sha256 = "sha256-RKPfrYG/D7bB5I9txsbFK0v9pegtIu78RhD9+SRs1Y8=";
+      sha256 = "sha256-Z8nRRI2O/qfQq4ib35G5V2dw1ptel4yRYxHgsIDM1uw=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-RKPfrYG_D7bB5I9txsbFK0v9pegtIu78RhD9+SRs1Y8=/Cargo.lock";
+      lockFile = ./. + "/sha256-Z8nRRI2O_qfQq4ib35G5V2dw1ptel4yRYxHgsIDM1uw=/Cargo.lock";
       outputHashes = {
         
       };
     };
-    date = "2026-12-13";
+    date = "2026-12-14";
   };
   splayer-kde-bar-lyc = {
     pname = "splayer-kde-bar-lyc";
@@ -351,10 +351,10 @@
   };
   waywallen-bin = {
     pname = "waywallen-bin";
-    version = "0.6.3";
+    version = "0.7.0";
     src = fetchurl {
-      url = "https://github.com/waywallen/waywallen/releases/download/v0.6.3/waywallen-0.6.3-x86_64.AppImage";
-      sha256 = "sha256-FIz/rGp0Tnso59QhrJoGkoOicMpfVlI2WFUUmwDCojg=";
+      url = "https://github.com/waywallen/waywallen/releases/download/v0.7.0/waywallen-0.7.0-x86_64.AppImage";
+      sha256 = "sha256-TYEk9PnRetjG6yxz/9v97x30r58XGIzjvFMvXpejUdQ=";
     };
   };
   waywallen-display-bin = {
