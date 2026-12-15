@@ -7,10 +7,10 @@
 assert lib.assertMsg (lib.versionAtLeast jre.version "11") "hokit requires Java 11 or later for app signing";
 let
   pname = "hokit";
-  version = "1.8.10";
+  version = "2.1.1";
   src = fetchurl {
     url = "https://github.com/yabi-zzh/HoKit/releases/download/v${version}/HoKit-linux-x86_64-${version}.AppImage";
-    hash = "sha256-Wf7Le/B9oL63admSLtNuaErlQAuvOdddC+DziRDpvdk=";
+    hash = "sha256-c9mKuLglxn9EDEPsvDpTAR4JF48+9adHMTBt3rkHJtI=";
   };
   contents = appimageTools.extract {
     inherit pname version src;
@@ -34,8 +34,12 @@ appimageTools.wrapAppImage {
     install -Dm644 ${contents}/ho-kit.desktop "$out/share/applications/hokit.desktop"
     substituteInPlace "$out/share/applications/hokit.desktop" \
       --replace-fail 'Exec=AppRun' 'Exec=hokit'
-    install -Dm644 ${contents}/usr/share/icons/hicolor/1024x1024/apps/ho-kit.png \
-      "$out/share/icons/hicolor/1024x1024/apps/ho-kit.png"
+    (
+      cd ${contents}/usr/share
+      for icon in icons/hicolor/*/apps/ho-kit.png; do
+        install -Dm644 "$icon" "$out/share/$icon"
+      done
+    )
   '';
 
   meta = {
