@@ -17,7 +17,9 @@ import 'TrailerState.dart';
 class TrailerSection extends StatefulWidget {
   final String url;
 
-  const TrailerSection({super.key, required this.url});
+  final bool embedded;
+
+  const TrailerSection({super.key, required this.url, this.embedded = false});
 
   static bool supports(String? url) => url != null && youtubeId(url) != null;
 
@@ -34,6 +36,11 @@ class _TrailerSectionState extends State<TrailerSection>
   Widget build(BuildContext context) => Watch(() => _build(context));
 
   Widget _build(BuildContext context) {
+    final frame = ClipRRect(
+      borderRadius: Dimens.borderSm,
+      child: AspectRatio(aspectRatio: 16 / 9, child: _stage(context)),
+    );
+    if (widget.embedded) return frame;
     return Padding(
       padding: EdgeInsets.fromLTRB(
         Dimens.pagePad,
@@ -59,19 +66,16 @@ class _TrailerSectionState extends State<TrailerSection>
                 ),
               ],
             ),
-            child: ClipRRect(
-              borderRadius: Dimens.borderSm,
-              child: AspectRatio(aspectRatio: 16 / 9, child: _stage(context)),
-            ),
+            child: frame,
           ),
         ),
       ),
     );
   }
 
-  Widget _qualityMenu() => PopupMenuButton<int>(
+  Widget _qualityMenu({Color? color}) => PopupMenuButton<int>(
     tooltip: getString.playerQuality,
-    icon: const Icon(Icons.high_quality_rounded, size: 20),
+    icon: Icon(Icons.high_quality_rounded, size: 20, color: color),
     initialValue: state.quality.value,
     onSelected: state.setQuality,
     itemBuilder: (_) => [
@@ -225,7 +229,16 @@ class _TrailerSectionState extends State<TrailerSection>
                   : (v) => state.seek(Duration(milliseconds: v.round())),
             ),
           ),
-          if (full && state.qualities.length > 1) _qualityMenu(),
+          if ((full || widget.embedded) && state.qualities.length > 1)
+            _qualityMenu(color: Colors.white),
+          if (widget.embedded)
+            IconButton(
+              color: Colors.white,
+              visualDensity: VisualDensity.compact,
+              tooltip: getString.openInBrowser,
+              onPressed: state.openBrowser,
+              icon: const Icon(Icons.open_in_new_rounded, size: 20),
+            ),
           IconButton(
             color: Colors.white,
             visualDensity: VisualDensity.compact,

@@ -2,6 +2,7 @@ import '../../../../Core/Services/MediaService.dart';
 import '../../../../Core/Services/Model/Media.dart';
 import '../../../../Core/ThemeManager/LanguageSwitcher.dart';
 import '../Auth.dart';
+import '../Data/Forum.dart' show anilistForumCategories;
 import 'Settings.dart';
 
 class AnilistSocialView extends SocialScreenView {
@@ -9,6 +10,12 @@ class AnilistSocialView extends SocialScreenView {
 
   @override
   bool get hasStories => true;
+
+  @override
+  bool get hasForum => true;
+
+  @override
+  List<ForumCategory> get forumCategories => anilistForumCategories;
 
   @override
   AccountOptions? get accountOptions => AccountOptions(
@@ -22,9 +29,12 @@ class AnilistSocialView extends SocialScreenView {
   static final _link = RegExp(
     r'anilist\.co/(anime|manga|user|character|staff|studio|activity)/([^/?#\s]+)',
   );
+  static final _thread = RegExp(r'anilist\.co/forum/thread/(\d+)');
 
   @override
   AppLink? parseLink(String url) {
+    final thread = _thread.firstMatch(url);
+    if (thread != null) return AppLink(AppLinkKind.thread, thread.group(1)!);
     final m = _link.firstMatch(url);
     if (m == null) return null;
     final kind = AppLinkKind.values.firstWhere((k) => k.name == m.group(1));
@@ -136,4 +146,68 @@ class AnilistSocialView extends SocialScreenView {
   @override
   Future<Map<String, Media>> mediaByIds(List<String> ids) =>
       anilistAuth.queries.mediaByIds(ids);
+
+  @override
+  Future<ForumPage> forumThreads({
+    required ForumFeed feed,
+    int? categoryId,
+    String? search,
+    int page = 1,
+  }) => anilistAuth.queries.forumThreads(
+    feed: feed,
+    categoryId: categoryId,
+    search: search,
+    page: page,
+  );
+
+  @override
+  Future<ForumOverview> forumOverview() => anilistAuth.queries.forumOverview();
+
+  @override
+  Future<({ForumThread? thread, ForumCommentPage comments})> forumThread(
+    String id, {
+    int page = 1,
+  }) => anilistAuth.queries.forumThread(id, page: page);
+
+  @override
+  Future<String?> saveForumThread({
+    String? id,
+    required String title,
+    required String body,
+    required List<int> categories,
+  }) => anilistAuth.mutations.saveForumThread(
+    id: id,
+    title: title,
+    body: body,
+    categories: categories,
+  );
+
+  @override
+  Future<bool> deleteForumThread(String id) =>
+      anilistAuth.mutations.deleteForumThread(id);
+
+  @override
+  Future<String?> saveForumComment({
+    String? id,
+    required String threadId,
+    String? parentId,
+    required String text,
+  }) => anilistAuth.mutations.saveForumComment(
+    id: id,
+    threadId: threadId,
+    parentId: parentId,
+    text: text,
+  );
+
+  @override
+  Future<bool> deleteForumComment(String id) =>
+      anilistAuth.mutations.deleteForumComment(id);
+
+  @override
+  Future<bool> toggleForumLike(String id, {bool comment = false}) =>
+      anilistAuth.mutations.toggleForumLike(id, comment: comment);
+
+  @override
+  Future<bool> toggleForumSubscription(String id, bool subscribe) =>
+      anilistAuth.mutations.toggleForumSubscription(id, subscribe);
 }

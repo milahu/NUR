@@ -3,6 +3,7 @@ import '../../../Extension/Data/SourceSearchFilters.dart';
 import 'package:dartotsu_extension_bridge/dartotsu_extension_bridge.dart';
 
 import 'Media/MediaRecord.dart';
+import 'SourceTrackerLookup.dart';
 import '../../../../Core/Services/MediaService.dart';
 import '../../../../Core/Services/Model/Media.dart';
 
@@ -85,10 +86,21 @@ class SourceMatcher {
   static Future<DMedia?> find(
     Source source,
     Media media, {
+    MediaService? service,
     required String mode,
     void Function(String status)? onStatus,
   }) async {
     final targets = names(media);
+    final trackerMatch = await SourceTrackerLookup.find(
+      source,
+      media,
+      service: service,
+      targets: targets,
+      rank: _score,
+      onStatus: onStatus,
+    );
+    if (trackerMatch != null) return trackerMatch;
+
     final terms = <String>[
       media.mainName,
       if (media.nameRomaji?.isNotEmpty ?? false) media.nameRomaji!,
