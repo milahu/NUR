@@ -69,11 +69,11 @@ error:
      2|
 
 … from call site
-  at ./pkgs/pig/default.nix:31:2:
-    30| in
-    31| (pkgs.callPackage "${src}/nix/package.nix" {
+  at ./pkgs/pig/default.nix:36:2:
+    35| in
+    36| (pkgs.callPackage "${src}/nix/package.nix" {
       |  ^
-    32|   # Upstream asks for buildGo127Module. nixpkgs exposes that attribute only while
+    37|   # Upstream asks for buildGo127Module. nixpkgs exposes that attribute only while
 
 … while calling anonymous lambda
   at <nixpkgs> + /lib/customisation.nix:312:19:
@@ -160,10 +160,10 @@ error:
   1148|     || (
 
 … while calling the 'fetchTarball' builtin
-  at ./pkgs/pig/default.nix:14:9:
-    13|   # on a cold runner when evaluating the flake's package list.
-    14|   src = builtins.fetchTarball {
+  at ./pkgs/pig/default.nix:19:9:
+    18|   # on a cold runner when evaluating the flake's package list.
+    19|   src = builtins.fetchTarball {
       |         ^
-    15|     url = "https://github.com/MichaelKinsy/PiG/archive/${rev}.tar.gz";
+    20|     url = "https://github.com/MichaelKinsy/PiG/archive/${rev}.tar.gz";
 
-error: access to URI 'https://github.com/MichaelKinsy/PiG/archive/2b17baeeddf06d3069504123cc9702b609b3ae62.tar.gz' is forbidden in restricted mode
+error: access to URI 'https://github.com/MichaelKinsy/PiG/archive/5eb3d10d355d52f1293ecca4aa676362623fffb2.tar.gz' is forbidden in restricted mode

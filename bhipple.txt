@@ -1,9 +1,9 @@
 error:
-… while querying the derivation named 'boardspace-unstable-2024-06-26'
+… while evaluating attribute 'src' of derivation 'talon-115-0.4.0-1050-3c4a'
+  at ./pkgs/talon/default.nix:27:3:
+    26|   version = "115-0.4.0-1050-3c4a";
+    27|   src = ./talon-linux-115-0.4.0-1050-3c4a.tar.xz;
+      |   ^
+    28|   preferLocalBuild = true;
 
-error: undefined variable 'bhipple'
-at ./pkgs/boardspace/default.nix:24:43:
-    23|     platforms = lib.platforms.linux;
-    24|     maintainers = with lib.maintainers; [ bhipple ];
-      |                                           ^
-    25|   };
+error: path './pkgs/talon/talon-linux-115-0.4.0-1050-3c4a.tar.xz' does not exist
