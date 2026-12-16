@@ -5,31 +5,32 @@
   pnpm_11,
   ...
 }: let
-  version = "2026-12-05";
+  version = "2026-12-15";
 
   src = fetchFromGitHub {
     owner = "Equicord";
     repo = "Equicord";
     tag = version;
-    hash = "sha256-fxuS3yePPSBgyv/rgQ1k2DVN4egiCoaYPBrnH7/U4eQ=";
+    hash = "sha256-dBSvk46GObPtsRsseoXfJOEOr6PFDPdy7Rs2tRpb7Pw=";
   };
+
+  stripPeerOverrides = ''
+    sed -i -E "/^[[:space:]]*(['\"]?)[^:'\"]+:peer\1:/d" pnpm-workspace.yaml pnpm-lock.yaml
+  '';
 
   pnpmDeps = fetchPnpmDeps {
     inherit (equicord) pname;
     inherit version src;
     pnpm = pnpm_11;
     fetcherVersion = 5;
-    hash = "sha256-jxkWfcF9gWXD8PzLXq2O5bmHQUi99AB0f99IP3WktYU=";
+    prePnpmInstall = stripPeerOverrides;
+    hash = "sha256-Fn+jx8wTrQVKkYq3wCBSEjst7ghtrkIjkUVJz/pUaiE=";
   };
 in
   equicord.overrideAttrs (old: {
     inherit version src pnpmDeps;
 
-    nativeBuildInputs = map (input:
-      if builtins.isAttrs input && builtins.match "pnpm(_[0-9]+)?" (input.pname or "") != null
-      then pnpm_11
-      else input)
-    (old.nativeBuildInputs or []);
+    postPatch = (old.postPatch or "") + stripPeerOverrides;
 
     env =
       old.env
