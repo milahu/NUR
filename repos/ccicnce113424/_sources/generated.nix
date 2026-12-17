@@ -224,15 +224,15 @@
   };
   pipewire-bluez5-lhdc-git = {
     pname = "pipewire-bluez5-lhdc-git";
-    version = "91a21b28a128eebb7c5c2570aa38124fe831bda1";
+    version = "177888c53455ca8ec6d65a6a9e5bf2f8c7cf7806";
     src = fetchgit {
       url = "https://gitlab.freedesktop.org/pipewire/pipewire.git";
-      rev = "91a21b28a128eebb7c5c2570aa38124fe831bda1";
+      rev = "177888c53455ca8ec6d65a6a9e5bf2f8c7cf7806";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-PoCkvJzZy+Aa4qPtHtQcDLPFXrVdD0R6eCrlvNe7gRk=";
+      sha256 = "sha256-t3b6yrgxfAhsctlacTAfiei9VZvGarMFq7T1CM9o8vY=";
     };
     date = "2026-12-16";
   };
@@ -267,21 +267,21 @@
   };
   reboot-to-windows = {
     pname = "reboot-to-windows";
-    version = "8638e9a0fb6019bed55ea5a35084a7d434859751";
+    version = "977d51874b64a42efa2b86a90a799cacd2853316";
     src = fetchFromGitHub {
       owner = "ccicnce113424";
       repo = "reboot-to-windows";
-      rev = "8638e9a0fb6019bed55ea5a35084a7d434859751";
+      rev = "977d51874b64a42efa2b86a90a799cacd2853316";
       fetchSubmodules = false;
-      sha256 = "sha256-qMb9XSGKk907jlb9sg7z46JDMjUSrqV9DvDtbx3rKs8=";
+      sha256 = "sha256-cnTuqYkg9vKi7T3Ty72PhBVpV2Gy84bPsFd+leEU65M=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-qMb9XSGKk907jlb9sg7z46JDMjUSrqV9DvDtbx3rKs8=/Cargo.lock";
+      lockFile = ./. + "/sha256-cnTuqYkg9vKi7T3Ty72PhBVpV2Gy84bPsFd+leEU65M=/Cargo.lock";
       outputHashes = {
         
       };
     };
-    date = "2026-12-15";
+    date = "2026-12-16";
   };
   splayer-kde-bar-lyc = {
     pname = "splayer-kde-bar-lyc";
@@ -351,10 +351,10 @@
   };
   waywallen-bin = {
     pname = "waywallen-bin";
-    version = "0.7.0";
+    version = "0.7.1";
     src = fetchurl {
-      url = "https://github.com/waywallen/waywallen/releases/download/v0.7.0/waywallen-0.7.0-x86_64.AppImage";
-      sha256 = "sha256-TYEk9PnRetjG6yxz/9v97x30r58XGIzjvFMvXpejUdQ=";
+      url = "https://github.com/waywallen/waywallen/releases/download/v0.7.1/waywallen-0.7.1-x86_64.AppImage";
+      sha256 = "sha256-eoLy3gOCcofwp5GAQVA31LZyTj7SoXfVBC4ZCs+U+hk=";
     };
   };
   waywallen-display-bin = {
