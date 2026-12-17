@@ -11,25 +11,33 @@
   # Can be overriden to x86_64_v3, and possibly arm64 but I can't test the last one.
   # I'm probably using v3
   archVersion ? "x86_64",
+  withLLVM ? false,
+  gitUpdater,
 }:
+assert lib.assertMsg (!(archVersion == "arm64" && withLLVM)) "There are no LLVM builds for arm64";
 stdenvNoCC.mkDerivation (
   finalAttrs:
   let
-    pureVersion = lib.removeSuffix "-${archVersion}" finalAttrs.version;
-    fullname = "proton-cachyos-${pureVersion}-slr-${archVersion}";
+    fullname = "proton-cachyos-${finalAttrs.version}-slr-${archVersion}${lib.optionalString withLLVM "-llvm"}";
     hashes = {
-      x86_64 = "sha256-Vb1AvDQLIpgxr3ABPMstM3DFRN1tfUD+6OnhQirMnAQ=";
-      x86_64_v3 = "sha256-USZ7wVV069xmGJdtyg6b/pdv7qqLkUkSZEyHiiVIs1o=";
-      arm64 = "sha256-xV683d43wjkDyERXknf4yDzQbWVlD3w+Wo4H6AxeIis=";
+      gcc = {
+        x86_64 = "sha256-V9x+cu+J+YquCt8lbNoPIQQ3IT8e9cTdveFdOq0BjNQ=";
+        x86_64_v3 = "sha256-Ju4kGiUWVXOV152xVSaIC5XpzS8Eqav5DTOFB71/Y0E=";
+        arm64 = "sha256-QpIDYpiW4C6814MfkJ7J8S+vJ13Lcm+r5FeFj50uHZE=";
+      };
+      llvm = {
+        x86_64 = "sha256-V9x+cu+J+YquCt8lbNoPIQQ3IT8e9cTdveFdOq0BjNQ=";
+        x86_64_v3 = "sha256-Ju4kGiUWVXOV152xVSaIC5XpzS8Eqav5DTOFB71/Y0E=";
+      };
     };
   in
   {
-    pname = "proton-cachyos-bin";
-    version = "11.0-20261015-${archVersion}";
+    pname = "proton-cachyos-bin-${archVersion}${lib.optionalString withLLVM "-llvm"}";
+    version = "11.0-20261204";
 
     src = fetchzip {
-      url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-${pureVersion}-slr/${fullname}.tar.xz";
-      hash = hashes.${archVersion};
+      url = "https://github.com/CachyOS/proton-cachyos/releases/download/cachyos-${finalAttrs.version}-slr/${fullname}.tar.xz";
+      hash = hashes.${if withLLVM then "llvm" else "gcc"}.${archVersion};
     };
 
     dontUnpack = true;
@@ -61,6 +69,12 @@ stdenvNoCC.mkDerivation (
         --replace-fail "${fullname}" "${steamDisplayName}"
     '';
 
+    passthru.updateScript = gitUpdater {
+      rev-prefix = "cachyos-";
+      rev-suffix = "-slr";
+      url = "https://github.com/CachyOS/proton-cachyos.git";
+    };
+
     /*
       We use the created releases, and not the tags, for the update script as nix-update loads releases.atom
       that contains both. Sometimes upstream pushes the tags but the Github releases don't get created due to
@@ -84,6 +98,7 @@ stdenvNoCC.mkDerivation (
         (This is intended for use in the `programs.steam.extraCompatPackages` option only.)
       '';
       homepage = "https://github.com/CachyOS/proton-cachyos";
+      changelog = "https://github.com/CachyOS/proton-cachyos/releases/tag/cachyos-${finalAttrs.version}-slr";
       license = lib.licenses.bsd3;
       maintainers = [
         {
