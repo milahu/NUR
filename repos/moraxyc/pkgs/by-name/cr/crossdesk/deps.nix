@@ -51,6 +51,10 @@
                 "relay_protocol"
                 "turn_channel_bind"
                 "proxy_turn"
+                "direct_recheck"
+                "reconnect_path"
+                "ice_startup"
+                "relay_retry"
                 "desktop_wired_preference"
               ];
         # proxy_turn_0.1.24.patch adds socket/turn-tls.c, which needs OpenSSL as upstream builds it
@@ -175,12 +179,16 @@
   };
 
   # Header-only, newer releases changed the TLS error API
-  httplib = fetchFromGitHub {
-    owner = "yhirose";
-    repo = "cpp-httplib";
-    tag = "v${finalAttrs.passthru.pins.httplib.version}";
-    inherit (finalAttrs.passthru.pins.httplib) hash;
-  };
+  httplib =
+    if finalAttrs.passthru.pins ? httplib then
+      fetchFromGitHub {
+        owner = "yhirose";
+        repo = "cpp-httplib";
+        tag = "v${finalAttrs.passthru.pins.httplib.version}";
+        inherit (finalAttrs.passthru.pins.httplib) hash;
+      }
+    else
+      null;
 
   tinyfiledialogs = fetchgit {
     url = "https://git.code.sf.net/p/tinyfiledialogs/code";
