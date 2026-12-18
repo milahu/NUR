@@ -22,6 +22,7 @@ This repository contains three types of packages:
 |---|---|
 | [`ab-download-manager`](pkgs/abdm/default.nix) | [ab-download-manager](https://abdownloadmanager.com/), a Download Manager that speeds up your downloads |
 | [`achico`](pkgs/achico/default.nix) | [achico](https://github.com/nuance-dev/achico/), minimal free macOS local file compressor app |
+| [`alloy`](pkgs/alloy/default.nix) | [alloy](https://flake.co.in/alloy/), run Windows games on your Mac |
 | [`altersend`](pkgs/altersend/default.nix) | [altersend](https://altersend.com), send files directly between devices over the internet - no cloud storage, no size limits |
 | [`anicraft`](pkgs/anicraft/default.nix) | [anicraft](https://getartcraft.com/apps/anicraft), 2D animation editor |
 | [`app-librescore`](pkgs/app-librescore/default.nix) | [app-librescore](https://github.com/LibreScore/app-librescore), app to download sheet music |
@@ -71,6 +72,7 @@ This repository contains three types of packages:
 | [`folio-studio`](pkgs/folio-studio/default.nix) | [folio-studio](https://tenzen.studio/folio/), free InDesign alternative for page layout and publishing |
 | [`freebuff`](pkgs/freebuff/default.nix) | [freebuff](https://freebuff.com/), the 100% free coding agent (terminal) |
 | [`freesmlauncher`](pkgs/freesmlauncher/default.nix) | [freesmlauncher](https://freesmlauncher.org/), prism Launcher fork that removes offline account restrictions and adds custom auth servers |
+| [`fresher`](pkgs/fresher/default.nix) | [fresher](https://getfresher.app/), disk cleaner for macOS that finds what a developer's Mac piles up and removes only what you confirm |
 | [`frosty`](pkgs/frosty/default.nix) | [frosty](https://frostyapp.io), twitch client for Linux desktop (ForkPrince fork) |
 | [`fx`](pkgs/fx/default.nix) | [fx](https://fx.sh), deprecated, use fx-sh from nixpkgs 26.11 or unstable instead |
 | [`genoffice`](pkgs/genoffice/default.nix) | [genoffice](https://genoffice.ai/), free, open-source AI Office suite: Docs, Sheets, Slides, PDF, Markdown and HTML editors with a built-in AI agent |

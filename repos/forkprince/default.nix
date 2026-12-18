@@ -130,6 +130,7 @@
     puremac = lib.callPackage ./pkgs/puremac {};
     steamac = lib.callPackage ./pkgs/steamac {};
     maclean = lib.callPackage ./pkgs/maclean {};
+    fresher = lib.callPackage ./pkgs/fresher {};
     macusb = lib.callPackage ./pkgs/macusb {};
     roblox = lib.callPackage ./pkgs/roblox {};
     figura = lib.callPackage ./pkgs/figura {};
@@ -137,6 +138,7 @@
     macsai = lib.callPackage ./pkgs/macsai {};
     astris = lib.callPackage ./pkgs/astris {};
     zeiger = lib.callPackage ./pkgs/zeiger {};
+    alloy = lib.callPackage ./pkgs/alloy {};
     orca = lib.callPackage ./pkgs/orca {};
     muxy = lib.callPackage ./pkgs/muxy {};
     blip = lib.callPackage ./pkgs/blip {};
