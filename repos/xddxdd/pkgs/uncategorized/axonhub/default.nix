@@ -11,13 +11,13 @@
   stdenv,
 }:
 let
-  version = "1.0.0-rc.5";
+  version = "1.0.0-rc.6";
 
   src = fetchFromGitHub {
     owner = "looplj";
     repo = "axonhub";
     tag = "v${version}";
-    hash = "sha256-w7OAJf5pFLKcdBhRgVKKYmllQDnhzQcpAz1YpAxdPkM=";
+    hash = "sha256-DXEDv6w3nXXbFEbyWmxX7LEEM8vBxIEQb923Yqd1kSg=";
   };
 
   frontendPnpmDeps = fetchPnpmDeps {
@@ -26,7 +26,7 @@ let
     sourceRoot = "source/frontend";
     pnpm = pnpm_10;
     fetcherVersion = 3;
-    hash = "sha256-KfKYHMjMPbkjriVF1lAGfnlytqC8CqFJfqhGt/CGSc4=";
+    hash = "sha256-R078FVYR1/3RW+zgWGlIwgNIa+BN22pvl1jQKerM+x4=";
   };
 
   frontendDist = stdenv.mkDerivation {
@@ -60,17 +60,14 @@ buildGoModule (finalAttrs: {
   inherit version src;
   __structuredAttrs = true;
   strictDeps = true;
-  vendorHash = "sha256-60iNM4piJmUqVIL+MsVsE0BgjgP2AH7Kx7SM6OmJ3Yk=";
+  vendorHash = "sha256-F+xqyGMQ9fgagysdngmOmAbwdEODc6YqIMyViFAgxso=";
 
   tags = [ "nomsgpack" ];
 
   proxyVendor = true;
 
   postPatch = ''
-    for f in go.mod llm/go.mod; do
-      sed -i 's/^go 1\.27\.4$/go 1.27.3/' "$f"
-      grep -qx 'go 1\.27\.3' "$f"
-    done
+    find . \( -name go.mod -or -name "go.work" \) -type f -exec sed -i -e 's/^go .*/go ${finalAttrs.passthru.go.version}/g' {} \;
   '';
 
   preBuild = ''
