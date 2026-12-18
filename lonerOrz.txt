@@ -1,0 +1,72 @@
+error:
+… while evaluating the attribute 'postman-gpui'
+  at ./default.nix:103:11:
+   102|           name = entry.name;
+   103|           value = addMetadata (lib.callPackageWith packageScope entry.file { }) entry.file;
+      |           ^
+   104|         }) resolved
+
+… from call site
+  at ./default.nix:103:19:
+   102|           name = entry.name;
+   103|           value = addMetadata (lib.callPackageWith packageScope entry.file { }) entry.file;
+      |                   ^
+   104|         }) resolved
+
+… while calling 'addMetadata'
+  at ./default.nix:65:10:
+    64|   addMetadata =
+    65|     drv: file:
+      |          ^
+    66|     if lib.isDerivation drv && drv ? overrideAttrs then
+
+… while evaluating a branch condition
+  at ./default.nix:66:5:
+    65|     drv: file:
+    66|     if lib.isDerivation drv && drv ? overrideAttrs then
+      |     ^
+    67|       drv.overrideAttrs (
+
+… in the left operand of the AND (&&) operator
+  at ./default.nix:66:29:
+    65|     drv: file:
+    66|     if lib.isDerivation drv && drv ? overrideAttrs then
+      |                             ^
+    67|       drv.overrideAttrs (
+
+… from call site
+  at ./default.nix:66:8:
+    65|     drv: file:
+    66|     if lib.isDerivation drv && drv ? overrideAttrs then
+      |        ^
+    67|       drv.overrideAttrs (
+
+… while calling 'isDerivation'
+  at <nixpkgs> + /lib/attrsets.nix:1414:18:
+  1413|   */
+  1414|   isDerivation = value: value.type or null == "derivation";
+      |                  ^
+  1415|
+
+… from call site
+  at ./default.nix:103:32:
+   102|           name = entry.name;
+   103|           value = addMetadata (lib.callPackageWith packageScope entry.file { }) entry.file;
+      |                                ^
+   104|         }) resolved
+
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/customisation.nix:312:19:
+   311|     in
+   312|     autoArgs: fn: args:
+      |                   ^
+   313|     let
+
+… while calling the 'abort' builtin
+  at <nixpkgs> + /lib/customisation.nix:334:7:
+   333|       # which is especially relevant with allowAliases = false
+   334|       abort (makeErrorMessage autoArgs fn args fargs unpassedArgs);
+      |       ^
+   335|
+
+error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "rust-bin" at ./pkgs/postman-gpui/default.nix:14'
