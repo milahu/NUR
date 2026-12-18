@@ -256,6 +256,16 @@ fonts.packages = with pkgs.trev; [
 ];
 ```
 
+### [pnpm-latest](https://github.com/pnpm/pnpm)
+
+Fast, disk space efficient package manager for JavaScript; latest release, built from source ahead of nixpkgs' `pnpm_12`
+
+```nix
+packages = with pkgs.trev; [
+  pnpm
+];
+```
+
 ### [protoc-gen-connect-openapi](https://github.com/sudorandom/protoc-gen-connect-openapi)
 
 Protobuf plugin for generating OpenAPI specs matching the Connect RPC interface
@@ -400,14 +410,6 @@ An alternative to [`ralismark/nix-appimage`](https://github.com/ralismark/nix-ap
 nix bundle --bundler github:spotdemo4/trevpkgs#appimage
 ```
 
-### deno-\<system\>
-
-Compiles a JavaScript package into a standalone binary for the given system with `deno compile`. Available for `x86_64-linux`, `aarch64-linux`, `x86_64-darwin`, `aarch64-darwin` and `x86_64-windows`
-
-```elm
-nix bundle --bundler github:spotdemo4/trevpkgs#deno-x86_64-linux
-```
-
 ## Libs
 
 ### mkFlake
@@ -524,6 +526,8 @@ nix build .#appimages.x86_64-linux.default
 ### mkChecks & mkCheck
 
 Utility function to simplify creating flake [checks](https://nix.dev/manual/nix/latest/command-ref/new-cli/nix3-flake-check.html). Can take an `src` pointing to a derivation, a `root` pointing to a directory, or neither for checks that do not need a source.
+
+A check with a derivation as `src` runs in the package's build environment, after its build hooks (so mkRustPackage and mkSwiftPackage restore their cached dependencies). It keeps the package's check inputs only when the package sets `doCheck` (even when cross-compiling, where nixpkgs drops them), and its install check inputs only when its install check runs, so it sees the same inputs as the package and doesn't rebuild the cached dependencies. With mkSwiftPackage, it follows `swiftpmArtifacts` instead, whose check can run without the package's (`swiftpmArtifactsArgs.doCheck`). Add anything else with `packages` (with mkSwiftPackage, a package with headers changes the C flags of the dependencies, which are then compiled again).
 
 Directories can be filtered with `files`, `filter`, `ignore` and `include`. The order is:
 `root`/`files` -> `filter` applied -> `ignore`'d file(s) removed -> `include` file(s) added
@@ -741,6 +745,8 @@ Checks are enabled by default (`doCheck`), running `swift test` when the package
 
 On Linux, the dependencies are compiled in a separate derivation (`swiftpmArtifacts`) and its `.build` directory is restored before the build, so source changes and version bumps only rebuild the package's own targets. It builds a copy of the source with only the manifests (`Package.swift` and its `Package@swift-*.swift` variants, of the package and local packages) and module maps, and writes an empty stub for every target, so it only changes with the manifests and the pins. The check phase runs there too, against the stubs, so the dependencies of the tests are cached as well. It can't rely on other source files then, override it with `swiftpmArtifactsArgs.checkPhase` if it does. SwiftPM records absolute paths, so on Darwin, where every build runs in a different directory, and with `swiftpmDepsHash`, which reads nothing from `src` during evaluation, the dependencies are compiled with the package instead. Set `swiftpmArtifacts = null` to do that everywhere.
 
+The SwiftPM hook passes the include and library directories of every input to the compiler, so SwiftPM compiles the dependencies' C targets again when the artifacts and the package see different inputs with headers. The install check's inputs are added to the artifacts for that reason (without running the install check). Keep the others the same too: with `swiftpmArtifactsArgs.doCheck = true` and `doCheck = false`, the check inputs are only in the artifacts' environment, so the package compiles the dependencies again. A check built from the package (`src = package`) has the check and install check inputs where the artifacts run those checks, and compiles the dependencies again if its `packages` have headers. It takes the inputs from the package, so `swiftpmArtifactsArgs` shouldn't change them.
+
 ```nix
 pkgs.mkSwiftPackage (finalAttrs: {
   pname = "swift-pkg";
@@ -853,18 +859,6 @@ Wraps a [gleam](https://gleam.run/) project into a single self-contained executa
 ```nix
 pkgs.mkGleamBurrito {
   src = self.packages.${system}.default;
-};
-```
-
-### denoCompile
-
-Compiles a JavaScript package into a standalone binary with `deno compile`. The entrypoint defaults to `main` in `package.json`, then `build/index.js`. Permissions can be denied with `allow-read`, `allow-write`, `allow-net`, `allow-env` and `allow-run`.
-
-```nix
-pkgs.denoCompile {
-  package = self.packages.${system}.default;
-  target = "aarch64-apple-darwin";
-  allow-run = false;
 };
 ```
 
@@ -1123,3 +1117,7 @@ Every package in this repo is built and cached each update. To pull from the cac
   };
 }
 ```
+
+## Contributing
+
+see [CONTRIBUTING.md](CONTRIBUTING.md) for requirements and getting started
