@@ -61,7 +61,7 @@ Uncomment this if you use travis:
 <details>
 <summary><strong><code>cocoa-way</code></strong> — Native macOS Wayland compositor for running Linux apps</summary>
 
-- **Version:** `2.1.4`
+- **Version:** `2.1.5`
 - **License:** GPL-3.0-only
 - **Homepage:** [https://github.com/J-x-Z/cocoa-way](https://github.com/J-x-Z/cocoa-way)
 - **Build:** `nix build github:XYenon/nur-packages#cocoa-way`
@@ -141,7 +141,7 @@ Uncomment this if you use travis:
 <details>
 <summary><strong><code>magpie</code></strong> — Manage models, providers, and accounts for AI coding agents in one place</summary>
 
-- **Version:** `0.1.6645`
+- **Version:** `0.1.6651`
 - **License:** MIT
 - **Homepage:** [https://github.com/yetone/magpie](https://github.com/yetone/magpie)
 - **Build:** `nix build github:XYenon/nur-packages#magpie`
@@ -151,7 +151,7 @@ Uncomment this if you use travis:
 <details>
 <summary><strong><code>nginx</code></strong> — Reverse proxy and lightweight webserver</summary>
 
-- **Version:** `1.30.8`
+- **Version:** `1.30.9`
 - **License:** BSD-2-Clause
 - **Homepage:** [https://nginx.org](https://nginx.org)
 - **Build:** `nix build github:XYenon/nur-packages#nginx`
@@ -161,7 +161,7 @@ Uncomment this if you use travis:
 <details>
 <summary><strong><code>nginxMainline</code></strong> — Reverse proxy and lightweight webserver</summary>
 
-- **Version:** `1.31.10`
+- **Version:** `1.31.11`
 - **License:** BSD-2-Clause
 - **Homepage:** [https://nginx.org](https://nginx.org)
 - **Build:** `nix build github:XYenon/nur-packages#nginxMainline`
@@ -201,7 +201,7 @@ Uncomment this if you use travis:
 <details>
 <summary><strong><code>omnidiff</code></strong> — Fast, robust, accurate content-aware diffing</summary>
 
-- **Version:** `0.7.0`
+- **Version:** `0.8.0`
 - **License:** AGPL-3.0-only
 - **Homepage:** [https://github.com/ivankovic/omnidiff](https://github.com/ivankovic/omnidiff)
 - **Build:** `nix build github:XYenon/nur-packages#omnidiff`
