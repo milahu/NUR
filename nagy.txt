@@ -1,10 +1,10 @@
 error:
 … while evaluating the attribute 'emacsPackages'
-  at ./default.nix:114:3:
-   113|
-   114|   emacsPackages = emacsPackagesForScope pkgs.emacs.pkgs pkgs.emacs.pkgs;
+  at ./default.nix:107:3:
+   106|
+   107|   emacsPackages = emacsPackagesForScope pkgs.emacs.pkgs pkgs.emacs.pkgs;
       |   ^
-   115|
+   108|
 
 … while evaluating the attribute 'bruvtab'
   at <nixpkgs> + /lib/attrsets.nix:977:47:
@@ -545,11 +545,11 @@ error:
     37|       name
 
 … while calling the 'getFlake' builtin
-  at ./pkgs/emacs-packages/bruvtab.nix:9:14:
-     8| let
-     9|   upstream = builtins.getFlake "github:nagy/emacs-bruvtab/6baebf55bc2080e7b55d76d27c1ead1d546e0e45";
+  at ./pkgs/emacs-packages/bruvtab.nix:10:14:
+     9|   # updated 2026-12-02
+    10|   upstream = builtins.getFlake "github:nagy/emacs-bruvtab/6baebf55bc2080e7b55d76d27c1ead1d546e0e45";
       |              ^
-    10|   # `bruvtab' is not a nixpkgs attribute, so the CLI cannot be a
+    11|   # `bruvtab' is not a nixpkgs attribute, so the CLI cannot be a
 
 … while calling anonymous lambda
   at «flakes-internal»/call-flake.nix:15:1:
