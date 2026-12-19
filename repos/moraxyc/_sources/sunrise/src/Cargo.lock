@@ -1409,17 +1409,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "geckolib"
-version = "5.0.0"
-dependencies = [
- "glam",
- "log",
- "serde",
- "serde_json",
- "sunrise-mod-api",
-]
-
-[[package]]
 name = "generic-array"
 version = "0.14.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4655,6 +4644,7 @@ dependencies = [
  "sunrise-client-render",
  "sunrise-command",
  "sunrise-core",
+ "sunrise-entity-data",
  "sunrise-game-data",
  "sunrise-game-discovery",
  "sunrise-gameplay",
@@ -4702,6 +4692,7 @@ dependencies = [
  "pollster",
  "serde",
  "serde_json",
+ "smallvec",
  "sunrise-assets",
  "sunrise-bench",
  "sunrise-client-input",
@@ -4788,6 +4779,7 @@ dependencies = [
  "sunrise-client-render",
  "sunrise-command",
  "sunrise-core",
+ "sunrise-entity-data",
  "sunrise-game-data",
  "sunrise-hooks",
  "sunrise-items",
@@ -5044,10 +5036,12 @@ dependencies = [
  "log",
  "serde",
  "serde_json",
+ "smallvec",
  "sunrise-assets",
  "sunrise-bench",
  "sunrise-command",
  "sunrise-core",
+ "sunrise-entity-data",
  "sunrise-game-data",
  "sunrise-game-discovery",
  "sunrise-gameplay-common",
@@ -5826,6 +5820,7 @@ dependencies = [
  "serde_json",
  "sha1",
  "sha2 0.10.9",
+ "smallvec",
  "sunrise-assets",
  "sunrise-bench",
  "sunrise-border",
