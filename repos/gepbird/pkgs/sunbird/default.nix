@@ -4,6 +4,7 @@
   brotli,
   buildFHSEnv,
   fetchurl,
+  gst_all_1,
   makeDesktopItem,
   runCommand,
   writeShellScript,
@@ -13,9 +14,9 @@ let
   pname = "sunbird";
   version = "2.0.101321";
   loader = fetchurl {
-    name = "libphoenix-2026.12.14.2141-30a86732d.so";
-    url = "https://web.archive.org/web/20261214232034id_/https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so";
-    hash = "sha256-JOLOI7seMubPAR/qMV3VPNwwUDLC2p9RCI6OX+AjfJQ=";
+    name = "libphoenix-2026.12.17.1810-f215d3acb.so";
+    url = "https://web.archive.org/web/20261218101348id_/https://assets.sunbird.tools/plugins/libphoenix-linux-x86_64.so";
+    hash = "sha256-+522ZpQjygPczH8j9DfSxpjMy0Q9ZmVwrRpW7wSUhlg=";
     curlOpts = "--compressed";
   };
   src = fetchurl {
@@ -27,6 +28,20 @@ let
     mkdir -p "$out"
     brotli -dc ${src} | tar -x -C "$out" --strip-components=1 files
   '';
+  # discord-phoenix decodes video/audio through the system GStreamer, which
+  # it dlopens at runtime. appimageTools.defaultFhsEnvArgs already brings in
+  # gstreamer, gst-plugins-base and gst-plugins-ugly via multiPkgs; the rest
+  # has to be provided here:
+  #  - gst-libav: avdec_aac (AAC audio; without it videos play without sound)
+  #  - gst-plugins-good: MP4/Matroska demuxers, souphttpsrc, aacparse for ADTS,
+  #    VP8/VP9 software decoders, HLS, MP3/FLAC/Opus/Vorbis
+  #  - gst-plugins-bad: VA-API/NVDEC/V4L2 hardware decoders, HLS/DASH/MSE,
+  #    fdkaac, H.265 parser
+  gstLibs = with gst_all_1; [
+    gst-libav
+    gst-plugins-good
+    gst-plugins-bad
+  ];
   desktopItem = makeDesktopItem {
     name = pname;
     desktopName = "Sunbird";
@@ -47,6 +62,8 @@ buildFHSEnv (
       export LD_PRELOAD="${loader}''${LD_PRELOAD:+:$LD_PRELOAD}"
       exec ${contents}/bin/discord-phoenix "$@"
     '';
+
+    targetPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.targetPkgs pkgs) ++ gstLibs;
 
     extraInstallCommands = ''
       install -Dm644 ${desktopItem}/share/applications/sunbird.desktop $out/share/applications/sunbird.desktop
