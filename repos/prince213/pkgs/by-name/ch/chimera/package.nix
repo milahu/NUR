@@ -10,15 +10,15 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "chimera";
-  version = "0-unstable-2026-12-15";
+  version = "0-unstable-2026-12-19";
 
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jamesondh";
     repo = "chimera-vocal-synth";
-    rev = "7580c2d4a6c3b2c18772b403a181a20bf285afe3";
-    hash = "sha256-BMb1bMbGSDevAwwELGO3+D5lZ5sdig5N8vwoLjLY+Hg=";
+    rev = "56866e80f8f6cf66b80aadcace96309f6d2f9792";
+    hash = "sha256-4GiCGBLmQl7Kbbkgbcwg8MYP9va4X7xD39mN73yEUcI=";
   };
 
   postPatch = ''
