@@ -1,6 +1,7 @@
 {
   lib,
   stdenvNoCC,
+  versionCheckHook,
   fetchGithubRelease,
 }:
 stdenvNoCC.mkDerivation (
@@ -14,22 +15,22 @@ stdenvNoCC.mkDerivation (
       assets = {
         x86_64-linux = {
           asset = "magpie-cli-linux-amd64";
-          hash = "sha256-UApiHDGzYshOe8SE421/4N0vYcuciQsoJ/GMiZQQP3c=";
+          hash = "sha256-fTLl2wdUEDCqb/5SNqLvh4FEaAlmMOGo9N1xgMf9WEs=";
         };
         aarch64-linux = {
           asset = "magpie-cli-linux-arm64";
-          hash = "sha256-YvTPtm/GxxYZ5YoUIV/JzZ0ZUrloXYIiaeI1f/I/U8E=";
+          hash = "sha256-jB+7RqJGd4cgQKJ9XW7K5OI2zSkcwNESZDN3zX3u+4M=";
         };
         aarch64-darwin = {
           asset = "magpie-cli-darwin-arm64";
-          hash = "sha256-z0P4qJOBsbqo+99ovT32crsY4M8+PXSJAC/jTY5YXec=";
+          hash = "sha256-M09O0Blj+Ga692nuaHayg+vlxYnsan5s9JFYXB4tg7s=";
         };
       };
     };
   in
   {
     pname = "magpie";
-    version = "0.1.6730";
+    version = "0.1.6870";
 
     inherit (release) src passthru;
 
@@ -42,6 +43,9 @@ stdenvNoCC.mkDerivation (
       install -Dm755 "$src" "$out/bin/magpie"
       runHook postInstall
     '';
+
+    nativeInstallCheckInputs = [ versionCheckHook ];
+    doInstallCheck = true;
 
     meta = {
       description = "Local AI model gateway and agent configuration manager";
