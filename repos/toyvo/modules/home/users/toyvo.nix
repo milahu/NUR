@@ -8,6 +8,44 @@
 }:
 let
   cfg = config.nixcfg;
+  # Dual-source secret paths: prefer Home Manager SecretSpec when it is
+  # enabled (Protectli pilot), fall back to sops-nix everywhere else. The
+  # `?` guard keeps hosts that don't import the secretspec HM module working.
+  secretPath =
+    ssName: sopsName:
+    if config.services ? secretspec && config.services.secretspec.enable then
+      config.services.secretspec.secrets.${ssName}.path
+    else
+      config.sops.secrets.${sopsName}.path;
+  # ssh signing (git + jj) expects `.pub`-sibling layout: jj derives the
+  # private key by stripping `.pub`. Secretspec's `_PUB` naming breaks
+  # that, so expose a stable dot-convention farm regardless of which
+  # backend (sops or secretspec) supplies the key material. The farm
+  # holds normalized copies (see activation below): OpenSSH rejects
+  # keys with a leading blank line, CRLF, trailing spaces, or a missing
+  # final newline — all possible in vault-sourced PEM values.
+  signingKeyDir = "${config.home.homeDirectory}/.local/state/secretspec-keys";
+  signingKeyPub = "${signingKeyDir}/git_toyvo_sign_rsa4096.pub";
+  farmSecretPath =
+    ssName: sopsName:
+    if config.services ? secretspec && config.services.secretspec.enable then
+      "${signingKeyDir}/${ssName}"
+    else
+      config.sops.secrets.${sopsName}.path;
+  # SSH auth keys keep their secretspec names in the farm. The signing
+  # key is handled separately below: its farm names must be lowercase
+  # dot-convention (`git_toyvo_sign_rsa4096`[.pub]) for jj's stripping.
+  farmKeys = [
+    "GITHUB_TOYVO_AUTH_RSA4096"
+    "GITHUB_TOYVO_AUTH_MLDSA44_ED25519"
+    "SSH_TOYVO_AUTH_MLDSA44_ED25519"
+  ];
+  awkNormalize = ''{sub(/\r$/,""); sub(/[[:space:]]+$/,"")} NR==1{sub(/^[[:space:]]+/,"")} !found && $0==""{next} {found=1; print}'';
+  farmCopyScript = lib.concatMapStringsSep "\n" (name: ''
+    run rm -f ${signingKeyDir}/${name}
+    run ${lib.getExe pkgs.gawk} '${awkNormalize}' ${secretPath name (lib.toLower name)} > ${signingKeyDir}/${name}
+    run chmod 0400 ${signingKeyDir}/${name}
+  '') farmKeys;
 in
 {
   imports = [
@@ -32,15 +70,41 @@ in
 
   config = lib.mkIf cfg.users.toyvo.enable {
     home = {
-      packages = with pkgs; [
-        ast-grep
-        (pkgs.callPackage ../../../pkgs/toyvo-neovim { })
-        (pkgs.callPackage ../../../pkgs/infinity-agent-cli { }).infinity-agent-cli
-        proton-pass-cli
-        ripgrep
-        secretspec
-        sops
-      ];
+      # nixpkgs secretspec, unless the HM secretspec module is enabled —
+      # it installs the flake package itself, and two versions in one
+      # buildEnv profile conflict on bin/secretspec.
+      packages =
+        with pkgs;
+        [
+          ast-grep
+          (pkgs.callPackage ../../../pkgs/toyvo-neovim { })
+          (pkgs.callPackage ../../../pkgs/infinity-agent-cli { }).infinity-agent-cli
+          proton-pass-cli
+          ripgrep
+          sops
+        ]
+        ++ lib.optionals (!(config.services ? secretspec && config.services.secretspec.enable)) [
+          pkgs.secretspec
+        ];
+      # Normalized real copies of private keys (+ signing pubkey). Must
+      # run after whichever backend (secretspec refresh / sops-nix)
+      # materialized the source files.
+      activation.secretspec-keys =
+        lib.hm.dag.entryAfter
+          (
+            [ "sops-nix" ]
+            ++ lib.optional (config.services ? secretspec && config.services.secretspec.enable) "secretspec"
+          )
+          ''
+            run mkdir -p ${signingKeyDir}
+            ${farmCopyScript}
+            run rm -f ${signingKeyDir}/git_toyvo_sign_rsa4096
+            run ${lib.getExe pkgs.gawk} '${awkNormalize}' ${secretPath "GIT_TOYVO_SIGN_RSA4096" "git_toyvo_sign_rsa4096"} > ${signingKeyDir}/git_toyvo_sign_rsa4096
+            run chmod 0400 ${signingKeyDir}/git_toyvo_sign_rsa4096
+            run rm -f ${signingKeyPub}
+            run ${lib.getExe pkgs.gawk} '${awkNormalize}' ${secretPath "GIT_TOYVO_SIGN_RSA4096_PUB" "git_toyvo_sign_rsa4096.pub"} > ${signingKeyPub}
+            run chmod 0400 ${signingKeyPub}
+          '';
       sessionVariables.EDITOR = "nvim";
     };
     programs = {
@@ -107,7 +171,8 @@ in
         signing = {
           # TODO: when github/forgejo/tangled all support pq signing/auth keys
           # key = config.sops.secrets."git_toyvo_sign_mldsa44_ed25519.pub".path;
-          key = config.sops.secrets."git_toyvo_sign_rsa4096.pub".path;
+          key = signingKeyPub;
+          format = "ssh";
           signByDefault = true;
         };
         settings.user = {
@@ -146,7 +211,7 @@ in
             behavior = "own";
             # TODO: when github/forgejo/tangled all support pq signing/auth keys
             # key = config.sops.secrets."git_toyvo_sign_mldsa44_ed25519.pub".path;
-            key = config.sops.secrets."git_toyvo_sign_rsa4096.pub".path;
+            key = signingKeyPub;
           };
         };
       };
@@ -158,7 +223,7 @@ in
           type = "remote";
           enabled = true;
           url = "https://api.githubcopilot.com/mcp";
-          headers.Authorization = "Bearer {file:${config.sops.secrets.github_toyvo_pat.path}}";
+          headers.Authorization = "Bearer {file:${secretPath "GITHUB_TOYVO_PAT" "github_toyvo_pat"}}";
         };
       };
       pi-coding-agent = {
@@ -169,7 +234,7 @@ in
         ];
         mcpServers.github-toyvo = {
           url = "https://api.githubcopilot.com/mcp";
-          headers.Authorization = "!echo Bearer $(cat ${config.sops.secrets.github_toyvo_pat.path})";
+          headers.Authorization = "!echo Bearer $(cat ${secretPath "GITHUB_TOYVO_PAT" "github_toyvo_pat"})";
         };
         mcpServers.rea = {
           type = "stdio";
@@ -186,7 +251,7 @@ in
           identityConfig = {
             IdentitiesOnly = "yes";
             IdentityFile = [
-              config.sops.secrets.ssh_toyvo_auth_mldsa44_ed25519.path
+              (farmSecretPath "SSH_TOYVO_AUTH_MLDSA44_ED25519" "ssh_toyvo_auth_mldsa44_ed25519")
             ];
           };
         in
@@ -198,8 +263,8 @@ in
               HostName = "github.com";
               IdentitiesOnly = "yes";
               IdentityFile = [
-                config.sops.secrets.github_toyvo_auth_rsa4096.path
-                config.sops.secrets.github_toyvo_auth_mldsa44_ed25519.path
+                (farmSecretPath "GITHUB_TOYVO_AUTH_RSA4096" "github_toyvo_auth_rsa4096")
+                (farmSecretPath "GITHUB_TOYVO_AUTH_MLDSA44_ED25519" "github_toyvo_auth_mldsa44_ed25519")
               ];
             };
             "git.toyvo.dev" = {
@@ -207,8 +272,8 @@ in
               HostName = "git.toyvo.dev";
               IdentitiesOnly = "yes";
               IdentityFile = [
-                config.sops.secrets.github_toyvo_auth_rsa4096.path
-                config.sops.secrets.github_toyvo_auth_mldsa44_ed25519.path
+                (farmSecretPath "GITHUB_TOYVO_AUTH_RSA4096" "github_toyvo_auth_rsa4096")
+                (farmSecretPath "GITHUB_TOYVO_AUTH_MLDSA44_ED25519" "github_toyvo_auth_mldsa44_ed25519")
               ];
             };
             "macmini-intel" = identityConfig // {
