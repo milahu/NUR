@@ -81,5 +81,10 @@
           ) systems;
         };
       };
+      services.spire.agent.settings.agent = {
+        agent_svid_key_type = "ml-dsa-87";
+        # Consumers now support ML-DSA X.509-SVID keys.
+        workload_x509_svid_key_type = "ml-dsa-87";
+      };
     };
 }
