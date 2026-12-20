@@ -104,23 +104,6 @@
       };
     };
   };
-  linux-enable-ir-emitter = {
-    pname = "linux-enable-ir-emitter";
-    version = "7.0.0";
-    src = fetchFromGitHub {
-      owner = "EmixamPP";
-      repo = "linux-enable-ir-emitter";
-      rev = "7.0.0";
-      fetchSubmodules = false;
-      sha256 = "sha256-8uQne04IvT439y8Z+63wF08nXDijMs5F8DoUWkXIFhA=";
-    };
-    cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-8uQne04IvT439y8Z+63wF08nXDijMs5F8DoUWkXIFhA=/Cargo.lock";
-      outputHashes = {
-        "ansipix-2.0.0" = "sha256-RkwicughatQcuXnPIRtnL36xkfFzCsHDgL+VZCi46WY=";
-      };
-    };
-  };
   loveiwara = {
     pname = "loveiwara";
     version = "0.9.0";
@@ -176,23 +159,23 @@
   };
   open-orpheus-dev = {
     pname = "open-orpheus-dev";
-    version = "8819ae26500be8d98c0945c6d9fc242ee828f187";
+    version = "9b9d0130b8dea30470870dbbff032e0b64c5ed92";
     src = fetchFromGitHub {
       owner = "YUCLing";
       repo = "open-orpheus";
-      rev = "8819ae26500be8d98c0945c6d9fc242ee828f187";
+      rev = "9b9d0130b8dea30470870dbbff032e0b64c5ed92";
       fetchSubmodules = true;
-      sha256 = "sha256-TBZ/1qfhco6IOjrjNNeyP0HDYES/x7TIrESqhago6Ok=";
+      sha256 = "sha256-vovzOqvrVGrRpvgWCb4VUeWQufKkp9IHAS7DZPew2KA=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-TBZ_1qfhco6IOjrjNNeyP0HDYES_x7TIrESqhago6Ok=/Cargo.lock";
+      lockFile = ./. + "/sha256-vovzOqvrVGrRpvgWCb4VUeWQufKkp9IHAS7DZPew2KA=/Cargo.lock";
       outputHashes = {
         "font-kit-0.14.3" = "sha256-1/5w7y6XhNNg7jRZmJazM188v6vWkdYHn+94WqmJpMg=";
         "freetype-sys-0.23.0" = "sha256-erVVW/EX4ijAR5vIXLAAO4CE+PU9t3qGPj1Mp7/EV9I=";
         "avs3a-0.1.0" = "sha256-OcI39YMDhcBpP6Tij11rATcKtp+mVrXHsjy8gRSm3eI=";
       };
     };
-    date = "2026-12-18";
+    date = "2026-12-19";
   };
   pilinara = {
     pname = "pilinara";
@@ -267,21 +250,21 @@
   };
   reboot-to-windows = {
     pname = "reboot-to-windows";
-    version = "63d360f658e1a6f40c1a28b3191aff701920f5a2";
+    version = "91fa67e308c102774e7b3acee74e84ea4e7bef73";
     src = fetchFromGitHub {
       owner = "ccicnce113424";
       repo = "reboot-to-windows";
-      rev = "63d360f658e1a6f40c1a28b3191aff701920f5a2";
+      rev = "91fa67e308c102774e7b3acee74e84ea4e7bef73";
       fetchSubmodules = false;
-      sha256 = "sha256-eFKkas6v9LWN6q5gL/MpAX4fmU6OnizowQ/6r+9dgZU=";
+      sha256 = "sha256-9lHIVj+fJLwLYG/evP9S6jjyNhxAktNMbhGhX2HjjQk=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-eFKkas6v9LWN6q5gL_MpAX4fmU6OnizowQ_6r+9dgZU=/Cargo.lock";
+      lockFile = ./. + "/sha256-9lHIVj+fJLwLYG_evP9S6jjyNhxAktNMbhGhX2HjjQk=/Cargo.lock";
       outputHashes = {
         
       };
     };
-    date = "2026-12-18";
+    date = "2026-12-19";
   };
   splayer-kde-bar-lyc = {
     pname = "splayer-kde-bar-lyc";
@@ -351,10 +334,10 @@
   };
   waywallen-bin = {
     pname = "waywallen-bin";
-    version = "0.7.1";
+    version = "0.7.2";
     src = fetchurl {
-      url = "https://github.com/waywallen/waywallen/releases/download/v0.7.1/waywallen-0.7.1-x86_64.AppImage";
-      sha256 = "sha256-eoLy3gOCcofwp5GAQVA31LZyTj7SoXfVBC4ZCs+U+hk=";
+      url = "https://github.com/waywallen/waywallen/releases/download/v0.7.2/waywallen-0.7.2-x86_64.AppImage";
+      sha256 = "sha256-V2mE8IHeybmQEQxvV3q0prDig17UBYzHzSX0dPjDczg=";
     };
   };
   waywallen-display-bin = {
