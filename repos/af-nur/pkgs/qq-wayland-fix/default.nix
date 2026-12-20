@@ -9,6 +9,7 @@
   libx11,
   wayland,
   wayland-scanner,
+  zlib,
   qq,
   sources,
 }:
@@ -30,10 +31,10 @@ let
   # the UTC commit date.
   waylandFixVersion = "0-unstable-${sources.qq-wayland-fix.date}";
 
-  # LD_PRELOAD shims: QQ's built-in portal + PipeWire capture path, an
-  # X11 <-> Wayland clipboard bridge, a wlr-screencopy screenshot fallback, and
-  # a Wayland protocol-level fix hiding the share border window and full-screening
-  # the screenshot overlay. libpulse and libpipewire are headers-only.
+  # The complete upstream runtime: LD_PRELOAD shims for QQ's portal + PipeWire
+  # capture path, X11 <-> Wayland clipboard, screenshots and the share border,
+  # plus the JS injector, SILK decoder, screenshot helper and launcher. Everything
+  # lands in $out/lib so the wrapper and the standalone launcher share one tree.
   waylandFix = stdenv.mkDerivation {
     pname = "linuxqq-wayland-fix";
     version = waylandFixVersion;
@@ -50,21 +51,31 @@ let
       pipewire
       libx11
       wayland
+      zlib
     ];
 
     buildPhase = ''
       runHook preBuild
-      make libqq-wl-portal.so libqq-clipbridge.so libqq-screenshot.so libqq-borderfix.so \
-        VERSION=${waylandFixVersion}
+      make VERSION=${waylandFixVersion} LIBEXECDIR=$out/lib
+
+      # Keep QQ's view of the default audio device stable across Bluetooth
+      # profile switches. The interposer is not part of upstream; see
+      # ./stable-audio.c for the crash it prevents.
+      $CC -shared -fPIC -O2 -Wall -o libqq-stable-audio.so \
+        ${./stable-audio.c} -I${lib.getDev libpulseaudio}/include
+
       runHook postBuild
     '';
 
     installPhase = ''
       runHook preInstall
-      for lib in libqq-wl-portal libqq-clipbridge libqq-screenshot libqq-borderfix; do
-        install -Dm755 "$lib.so" "$out/lib/$lib.so"
-      done
-      install -Dm644 LICENSE $out/share/licenses/linuxqq-wayland-fix/LICENSE
+      make install \
+        VERSION=${waylandFixVersion} \
+        PREFIX=$out \
+        LIBEXECDIR=$out/lib \
+        DATADIR=$out/share \
+        DOCDIR=$out/share/doc/linuxqq-wayland-fix
+      install -Dm755 libqq-stable-audio.so $out/lib/libqq-stable-audio.so
       runHook postInstall
     '';
 
@@ -104,12 +115,17 @@ qqBase.overrideAttrs (old: {
     # encoding then pegs several cores).
     # makeShellWrapper, not wrapProgram: the binary wrapper from wrapGAppsHook3
     # cannot express the conditional EGL_PLATFORM export (--run is unsupported).
+    # KWin authorises the screenshot helper through this desktop entry.
+    install -Dm644 ${waylandFix}/share/applications/qq-screenshot-helper.desktop \
+      $out/share/applications/qq-screenshot-helper.desktop
+
     mv $out/bin/qq $out/bin/.qq-nixpkgs
     makeShellWrapper $out/bin/.qq-nixpkgs $out/bin/qq \
       --inherit-argv0 \
-      --prefix LD_PRELOAD : "${waylandFix}/lib/libqq-wl-portal.so:${waylandFix}/lib/libqq-clipbridge.so:${waylandFix}/lib/libqq-screenshot.so:${waylandFix}/lib/libqq-borderfix.so" \
+      --prefix LD_PRELOAD : "${waylandFix}/lib/libqq-wl-portal.so:${waylandFix}/lib/libqq-clipbridge.so:${waylandFix}/lib/libqq-screenshot.so:${waylandFix}/lib/libqq-borderfix.so:${waylandFix}/lib/libqq-inject.so:${waylandFix}/lib/libqq-stable-audio.so" \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libva (lib.getLib pipewire) ]} \
       --suffix LD_LIBRARY_PATH : /run/opengl-driver/lib \
+      --set QQ_WAYLAND_FIX_INJECT "${waylandFix}/lib/inject/main.cjs" \
       --set XDG_SESSION_TYPE x11 \
       --set-default MESA_SHADER_CACHE_DISABLE true \
       --run 'if [ -z "''${EGL_PLATFORM:-}" ] && [ -n "''${WAYLAND_DISPLAY:-}" ]; then export EGL_PLATFORM=wayland; fi' \
@@ -118,6 +134,7 @@ qqBase.overrideAttrs (old: {
 
   passthru = (old.passthru or { }) // {
     inherit qqBase waylandFix;
+    stableAudio = "${waylandFix}/lib/libqq-stable-audio.so";
   };
 
   meta = old.meta // {
@@ -136,7 +153,10 @@ qqBase.overrideAttrs (old: {
       PipeWire capture path, bridge the X11 and Wayland clipboards over the
       data-control protocol, emulate X11 root-window screenshots through
       wlr-screencopy, and hide the full-screen share border window while
-      full-screening the screenshot overlay.
+      full-screening the screenshot overlay. An extra interposer keeps QQ's
+      view of the default audio device stable when BlueZ switches a Bluetooth
+      headset between A2DP and HFP, which otherwise crashes QQ during screen
+      sharing.
 
       Runtime requirements: a Wayland session with XWayland (DISPLAY must be set),
       PipeWire, and a working ScreenCast portal backend such as
