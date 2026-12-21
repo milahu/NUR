@@ -76,18 +76,18 @@ error:
      2|   emacs,
 
 … while evaluating the attribute 'package'
-  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:631:11:
-   630| {
-   631|   inherit package lintCheck;
+  at /nix/store/4x9d638hqxl6hvdjhhz1h9dap6p41g6g-source/lib/mkEmacsPackage.nix:632:11:
+   631| {
+   632|   inherit package lintCheck;
       |           ^
-   632|   devShell = devShell';
+   633|   devShell = devShell';
 
 … while calling a functor (an attribute set with a '__functor' attribute)
-  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:527:13:
-   526|   # overridden `src` would ship the fork's code with the configured tests.
-   527|   package = lib.makeOverridable (
+  at /nix/store/4x9d638hqxl6hvdjhhz1h9dap6p41g6g-source/lib/mkEmacsPackage.nix:528:13:
+   527|   # overridden `src` would ship the fork's code with the configured tests.
+   528|   package = lib.makeOverridable (
       |             ^
-   528|     {
+   529|     {
 
 … from call site
   at <nixpkgs> + /lib/customisation.nix:157:9:
@@ -125,18 +125,18 @@ error:
    165|
 
 … while calling anonymous lambda
-  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:528:5:
-   527|   package = lib.makeOverridable (
-   528|     {
+  at /nix/store/4x9d638hqxl6hvdjhhz1h9dap6p41g6g-source/lib/mkEmacsPackage.nix:529:5:
+   528|   package = lib.makeOverridable (
+   529|     {
       |     ^
-   529|       emacs ? cfg.emacs,
+   530|       emacs ? cfg.emacs,
 
 … while calling a functor (an attribute set with a '__functor' attribute)
-  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:533:5:
-   532|     }:
-   533|     melpaBuild (
+  at /nix/store/4x9d638hqxl6hvdjhhz1h9dap6p41g6g-source/lib/mkEmacsPackage.nix:534:5:
+   533|     }:
+   534|     melpaBuild (
       |     ^
-   534|       {
+   535|       {
 
 … from call site
   at <nixpkgs> + /lib/customisation.nix:869:7:
@@ -328,18 +328,18 @@ error:
   1148|     || (
 
 … in the left operand of the update (//) operator
-  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:559:10:
-   558|       }
-   559|       // lib.optionalAttrs (postPatch' != "") { postPatch = postPatch'; }
+  at /nix/store/4x9d638hqxl6hvdjhhz1h9dap6p41g6g-source/lib/mkEmacsPackage.nix:560:10:
+   559|       }
+   560|       // lib.optionalAttrs (postPatch' != "") { postPatch = postPatch'; }
       |          ^
-   560|       // lib.optionalAttrs testsEnabled {
+   561|       // lib.optionalAttrs testsEnabled {
 
 … from call site
-  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:559:10:
-   558|       }
-   559|       // lib.optionalAttrs (postPatch' != "") { postPatch = postPatch'; }
+  at /nix/store/4x9d638hqxl6hvdjhhz1h9dap6p41g6g-source/lib/mkEmacsPackage.nix:560:10:
+   559|       }
+   560|       // lib.optionalAttrs (postPatch' != "") { postPatch = postPatch'; }
       |          ^
-   560|       // lib.optionalAttrs testsEnabled {
+   561|       // lib.optionalAttrs testsEnabled {
 
 … while calling 'optionalAttrs'
   at <nixpkgs> + /lib/attrsets.nix:1479:25:
@@ -356,11 +356,11 @@ error:
   1480|
 
 … from call site
-  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:454:16:
-   453|   # `postPatch` is the escape hatch and may build on the annotated patches.
-   454|   postPatch' = lib.concatMapStrings programPatch programAnnotations + cfg.postPatch;
+  at /nix/store/4x9d638hqxl6hvdjhhz1h9dap6p41g6g-source/lib/mkEmacsPackage.nix:455:16:
+   454|   # `postPatch` is the escape hatch and may build on the annotated patches.
+   455|   postPatch' = lib.concatMapStrings programPatch programAnnotations + cfg.postPatch;
       |                ^
-   455|
+   456|
 
 … while calling 'concatMapStrings'
   at <nixpkgs> + /lib/strings.nix:146:25:
@@ -384,32 +384,32 @@ error:
    147|
 
 … while calling the 'concatMap' builtin
-  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:349:24:
-   348|
-   349|   programAnnotations = lib.concatMap (
+  at /nix/store/4x9d638hqxl6hvdjhhz1h9dap6p41g6g-source/lib/mkEmacsPackage.nix:350:24:
+   349|
+   350|   programAnnotations = lib.concatMap (
       |                        ^
-   350|     file:
+   351|     file:
 
 … while calling the 'map' builtin
-  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:80:5:
-    79|   elispFiles =
-    80|     map
+  at /nix/store/4x9d638hqxl6hvdjhhz1h9dap6p41g6g-source/lib/mkEmacsPackage.nix:81:5:
+    80|   elispFiles =
+    81|     map
       |     ^
-    81|       (file: {
+    82|       (file: {
 
 … while calling the 'filter' builtin
-  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:86:9:
-    85|       (
-    86|         lib.filter (file: lib.hasSuffix ".el" (toString file)) (lib.filesystem.listFilesRecursive cleanSrc)
+  at /nix/store/4x9d638hqxl6hvdjhhz1h9dap6p41g6g-source/lib/mkEmacsPackage.nix:87:9:
+    86|       (
+    87|         lib.filter (file: lib.hasSuffix ".el" (toString file)) (lib.filesystem.listFilesRecursive cleanSrc)
       |         ^
-    87|       );
+    88|       );
 
 … from call site
-  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:86:65:
-    85|       (
-    86|         lib.filter (file: lib.hasSuffix ".el" (toString file)) (lib.filesystem.listFilesRecursive cleanSrc)
+  at /nix/store/4x9d638hqxl6hvdjhhz1h9dap6p41g6g-source/lib/mkEmacsPackage.nix:87:65:
+    86|       (
+    87|         lib.filter (file: lib.hasSuffix ".el" (toString file)) (lib.filesystem.listFilesRecursive cleanSrc)
       |                                                                 ^
-    87|       );
+    88|       );
 
 … while calling anonymous lambda
   at <nixpkgs> + /lib/filesystem.nix:242:5:
@@ -531,18 +531,18 @@ error:
    431|       name = if isFiltered then src.name else "source";
 
 … while evaluating the attribute 'src'
-  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:36:7:
-    35|       emacs
-    36|       src
+  at /nix/store/4x9d638hqxl6hvdjhhz1h9dap6p41g6g-source/lib/mkEmacsPackage.nix:37:7:
+    36|       emacs
+    37|       src
       |       ^
-    37|       name
+    38|       name
 
 … while evaluating the attribute 'src'
-  at /nix/store/73nxd90dqi13bhmsii9lp9qb6mjlqj6a-source/lib/mkEmacsPackage.nix:36:7:
-    35|       emacs
-    36|       src
+  at /nix/store/4x9d638hqxl6hvdjhhz1h9dap6p41g6g-source/lib/mkEmacsPackage.nix:37:7:
+    36|       emacs
+    37|       src
       |       ^
-    37|       name
+    38|       name
 
 … while calling the 'getFlake' builtin
   at ./pkgs/emacs-packages/bruvtab.nix:10:14:
