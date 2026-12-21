@@ -1,23 +1,23 @@
 {
 "name":"trev",
-"fetch_time":0.841,
-"eval_time":2.438,
+"fetch_time":1.057,
+"eval_time":2.447,
 "source":{
 "url":"https://github.com/spotdemo4/nur",
-"rev":"27a75f332b54a8e0aff34fc6eb34f042f91030ea",
-"sha256":"1v848gsdjlwxvjidx5hs6vz8cclxh7rf6q1wnq1aj72r5vfr0apz",
+"rev":"26fe124700ffe34eed280368e213ccca3fc82f0e",
+"sha256":"1jy25p9r7a3rhcc2imm2wj88kphzixq08ibpg6xhyqc3w14d9kgx",
 "date":null
 },
-"source_storepath":"/nix/store/71f8j39332gznykzi8slg8z0ifrm38cj-source",
+"source_storepath":"/nix/store/w6vlf29if8sc59jks98vvmy2xmvxj2zg-source",
 "nixpkgs_storepath":"/nix/store/7n0b3f9vrs5f2bacyn6rmr4gxzrp08fc-source",
-"nur_combined_rev":"f3772125ac5666e9424f584b1a9dbb4f53f39612",
+"nur_combined_rev":"99a171b895c0d5ddb86454756ba7eaee4842098e",
 "packages":{
 "aioquic-latest":{
-"drvPath":"/nix/store/yq0bf06xiy9d63qc9ddisvqdjfds4lci-python3.14-aioquic-1.9.3.drv",
+"drvPath":"/nix/store/j26yi5n76nq07gyrknmqazznjmgpmpq8-python3.14-aioquic-1.10.0.drv",
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/aiortc/aioquic/blob/1.9.3/docs/changelog.rst",
+"changelog":"https://github.com/aiortc/aioquic/blob/1.10.0/docs/changelog.rst",
 "description":"Implementation of QUIC and HTTP/3",
 "downloadPage":"https://pypi.org/project/aioquic/#files",
 "homepage":"https://github.com/aiortc/aioquic",
@@ -96,7 +96,7 @@
 "url":"https://spdx.org/licenses/BSD-3-Clause.html"
 },
 "maintainers":[],
-"name":"python3.14-aioquic-1.9.3",
+"name":"python3.14-aioquic-1.10.0",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -193,7 +193,7 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"python3.14-aioquic-1.9.3",
+"name":"python3.14-aioquic-1.10.0",
 "outputName":"out",
 "outputs":{
 "dist":null,
@@ -201,7 +201,7 @@
 },
 "pname":"python3.14-aioquic",
 "system":"x86_64-linux",
-"version":"1.9.3"
+"version":"1.10.0"
 },
 "benchstat":{
 "drvPath":"/nix/store/cww5xqmlbhm2i20mgs9yy0z25jv5skns-benchstat-0-unstable-2026-12-09.drv",
@@ -1086,11 +1086,11 @@
 "version":"1.17.0"
 },
 "cliproxyapi":{
-"drvPath":"/nix/store/j0zinxdm1ylzhcql67h3i0qc7mm78h5f-cliproxyapi-8.1.31.drv",
+"drvPath":"/nix/store/jhw6pjp5f8swm1g5n5gj9cgvw0g7chdn-cliproxyapi-8.1.32.drv",
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.31",
+"changelog":"https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.32",
 "description":"Proxy server providing OpenAI-compatible APIs for CLI models",
 "homepage":"https://github.com/router-for-me/CLIProxyAPI",
 "identifiers":{
@@ -1135,7 +1135,7 @@
 },
 "mainProgram":"cli-proxy-api",
 "maintainers":[],
-"name":"cliproxyapi-8.1.31",
+"name":"cliproxyapi-8.1.32",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -1197,14 +1197,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"cliproxyapi-8.1.31",
+"name":"cliproxyapi-8.1.32",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"cliproxyapi",
 "system":"x86_64-linux",
-"version":"8.1.31"
+"version":"8.1.32"
 },
 "duckdb":{
 "drvPath":"/nix/store/yi66mrw2qb1n911z6ap6wn6pdwgjwfjn-duckdb-2.0.1.drv",
@@ -1265,7 +1265,7 @@
 ],
 "maintainersPosition":{
 "column":7,
-"file":"/nix/store/71f8j39332gznykzi8slg8z0ifrm38cj-source/packages/duckdb/default.nix",
+"file":"/nix/store/w6vlf29if8sc59jks98vvmy2xmvxj2zg-source/packages/duckdb/default.nix",
 "line":642
 },
 "name":"duckdb-2.0.1",
@@ -3777,11 +3777,11 @@
 "version":"0.1.5-unstable-2026-12-08"
 },
 "kotlin-lsp":{
-"drvPath":"/nix/store/46bzcc8mzy45z4gk54r42bjl8zrd94h6-kotlin-lsp-271.3588.0.drv",
+"drvPath":"/nix/store/74a8snwbkqrnsnvgmyia9qi8yqfvs4dw-kotlin-lsp-271.4960.0.drv",
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/Kotlin/kotlin-lsp/releases/tag/kotlin-lsp/v271.3588.0",
+"changelog":"https://github.com/Kotlin/kotlin-lsp/releases/tag/kotlin-lsp/v271.4960.0",
 "description":"Kotlin Language Server and plugin for Visual Studio Code",
 "homepage":"https://github.com/Kotlin/kotlin-lsp",
 "identifiers":{
@@ -3826,7 +3826,7 @@
 },
 "mainProgram":"kotlin-lsp",
 "maintainers":[],
-"name":"kotlin-lsp-271.3588.0",
+"name":"kotlin-lsp-271.4960.0",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -3852,14 +3852,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"kotlin-lsp-271.3588.0",
+"name":"kotlin-lsp-271.4960.0",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"kotlin-lsp",
 "system":"x86_64-linux",
-"version":"271.3588.0"
+"version":"271.4960.0"
 },
 "libvmaf-latest":{
 "drvPath":"/nix/store/r8cf74rg6zjlfvar4wakmjj1ghamc3f2-libvmaf-3.2.1.drv",
@@ -5484,7 +5484,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/71f8j39332gznykzi8slg8z0ifrm38cj-source/packages/paper-mono/default.nix",
+"file":"/nix/store/w6vlf29if8sc59jks98vvmy2xmvxj2zg-source/packages/paper-mono/default.nix",
 "line":243
 },
 "name":"paper-mono-1.000-unstable-2026-08-26",
@@ -5875,11 +5875,11 @@
 "version":"0.31.0"
 },
 "pylsqpack-latest":{
-"drvPath":"/nix/store/vlw5r66lbrrld78gm83zljkvpwpfnwaa-python3.14-pylsqpack-1.1.3.drv",
+"drvPath":"/nix/store/rnr44hk6f2vzyqqb1qjj7n727qydhfcv-python3.14-pylsqpack-1.2.0.drv",
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/aiortc/pylsqpack/releases/tag/1.1.3",
+"changelog":"https://github.com/aiortc/pylsqpack/releases/tag/1.2.0",
 "description":"Python wrapper for the ls-qpack QPACK library",
 "downloadPage":"https://pypi.org/project/pylsqpack/#files",
 "homepage":"https://github.com/aiortc/pylsqpack",
@@ -5958,7 +5958,7 @@
 "url":"https://spdx.org/licenses/BSD-3-Clause.html"
 },
 "maintainers":[],
-"name":"python3.14-pylsqpack-1.1.3",
+"name":"python3.14-pylsqpack-1.2.0",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -6055,7 +6055,7 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"python3.14-pylsqpack-1.1.3",
+"name":"python3.14-pylsqpack-1.2.0",
 "outputName":"out",
 "outputs":{
 "dist":null,
@@ -6063,7 +6063,7 @@
 },
 "pname":"python3.14-pylsqpack",
 "system":"x86_64-linux",
-"version":"1.1.3"
+"version":"1.2.0"
 },
 "pysentry":{
 "drvPath":"/nix/store/3kq1xk1gxzydwqvyckifx1jym54l1q8y-pysentry-0.5.0.drv",
@@ -6268,11 +6268,11 @@
 "version":"8.40"
 },
 "renovate":{
-"drvPath":"/nix/store/fg0qlmifmqzyksi50afq8pbvx45q8b9r-renovate-45.43.5.drv",
+"drvPath":"/nix/store/hcr43npm7i2zh4vih9dgh4dwyddcvshd-renovate-45.44.5.drv",
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/renovatebot/renovate/releases/tag/45.43.5",
+"changelog":"https://github.com/renovatebot/renovate/releases/tag/45.44.5",
 "description":"Cross-platform dependency automation, with a patch for nix",
 "homepage":"https://github.com/renovatebot/renovate",
 "identifiers":{
@@ -6317,7 +6317,7 @@
 },
 "mainProgram":"renovate",
 "maintainers":[],
-"name":"renovate-45.43.5",
+"name":"renovate-45.44.5",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -6355,14 +6355,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"renovate-45.43.5",
+"name":"renovate-45.44.5",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"renovate",
 "system":"x86_64-linux",
-"version":"45.43.5"
+"version":"45.44.5"
 },
 "req":{
 "drvPath":"/nix/store/2fnqmpz4qfrjg9dhiar1r8a3xlczlnsy-erlang28.5.0.10-req-0.7.5.drv",

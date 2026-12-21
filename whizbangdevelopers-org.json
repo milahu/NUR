@@ -1,19 +1,19 @@
 {
 "name":"whizbangdevelopers-org",
-"fetch_time":0.592,
-"eval_time":1.3,
+"fetch_time":0.501,
+"eval_time":0.982,
 "source":{
 "url":"https://github.com/whizbangdevelopers-org/nur-packages",
-"rev":"23780b77aedd3d3bc062973068aec5fd0185717c",
-"sha256":"0sx6xinslm8nplwlw1yak1998basciy2jzykqyd9ri1y1c1g74z3",
+"rev":"ac4c058e47615aa8b936fc81ce8c77f2b23f3573",
+"sha256":"1l7h96v15isag2skpwck2854slj3qsnrpqb1z8l7yifv18n9v0lr",
 "date":null
 },
-"source_storepath":"/nix/store/mc81g2vmw76j9vlhpzm60xbqqgr5lfsq-source",
-"nixpkgs_storepath":"/nix/store/hjpr2qmr0vgs870lpaiz4m218cxsf65n-source",
-"nur_combined_rev":"672275d2401aa999a7033b31d310f7f2fb2e2667",
+"source_storepath":"/nix/store/8q5dycy8a8a33lh0hlhiqhrr4q0jnskw-source",
+"nixpkgs_storepath":"/nix/store/7n0b3f9vrs5f2bacyn6rmr4gxzrp08fc-source",
+"nur_combined_rev":"7a553705dc1e5389bb043afc70e3aead1ded0c8c",
 "packages":{
 "qepton":{
-"drvPath":"/nix/store/fja5akj16j7md4gkimfd2an2dk5icfa1-qepton-1.0.22.drv",
+"drvPath":"/nix/store/rr6c2xa5galcwaxp5rifqfzky3yi1q20-qepton-1.0.22.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -63,7 +63,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/mc81g2vmw76j9vlhpzm60xbqqgr5lfsq-source/pkgs/qepton/default.nix",
+"file":"/nix/store/8q5dycy8a8a33lh0hlhiqhrr4q0jnskw-source/pkgs/qepton/default.nix",
 "line":32
 },
 "name":"qepton-1.0.22",
@@ -75,6 +75,12 @@
 "x86_64-linux"
 ],
 "position":"./pkgs/qepton/default.nix:29",
+"problems":{
+"maintainerless":{
+"kind":"maintainerless",
+"message":"This package has no declared maintainer, i.e. an empty `meta.maintainers` and `meta.teams` attribute."
+}
+},
 "sourceProvenance":[
 {
 "isSource":false,
@@ -94,7 +100,7 @@
 "version":"1.0.22"
 },
 "weaver-free":{
-"drvPath":"/nix/store/q8ja28f3871slf69g6gllh6i39l3b6mv-weaver-free-1.0.5.drv",
+"drvPath":"/nix/store/cdw5lzm24iiykxavla2xyhfv8plrv569-weaver-free-1.0.5.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -144,7 +150,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/mc81g2vmw76j9vlhpzm60xbqqgr5lfsq-source/pkgs/weaver-free/default.nix",
+"file":"/nix/store/8q5dycy8a8a33lh0hlhiqhrr4q0jnskw-source/pkgs/weaver-free/default.nix",
 "line":106
 },
 "name":"weaver-free-1.0.5",
@@ -153,6 +159,7 @@
 "out"
 ],
 "platforms":[
+"x86_64-linux",
 "aarch64-linux",
 "arc-linux",
 "armv5tel-linux",
@@ -175,10 +182,15 @@
 "riscv32-linux",
 "riscv64-linux",
 "s390-linux",
-"s390x-linux",
-"x86_64-linux"
+"s390x-linux"
 ],
 "position":"./pkgs/weaver-free/default.nix:103",
+"problems":{
+"maintainerless":{
+"kind":"maintainerless",
+"message":"This package has no declared maintainer, i.e. an empty `meta.maintainers` and `meta.teams` attribute."
+}
+},
 "unfree":false,
 "unsupported":false
 },

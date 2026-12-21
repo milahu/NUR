@@ -1,16 +1,16 @@
 {
 "name":"falconprogrammer",
-"fetch_time":0.637,
-"eval_time":2.566,
+"fetch_time":0.502,
+"eval_time":2.517,
 "source":{
 "url":"https://github.com/JonBoyleCoding/falconprogrammer-nur",
-"rev":"e587254e3bc84ca63db5d1b95ad733b32e4e19dc",
-"sha256":"14lqcmxvbmyhfy1b4lw2f9i8ib2dp7cfy2g163sjrz676gp6prfd",
+"rev":"19548b0f34c11b6ddffa7ae8d62ee90f6f55df02",
+"sha256":"1wkk7w4wcpvzn2qizzd1xwj0hbnwz2lvkfsxyysdcz69cya13m4g",
 "date":null
 },
-"source_storepath":"/nix/store/2sslfc37n0i2rd88fqap0cpmj0lq55r4-source",
+"source_storepath":"/nix/store/ripazly4dgxwgv31i6049p95jf0f0s67-source",
 "nixpkgs_storepath":"/nix/store/7n0b3f9vrs5f2bacyn6rmr4gxzrp08fc-source",
-"nur_combined_rev":"fb0c0556b9d24cc2d6c272ab9f52074155c77f40",
+"nur_combined_rev":"f8a37949fa05bbd88a42e1dcc580a8590f681bb0",
 "packages":{
 "alvr":{
 "drvPath":"/nix/store/bg4qsz4yfjp5bpvpmslzvy176qr8yg9s-alvr-21.0.0-dev14+nightly.2026.11.08.drv",
@@ -71,7 +71,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/2sslfc37n0i2rd88fqap0cpmj0lq55r4-source/pkgs/alvr/default.nix",
+"file":"/nix/store/ripazly4dgxwgv31i6049p95jf0f0s67-source/pkgs/alvr/default.nix",
 "line":94
 },
 "name":"alvr-21.0.0-dev14+nightly.2026.11.08",
@@ -178,7 +178,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/2sslfc37n0i2rd88fqap0cpmj0lq55r4-source/pkgs/cco/default.nix",
+"file":"/nix/store/ripazly4dgxwgv31i6049p95jf0f0s67-source/pkgs/cco/default.nix",
 "line":85
 },
 "name":"cco-0-unstable-2026-09-29",
@@ -272,7 +272,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/2sslfc37n0i2rd88fqap0cpmj0lq55r4-source/pkgs/g13d/default.nix",
+"file":"/nix/store/ripazly4dgxwgv31i6049p95jf0f0s67-source/pkgs/g13d/default.nix",
 "line":46
 },
 "name":"g13-master-2024-12-30",
@@ -467,7 +467,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/2sslfc37n0i2rd88fqap0cpmj0lq55r4-source/pkgs/gitignore-template/default.nix",
+"file":"/nix/store/ripazly4dgxwgv31i6049p95jf0f0s67-source/pkgs/gitignore-template/default.nix",
 "line":42
 },
 "name":"gitignore-template-1.2.4",
@@ -614,7 +614,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/2sslfc37n0i2rd88fqap0cpmj0lq55r4-source/pkgs/hyuga/default.nix",
+"file":"/nix/store/ripazly4dgxwgv31i6049p95jf0f0s67-source/pkgs/hyuga/default.nix",
 "line":57
 },
 "name":"hyuga-1.0.0-unstable-2025-01-26",
@@ -677,7 +677,7 @@
 "version":"1.0.0-unstable-2025-01-26"
 },
 "opencode":{
-"drvPath":"/nix/store/wv0ndimdlr71agz2dm4s910fkilrkf1b-opencode-2.6.4.drv",
+"drvPath":"/nix/store/rd8y1fxffairpl5cn8jdhj2linxm58k2-opencode-2.6.6.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -726,7 +726,7 @@
 "longDescription":"OpenCode is an AI coding agent built for the terminal.\n\nNIXOS COMPATIBILITY: OpenCode downloads TUI binaries at runtime that use\ngeneric Linux dynamic linkers (/lib64/ld-linux-x86-64.so.2) which don't\nexist on NixOS. This package includes automatic patching to fix the\ndynamic linker paths for NixOS compatibility.\n\nUSAGE OPTIONS:\n- Run 'opencode' - includes automatic NixOS patching\n- Or manually patch cache: $(nix-build -A opencode-sst)/share/opencode/patch-opencode-cache.sh\n\nThe package provides Node.js 24.22.3 to avoid downloading issues.\n",
 "mainProgram":"opencode",
 "maintainers":[],
-"name":"opencode-2.6.4",
+"name":"opencode-2.6.6",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -744,17 +744,17 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"opencode-2.6.4",
+"name":"opencode-2.6.6",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"opencode",
 "system":"x86_64-linux",
-"version":"2.6.4"
+"version":"2.6.6"
 },
 "opencode-sst":{
-"drvPath":"/nix/store/wv0ndimdlr71agz2dm4s910fkilrkf1b-opencode-2.6.4.drv",
+"drvPath":"/nix/store/rd8y1fxffairpl5cn8jdhj2linxm58k2-opencode-2.6.6.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -803,7 +803,7 @@
 "longDescription":"OpenCode is an AI coding agent built for the terminal.\n\nNIXOS COMPATIBILITY: OpenCode downloads TUI binaries at runtime that use\ngeneric Linux dynamic linkers (/lib64/ld-linux-x86-64.so.2) which don't\nexist on NixOS. This package includes automatic patching to fix the\ndynamic linker paths for NixOS compatibility.\n\nUSAGE OPTIONS:\n- Run 'opencode' - includes automatic NixOS patching\n- Or manually patch cache: $(nix-build -A opencode-sst)/share/opencode/patch-opencode-cache.sh\n\nThe package provides Node.js 24.22.3 to avoid downloading issues.\n",
 "mainProgram":"opencode",
 "maintainers":[],
-"name":"opencode-2.6.4",
+"name":"opencode-2.6.6",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -821,14 +821,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"opencode-2.6.4",
+"name":"opencode-2.6.6",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"opencode",
 "system":"x86_64-linux",
-"version":"2.6.4"
+"version":"2.6.6"
 },
 "python-jwt_312":{
 "drvPath":"/nix/store/s4rmpdnp8yirza7mb9zfy3gs1kjamlwy-python3.12-python-jwt-4.1.0.drv",
@@ -914,7 +914,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/2sslfc37n0i2rd88fqap0cpmj0lq55r4-source/pkgs/python-jwt/default.nix",
+"file":"/nix/store/ripazly4dgxwgv31i6049p95jf0f0s67-source/pkgs/python-jwt/default.nix",
 "line":33
 },
 "name":"python3.12-python-jwt-4.1.0",
@@ -1060,7 +1060,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/2sslfc37n0i2rd88fqap0cpmj0lq55r4-source/pkgs/python-jwt/default.nix",
+"file":"/nix/store/ripazly4dgxwgv31i6049p95jf0f0s67-source/pkgs/python-jwt/default.nix",
 "line":33
 },
 "name":"python3.13-python-jwt-4.1.0",
@@ -1207,7 +1207,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/2sslfc37n0i2rd88fqap0cpmj0lq55r4-source/pkgs/spec-kit/default.nix",
+"file":"/nix/store/ripazly4dgxwgv31i6049p95jf0f0s67-source/pkgs/spec-kit/default.nix",
 "line":55
 },
 "name":"spec-kit-1.5.1",
@@ -1354,7 +1354,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/2sslfc37n0i2rd88fqap0cpmj0lq55r4-source/pkgs/timew-sync-client/default.nix",
+"file":"/nix/store/ripazly4dgxwgv31i6049p95jf0f0s67-source/pkgs/timew-sync-client/default.nix",
 "line":54
 },
 "name":"timew-sync-client-0-unstable-2026-12-13",
@@ -1742,7 +1742,7 @@
 "maintainers":[],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/2sslfc37n0i2rd88fqap0cpmj0lq55r4-source/pkgs/xgen/default.nix",
+"file":"/nix/store/ripazly4dgxwgv31i6049p95jf0f0s67-source/pkgs/xgen/default.nix",
 "line":23
 },
 "name":"xgen-0-unstable-2026-12-05",
