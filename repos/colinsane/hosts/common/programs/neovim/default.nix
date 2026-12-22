@@ -155,16 +155,16 @@ in
               #     'COMMAND $<TARGET_FILE:nvim_bin>' 'COMMAND ${pkgs.stdenv.hostPlatform.emulator pkgs.buildPackages} $<TARGET_FILE:nvim_bin>'
               # ''
               + ''
-                # disable translations and syntax highlighting of .vim files because they don't cross x86_64 -> armv7l
-                substituteInPlace src/nvim/CMakeLists.txt --replace-fail \
-                  'add_subdirectory(po)' '# add_subdirectory(po)'
+                # # disable translations and syntax highlighting of .vim files because they don't cross x86_64 -> armv7l
+                # substituteInPlace src/nvim/CMakeLists.txt --replace-fail \
+                #   'add_subdirectory(po)' '# add_subdirectory(po)'
                 # substituteInPlace src/nvim/po/CMakeLists.txt --replace-fail \
                 #   'add_dependencies(nvim nvim_translations)' '# add_dependencies(nvim nvim_translations)'
                 substituteInPlace runtime/CMakeLists.txt \
                   --replace-fail '    ''${GENERATED_SYN_VIM}' '    # ''${GENERATED_SYN_VIM}' \
                   --replace-fail '    ''${GENERATED_HELP_TAGS}' '    # ''${GENERATED_HELP_TAGS}' \
-                  --replace-fail 'FILES ''${GENERATED_HELP_TAGS} ''${BUILDDOCFILES}'  'FILES ''${CMAKE_CURRENT_SOURCE_DIR}/nvim.desktop' \
-                  --replace-fail 'FILES ''${GENERATED_SYN_VIM}'  'FILES ''${CMAKE_CURRENT_SOURCE_DIR}/nvim.desktop' \
+                  --replace-fail 'FILES ''${GENERATED_HELP_TAGS} ''${BUILDDOCFILES}'  'FILES ''${CMAKE_CURRENT_SOURCE_DIR}/org.neovim.nvim.desktop' \
+                  --replace-fail 'FILES ''${GENERATED_SYN_VIM}'  'FILES ''${CMAKE_CURRENT_SOURCE_DIR}/org.neovim.nvim.desktop' \
                   --replace-fail 'if(''${PACKNAME}_DOC_FILES)' 'if(false)'
                 # --replace-fail '    ''${GENERATED_PACKAGE_TAGS}' '     # ''${GENERATED_PACKAGE_TAGS}' \
                 # --replace-fail 'list(APPEND BUILDDOCFILES' '# list(APPEND BUILDDOCFILES'
@@ -176,7 +176,7 @@ in
         plugins = plugin-packages;
         viAlias = true;
         vimAlias = true;
-        wrapRc = false; # don't force VIMINIT env var; let nvim load config from ~/.config/nvim/init.vim instead
+        wrapRc = false; # don't force VIMINIT env var; let nvim load config from ~/.config/nvim/init.lua instead
         # withRuby = false;  # doesn't cross-compile w/o binfmt
       }).overrideAttrs
         (base: {
@@ -189,7 +189,7 @@ in
         });
 
     fs = {
-      ".config/nvim/init.vim".symlink.target = ./init.vim;
+      ".config/nvim/init.lua".symlink.target = ./init.lua;
       ".config/nvim/rc.d/00-vim.vim".symlink.target = ./00-vim.vim;
       # ".config/nvim/rc.d/10-plugins.vim".symlink.text = plugin-configs;
     }
@@ -216,8 +216,8 @@ in
     # git falls back to EDITOR if GIT_EDITOR is unspecified
     # env.GIT_EDITOR = "vim";
     mime.priority = 200; # default=100 => yield to other, more specialized applications
-    mime.associations."application/schema+json" = "nvim.desktop";
-    mime.associations."plain/text" = "nvim.desktop";
-    mime.associations."text/markdown" = "nvim.desktop";
+    mime.associations."application/schema+json" = "org.neovim.nvim.desktop";
+    mime.associations."plain/text" = "org.neovim.nvim.desktop";
+    mime.associations."text/markdown" = "org.neovim.nvim.desktop";
   };
 }
