@@ -19,16 +19,16 @@
   };
   baibot = {
     pname = "baibot";
-    version = "v2026.12.19.0";
+    version = "v2026.12.21.0";
     src = fetchFromGitHub {
       owner = "etkecc";
       repo = "baibot";
-      rev = "v2026.12.19.0";
+      rev = "v2026.12.21.0";
       fetchSubmodules = false;
-      sha256 = "sha256-TC95XtqiMO/E5WAQWPQ9JJfeu7pPfjEYFpXo3OYIpp4=";
+      sha256 = "sha256-Qn8oJh8Btmk+/cSCJrC2dooF6QCzv+wc+TNWQGSSqxE=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-TC95XtqiMO_E5WAQWPQ9JJfeu7pPfjEYFpXo3OYIpp4=/Cargo.lock";
+      lockFile = ./. + "/sha256-Qn8oJh8Btmk+_cSCJrC2dooF6QCzv+wc+TNWQGSSqxE=/Cargo.lock";
       outputHashes = {
 
       };
@@ -50,13 +50,13 @@
   };
   cowrie = {
     pname = "cowrie";
-    version = "v3.1.12";
+    version = "v3.1.13";
     src = fetchFromGitHub {
       owner = "cowrie";
       repo = "cowrie";
-      rev = "v3.1.12";
+      rev = "v3.1.13";
       fetchSubmodules = false;
-      sha256 = "sha256-fLaAKgrYD4dFdydDYTNZuFdbENH5J2dhUYq9Tjs2zqE=";
+      sha256 = "sha256-9l5yDzVuyxdcKUMaXDnO0qHNpd6WPsZv4g91m59gLjI=";
     };
   };
   dot-tar = {
@@ -120,13 +120,13 @@
   };
   linux-intel-lts = {
     pname = "linux-intel-lts";
-    version = "lts-v6.18.66-linux-261205T022725Z";
+    version = "lts-v6.18.68-linux-261215T055627Z";
     src = fetchFromGitHub {
       owner = "intel";
       repo = "linux-intel-lts";
-      rev = "lts-v6.18.66-linux-261205T022725Z";
+      rev = "lts-v6.18.68-linux-261215T055627Z";
       fetchSubmodules = false;
-      sha256 = "sha256-JSxostVrPDkRZfuYToy8ccyA8+JnQha+ezsatV+9wtU=";
+      sha256 = "sha256-17snf1G+teMJs7hMgCuqAJCydi51430NA/B6dyynbwA=";
     };
   };
   linux-intel-mainline-tracking = {
