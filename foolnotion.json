@@ -1,19 +1,19 @@
 {
 "name":"foolnotion",
-"fetch_time":0.638,
-"eval_time":2.76,
+"fetch_time":0.756,
+"eval_time":1.924,
 "source":{
 "url":"https://github.com/foolnotion/nur-pkg",
-"rev":"3ede17f481c7310e46bf22d65677e991781f2c01",
-"sha256":"0fnia3xbxlyxpbqpxmcqi4mw824bkkscs5fnlg9yn9jggfig9dq8",
+"rev":"b22ee29a96132219459a75145a120a6619999fc6",
+"sha256":"1xr0yl9d36hmrw8p8if0809nsnrlqrl4dj75km4zv2n8mh6k82c7",
 "date":null
 },
-"source_storepath":"/nix/store/3svvmnln74ggnfzscyn0qrxnqvlz73ka-source",
-"nixpkgs_storepath":"/nix/store/zny2ijhx8l2d7b514li42rahj2l1qrv6-source",
-"nur_combined_rev":"7108ca6413d0cc20f1a2073d271fbd69992180ed",
+"source_storepath":"/nix/store/x2wv868v1qnby9qpfnx2x3j1wf3qsk0c-source",
+"nixpkgs_storepath":"/nix/store/7n0b3f9vrs5f2bacyn6rmr4gxzrp08fc-source",
+"nur_combined_rev":"7fef6b62053ef9d1502de94a327be6984d62f9f0",
 "packages":{
 "aria-csv":{
-"drvPath":"/nix/store/clzpvc0in00w81k8n0xdqmr5ifzidwdz-aria-csv-git.drv",
+"drvPath":"/nix/store/wbif0km0w4j5fp1j1dsbdxpiy506nr4c-aria-csv-git.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -141,6 +141,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -166,7 +167,7 @@
 "version":""
 },
 "asmjit":{
-"drvPath":"/nix/store/zxaw057sxpxab881vdp44xsyms04i167-asmjit-git.drv",
+"drvPath":"/nix/store/vs2abms37678nn0qp3h6m69amkzpk03d-asmjit-git.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -284,7 +285,7 @@
 "version":""
 },
 "autodiff":{
-"drvPath":"/nix/store/d2ivbfkqvivd1lxn6ib3f4hvfbdlqs14-autodiff-1.1.2.drv",
+"drvPath":"/nix/store/z16fv3z1scr05j5kjcdbiry9kqcyfbq1-autodiff-1.1.2.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -412,6 +413,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -437,7 +439,7 @@
 "version":"1.1.2"
 },
 "beman-optional":{
-"drvPath":"/nix/store/q4b30rqn5wbyhqhsgqwlz63g9xvzr068-optional-1.0.0.drv",
+"drvPath":"/nix/store/2qh9f9yic1lww3djprldjq81lkc4njln-optional-1.0.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -565,6 +567,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -590,7 +593,7 @@
 "version":"1.0.0"
 },
 "berserk":{
-"drvPath":"/nix/store/15f1hv68l6l36pg8f2ia2vr4aqfw27wl-berserk-14.drv",
+"drvPath":"/nix/store/a30gyq19whcxnbckngm70ihbfxm10nbw-berserk-14.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -668,7 +671,7 @@
 "version":"14"
 },
 "betterbird":{
-"drvPath":"/nix/store/piafm9milalscp9mr3xq37s2d5gc2r4d-betterbird-153.8.0esr-bb14.drv",
+"drvPath":"/nix/store/7hg87b62i4q6l2y6j6g5bc125rdljyr8-betterbird-153.8.0esr-bb14.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -751,7 +754,7 @@
 "version":"153.8.0esr-bb14"
 },
 "boost-assert":{
-"drvPath":"/nix/store/9l1yhhc280qii4wkm0kgrfjmhlial8cx-boost-assert-1.93.0.beta1.drv",
+"drvPath":"/nix/store/m7mw96s19176y04n3464b8x1dlhkyk12-boost-assert-1.93.0.beta1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -879,6 +882,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -904,7 +908,7 @@
 "version":"1.93.0.beta1"
 },
 "boost-config":{
-"drvPath":"/nix/store/35r4zfdd777prs60jl3wxgqmnr8r66dk-boost-config-1.93.0.beta1.drv",
+"drvPath":"/nix/store/8b968ssry8smx9942lg02x852yfc5qnk-boost-config-1.93.0.beta1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1032,6 +1036,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1057,7 +1062,7 @@
 "version":"1.93.0.beta1"
 },
 "boost-container-hash":{
-"drvPath":"/nix/store/r12246095svnmbi5xhiga4v3sz9lbsb4-boost-container-hash-1.93.0.beta1.drv",
+"drvPath":"/nix/store/swihqh1bs3m35rlkjdxf45jd8idmclv0-boost-container-hash-1.93.0.beta1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1185,6 +1190,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1210,7 +1216,7 @@
 "version":"1.93.0.beta1"
 },
 "boost-core":{
-"drvPath":"/nix/store/6h5463yfl06asmcbwc91w1xvkq6207pn-boost-core-1.93.0.beta1.drv",
+"drvPath":"/nix/store/gxhwwv3138192sfhai9ipsrbh12493xw-boost-core-1.93.0.beta1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1338,6 +1344,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1363,7 +1370,7 @@
 "version":"1.93.0.beta1"
 },
 "boost-hana":{
-"drvPath":"/nix/store/k04k43rdn6bgb59znsv28lx9lb6yydkr-boost-hana-1.93.0.beta1.drv",
+"drvPath":"/nix/store/wnf9xx1x4sihh3616893hxcj3skc5jar-boost-hana-1.93.0.beta1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1491,6 +1498,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1516,7 +1524,7 @@
 "version":"1.93.0.beta1"
 },
 "boost-parser":{
-"drvPath":"/nix/store/qkx8zqkhlfcjvvif9jsxk47vpp1y2z5g-boost-parser-1.93.0.beta1.drv",
+"drvPath":"/nix/store/dhcy57j1n5vapndzp4ymq269jxa20wdr-boost-parser-1.93.0.beta1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1644,6 +1652,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1669,7 +1678,7 @@
 "version":"1.93.0.beta1"
 },
 "boost-throw-exception":{
-"drvPath":"/nix/store/vx32a0zp6601ikbli0xdpw27jddxz4a5-boost-throw-exception-1.93.0.beta1.drv",
+"drvPath":"/nix/store/4xa9idpq92s96axsnrcmyyz5qwkzjv6g-boost-throw-exception-1.93.0.beta1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1797,6 +1806,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1822,7 +1832,7 @@
 "version":"1.93.0.beta1"
 },
 "boost-type-index":{
-"drvPath":"/nix/store/0csfcv1b350s9xvlkrp4mly2ixrglx0r-boost-type-index-1.93.0.beta1.drv",
+"drvPath":"/nix/store/ihgffd6659141wfpffsvxk36ki51m9ns-boost-type-index-1.93.0.beta1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1950,6 +1960,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -1975,7 +1986,7 @@
 "version":"1.93.0.beta1"
 },
 "boost_unordered":{
-"drvPath":"/nix/store/cywqan49j7dykpb8lmavljrifw13lmmq-boost_unordered-1.91.0.drv",
+"drvPath":"/nix/store/is6gba4jb4dviy7h48pkv4hjbadbvqiy-boost_unordered-1.91.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2103,6 +2114,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -2128,7 +2140,7 @@
 "version":"1.91.0"
 },
 "byte-lite":{
-"drvPath":"/nix/store/nf01cn0za12d7cjjisd168b20raykvjk-byte-lite-0.3.0.drv",
+"drvPath":"/nix/store/hw3adnq27yvxjf52da813a5p8zikza88-byte-lite-0.3.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2256,6 +2268,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -2281,7 +2294,7 @@
 "version":"0.3.0"
 },
 "cmake-init":{
-"drvPath":"/nix/store/yz2abdsp6ny6w0ska08c9andbdx4a85f-python3.14-cmake-init-0.41.1.drv",
+"drvPath":"/nix/store/0dppnb17jhfzmv78msj9rkmvq5rpcc5j-python3.14-cmake-init-0.41.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2344,6 +2357,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -2434,7 +2448,7 @@
 "version":"0.41.1"
 },
 "cmake-utils":{
-"drvPath":"/nix/store/ckmg3dxvccpxyl98nawwcyk55qx3dngp-cmake-utils.drv",
+"drvPath":"/nix/store/ga6szrijmpi4fngy1fim59k8ccgz8v72-cmake-utils.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2560,6 +2574,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -2585,7 +2600,7 @@
 "version":""
 },
 "cmaketools":{
-"drvPath":"/nix/store/whpc6ndvnvsg1n8f0ll3ps9l3m0lgbcm-python3.14-cmaketools-0.1.6.drv",
+"drvPath":"/nix/store/k7rqbhpm1bwvcacslvgwsn58238fy2gi-python3.14-cmaketools-0.1.6.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2648,6 +2663,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -2748,7 +2764,7 @@
 "version":"1.0"
 },
 "copacabana":{
-"drvPath":"/nix/store/ak226mcch33hsx8ydpbgljlinw1v9zas-copacabana.drv",
+"drvPath":"/nix/store/7qbjdjyzf37hjkc6nl15sv055cfl6mkh-copacabana.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2874,6 +2890,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -2899,7 +2916,7 @@
 "version":""
 },
 "core-math":{
-"drvPath":"/nix/store/i10wc6gld9952lynkmv0h1kzvx2w1gwn-core-math-unstable-2026-06-25.drv",
+"drvPath":"/nix/store/1s121ng7gi13mmg3bi8w2wr2j7ym7j96-core-math-unstable-2026-06-25.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3018,7 +3035,7 @@
 "version":"2026-06-25"
 },
 "cpp-flux":{
-"drvPath":"/nix/store/cdfzrb7p8ikamkmhcp2yb4b9i3mzkn2k-cpp-flux-0.4.0.drv",
+"drvPath":"/nix/store/0m39xg1p1vv12kcj9a24wm6s1cd36s5n-cpp-flux-0.4.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3146,6 +3163,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -3171,7 +3189,7 @@
 "version":"0.4.0"
 },
 "cpp-lazy":{
-"drvPath":"/nix/store/bp94ksqjkbq2csrzi1ymfh6qh4rsx466-cpp-lazy-9.0.1.drv",
+"drvPath":"/nix/store/i5vd3grrh9ld8kj4vl0j62d75pmjqd6z-cpp-lazy-9.0.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3299,6 +3317,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -3324,7 +3343,7 @@
 "version":"9.0.1"
 },
 "cpp-sort":{
-"drvPath":"/nix/store/7q6nk8mlx8kfxqwff2x49b0v6ffb41ap-cppsort-2.2.0.drv",
+"drvPath":"/nix/store/25hl4dvyrbfy3jrn1mk3a3rqb1ggya90-cppsort-2.2.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3452,6 +3471,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -3477,7 +3497,7 @@
 "version":"2.2.0"
 },
 "cppitertools":{
-"drvPath":"/nix/store/prwk0qrii2xfnrpacpmsxbczanf1rha2-cppitertools-2.3.drv",
+"drvPath":"/nix/store/vykzwv88s2yb242r1qang5f3fgizxjyi-cppitertools-2.3.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3605,6 +3625,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -3630,7 +3651,7 @@
 "version":"2.3"
 },
 "cpptrace":{
-"drvPath":"/nix/store/jy6d0i73yad84qaibskz923n7k6wzlym-cpptrace-1.0.4.drv",
+"drvPath":"/nix/store/6q5ln59s5friy7c8gasf518rbn60qg8p-cpptrace-1.0.4.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3691,7 +3712,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/3svvmnln74ggnfzscyn0qrxnqvlz73ka-source/pkgs/cpptrace/default.nix",
+"file":"/nix/store/x2wv868v1qnby9qpfnx2x3j1wf3qsk0c-source/pkgs/cpptrace/default.nix",
 "line":30
 },
 "name":"cpptrace-1.0.4",
@@ -3787,6 +3808,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -3807,7 +3829,7 @@
 "version":"1.0.4"
 },
 "dynamic-bitset":{
-"drvPath":"/nix/store/yk3cwhwkx63amzxahg03dkp6kr3f7ks7-dynamic_bitset-1.3.3.drv",
+"drvPath":"/nix/store/jq4ncmx0z50n91q3iqzimbfnkjilpp9c-dynamic_bitset-1.3.3.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3935,6 +3957,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -3960,7 +3983,7 @@
 "version":"1.3.3"
 },
 "eigen-patched":{
-"drvPath":"/nix/store/4s61bmjf09gayhgrbcm61v5pa6r2lq8c-eigen-5.0.1.drv",
+"drvPath":"/nix/store/fgawwrfxh2wm0sarh3780wqwqbkvc7z6-eigen-5.0.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4036,7 +4059,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/zny2ijhx8l2d7b514li42rahj2l1qrv6-source/pkgs/by-name/ei/eigen_5/package.nix",
+"file":"/nix/store/7n0b3f9vrs5f2bacyn6rmr4gxzrp08fc-source/pkgs/by-name/ei/eigen_5/package.nix",
 "line":71
 },
 "name":"eigen-5.0.1",
@@ -4133,7 +4156,7 @@
 "version":"5.0.1"
 },
 "eve":{
-"drvPath":"/nix/store/vkjzxj1rdg93l9542ld391lnkbyjmsvk-eve-2023.02.15.drv",
+"drvPath":"/nix/store/h7vcri8nbbr7hb3b276y6dz592d63nca-eve-2023.02.15.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4261,6 +4284,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -4286,7 +4310,7 @@
 "version":"2023.02.15"
 },
 "expected-lite":{
-"drvPath":"/nix/store/9qx03kabfbbckswajl1x2ksz61hhq4z5-expected-lite-0.10.0.drv",
+"drvPath":"/nix/store/zz3xc386m54b0y10xc9yna79640i46yq-expected-lite-0.10.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4414,6 +4438,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -4439,7 +4464,7 @@
 "version":"0.10.0"
 },
 "fast-float-6_1_6":{
-"drvPath":"/nix/store/rzha6yxvk591a4zx8b9bq0gflbc9v9i9-fast-float-6.1.6.drv",
+"drvPath":"/nix/store/yc99glbrxqx6bqacmaj74ab98ray6nig-fast-float-6.1.6.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4517,7 +4542,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/zny2ijhx8l2d7b514li42rahj2l1qrv6-source/pkgs/by-name/fa/fast-float/package.nix",
+"file":"/nix/store/7n0b3f9vrs5f2bacyn6rmr4gxzrp08fc-source/pkgs/by-name/fa/fast-float/package.nix",
 "line":29
 },
 "name":"fast-float-6.1.6",
@@ -4608,6 +4633,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -4628,7 +4654,7 @@
 "version":"6.1.6"
 },
 "fastor":{
-"drvPath":"/nix/store/nyw3l1ba0jpxr9f4pbd6f7kj9kxhd98c-Fastor-V0.6.4.drv",
+"drvPath":"/nix/store/d72x1sib64ava0g6gc0xzfwj2iddrhwv-Fastor-V0.6.4.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4756,6 +4782,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -4781,7 +4808,7 @@
 "version":""
 },
 "foonathan-lexy":{
-"drvPath":"/nix/store/ik6d0hz20cvhliss3rwkzf9skpy1mij0-lexy-2025.05.0.drv",
+"drvPath":"/nix/store/i3wxqblj3v9jhkv8vqv4p9x5pynix89j-lexy-2025.05.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4909,6 +4936,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -4934,7 +4962,7 @@
 "version":"2025.05.0"
 },
 "fooyin":{
-"drvPath":"/nix/store/d9prlhmgzfnf2d3cy1dixbji3y3zdcj3-fooyin-0.15.1.drv",
+"drvPath":"/nix/store/pirqyxdim5wpadykn8rk1l9v1z7dkf9f-fooyin-0.15.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -5035,7 +5063,7 @@
 "version":"0.15.1"
 },
 "fplus":{
-"drvPath":"/nix/store/iwlids6j1a23ibg5v1kjs07snbr6x5ih-FunctionalPlus-0.2.28.drv",
+"drvPath":"/nix/store/32qqmv8fk3qwd5nga898gdaglq42jq71-FunctionalPlus-0.2.28.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -5163,6 +5191,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -5188,7 +5217,7 @@
 "version":"0.2.28"
 },
 "gch-small-vector":{
-"drvPath":"/nix/store/18p2k755lv54z12bylcbp8f4z9q57lna-small_vector-0.10.2.drv",
+"drvPath":"/nix/store/jp5baadjac0cji0fz77d2mvs17lmvgiy-small_vector-0.10.2.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -5316,6 +5345,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -5341,7 +5371,7 @@
 "version":"0.10.2"
 },
 "gtl":{
-"drvPath":"/nix/store/vz10hhg7zl635icmigijzsrp9by2wsx2-gtl-1.3.1.drv",
+"drvPath":"/nix/store/jky8s6rhda8mlxdbbmqrzqbmr0lj673l-gtl-1.3.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -5469,6 +5499,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -5494,7 +5525,7 @@
 "version":"1.3.1"
 },
 "koivisto":{
-"drvPath":"/nix/store/qdrmxwjihlavj151k0db7rkyxxmyrbwz-Koivisto-9.0.drv",
+"drvPath":"/nix/store/yv9kkp90yi65fca8nqmja8aag1vpqi5z-Koivisto-9.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -5570,7 +5601,7 @@
 "version":"9.0"
 },
 "ktl":{
-"drvPath":"/nix/store/pjph8mfx3f6p8drrv7fni4v81nbkiwld-ktl-1.4.2.drv",
+"drvPath":"/nix/store/nfll18pikb9cmxz0jh1dk3lb5gfcyv3c-ktl-1.4.2.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -5698,6 +5729,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -5723,7 +5755,7 @@
 "version":"1.4.2"
 },
 "kumi":{
-"drvPath":"/nix/store/ajlhy6b970qs8pmp2n2rz3f5nvm4qnyb-kumi-5.0.0.drv",
+"drvPath":"/nix/store/nn7wh2cszgdpnrgwhrrdxi4xlcg2iciq-kumi-5.0.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -5851,6 +5883,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -5876,7 +5909,7 @@
 "version":"5.0.0"
 },
 "lc0-hip":{
-"drvPath":"/nix/store/hbi8dip7x55q79pzkif8rnjn1r3f7vqb-lc0-0.33.0-rc0.drv",
+"drvPath":"/nix/store/cnkwnk974rnzsy0gmrfy67p2s0kb2zl9-lc0-0.33.0-rc0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -5939,7 +5972,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/zny2ijhx8l2d7b514li42rahj2l1qrv6-source/pkgs/by-name/lc/lc0/package.nix",
+"file":"/nix/store/7n0b3f9vrs5f2bacyn6rmr4gxzrp08fc-source/pkgs/by-name/lc/lc0/package.nix",
 "line":77
 },
 "name":"lc0-0.33.0-rc0",
@@ -6022,7 +6055,7 @@
 "version":"0.33.0-rc0"
 },
 "libassert":{
-"drvPath":"/nix/store/7biq2wp1jcqr5ycjwckrzpigsy5a94gg-libassert-2.2.1.drv",
+"drvPath":"/nix/store/mgsrvp2mmrbab9kcs8lvwcaxpq3d8n9q-libassert-2.2.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -6150,6 +6183,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -6175,7 +6209,7 @@
 "version":"2.2.1"
 },
 "libdwarf":{
-"drvPath":"/nix/store/0azg7bynzbhb8fgb980hw72idmx2wa33-libdwarf-2.3.4.drv",
+"drvPath":"/nix/store/07qhin1ndnw2jdid0qqhyrk8sdyq475i-libdwarf-2.3.4.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -6231,7 +6265,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/3svvmnln74ggnfzscyn0qrxnqvlz73ka-source/pkgs/libdwarf/default.nix",
+"file":"/nix/store/x2wv868v1qnby9qpfnx2x3j1wf3qsk0c-source/pkgs/libdwarf/default.nix",
 "line":24
 },
 "name":"libdwarf-2.3.4",
@@ -6308,7 +6342,7 @@
 "version":"2.3.4"
 },
 "linasm":{
-"drvPath":"/nix/store/7gzr80cif9qymvvam5a5hbczfp3bhndi-linasm-1.13.drv",
+"drvPath":"/nix/store/qrdwhqibcsfnf5dihjvgqqv8swrd69c1-linasm-1.13.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -6427,7 +6461,7 @@
 "version":"1.13"
 },
 "llama-cpp-prism":{
-"drvPath":"/nix/store/wzqj92jrl7czcjl0h3q65d88lpc6hiiq-llama-cpp-prism-prism-b12303-ba8becb.drv",
+"drvPath":"/nix/store/by25iafm73sz1kh76blkivsjlg9bpcz5-llama-cpp-prism-prism-b12303-ba8becb.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -6528,7 +6562,7 @@
 "version":""
 },
 "lunasvg":{
-"drvPath":"/nix/store/2d3cgimpvhb4fp66majiqq3xjcgm2g24-lunasvg-3.5.0.drv",
+"drvPath":"/nix/store/d5slzkh2wyqy3266nrpv4k5n53i4kgz6-lunasvg-3.5.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -6656,6 +6690,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -6681,7 +6716,7 @@
 "version":"3.5.0"
 },
 "manpages-ro":{
-"drvPath":"/nix/store/hvrasxvc2grcz5nrnn5pxq7wc0blq2fk-manpages-ro-4.32.4-1.drv",
+"drvPath":"/nix/store/67krxnqhy14dp8r1ikxkxzdz8wscsrz0-manpages-ro-4.32.4-1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -6809,6 +6844,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -6834,7 +6870,7 @@
 "version":"4.32.4-1"
 },
 "manpages-ro-dev":{
-"drvPath":"/nix/store/p0hmsbdilbiyasb5s4lpwwhd85jj3k54-manpages-ro-dev-4.32.4-1.drv",
+"drvPath":"/nix/store/5y7s7gvwqgc9bijsb2n40ij5cf5dp5b9-manpages-ro-dev-4.32.4-1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -6962,6 +6998,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -6987,7 +7024,7 @@
 "version":"4.32.4-1"
 },
 "mathpresso":{
-"drvPath":"/nix/store/kjkbl3p3aw0dlgpg39l98b7xjx8mkcmb-mathpresso-git.drv",
+"drvPath":"/nix/store/fcxw4l7n6abvd2hggxkir3xy85jivwfs-mathpresso-git.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -7105,7 +7142,7 @@
 "version":""
 },
 "mdspan":{
-"drvPath":"/nix/store/s8vr2xgrr57iqpgca7flryikd3pk0dqk-mdspan-5.3.0.drv",
+"drvPath":"/nix/store/smvapydhglvji6amgymgavahqgka0r5c-mdspan-5.3.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -7233,6 +7270,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -7258,7 +7296,7 @@
 "version":"5.3.0"
 },
 "mppp":{
-"drvPath":"/nix/store/ysqrl8nfgwqqbflk8f4y828j065wdlvc-mppp-3.0.0.drv",
+"drvPath":"/nix/store/cn66v585r912d37cjykck0680jf2bkbc-mppp-3.0.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -7386,6 +7424,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -7411,7 +7450,7 @@
 "version":"3.0.0"
 },
 "nanobench":{
-"drvPath":"/nix/store/ijyi21722fyawhv70prvg96blzwaj6dk-nanobench-4.6.0.drv",
+"drvPath":"/nix/store/fr6pymnaz76w53rs7mw0fl3033mm092f-nanobench-4.6.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -7539,6 +7578,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -7564,7 +7604,7 @@
 "version":"4.6.0"
 },
 "ned14-outcome":{
-"drvPath":"/nix/store/a1z0yy45rnbcadqmjg1ixdr9xg1wraqp-ned14-outcome-all_tests_passed_3449c008e53393da9bf7ac58987aa1e6cfb21a57.drv",
+"drvPath":"/nix/store/mn7fw5lfjgrglb7y1g3g407w5xmw6gcl-ned14-outcome-all_tests_passed_3449c008e53393da9bf7ac58987aa1e6cfb21a57.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -7692,6 +7732,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -7717,7 +7758,7 @@
 "version":""
 },
 "ned14-quickcpplib":{
-"drvPath":"/nix/store/9zgp5nwry32yn96skf68id4885rn9ljz-ned14-quickcpplib-0.1.0.0.drv",
+"drvPath":"/nix/store/cxnpz3czmv7m3d5ayjf1hks16lnlnwl7-ned14-quickcpplib-0.1.0.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -7845,6 +7886,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -7870,7 +7912,7 @@
 "version":"0.1.0.0"
 },
 "ned14-status-code":{
-"drvPath":"/nix/store/kkggzhf7wwy5r8infg6q3gg7za85h4f5-ned14-status-code-0.1.0.0.drv",
+"drvPath":"/nix/store/llbd8vf893bc4sjz6kw01wgycdi299am-ned14-status-code-0.1.0.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -7998,6 +8040,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -8033,7 +8076,7 @@
 "version":"1.4.0"
 },
 "ompanion":{
-"drvPath":"/nix/store/0c17acyhfka690gpb9sqiqvwjgjhabwa-ompanion-2.3.1.drv",
+"drvPath":"/nix/store/jx67x8ks2kj7n9zmr7bz3c77k3zllxrd-ompanion-2.3.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -8110,7 +8153,7 @@
 "version":"2.3.1"
 },
 "parallel-hashmap":{
-"drvPath":"/nix/store/zkh8a9gzq87b1ncqcx52zm5zr8041a8d-parallel-hashmap-2.1.0.drv",
+"drvPath":"/nix/store/qj04yfszg2h7qfx3f6g9i6rcq14r01w1-parallel-hashmap-2.1.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -8238,6 +8281,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -8263,7 +8307,7 @@
 "version":"2.1.0"
 },
 "pareto":{
-"drvPath":"/nix/store/hawdam7azdm81646hp9692xj8k6xcbmr-pareto-1.2.0.drv",
+"drvPath":"/nix/store/4jh8rch6w6mp9mx9q1wwnjhy3zz6krns-pareto-1.2.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -8391,6 +8435,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -8416,7 +8461,7 @@
 "version":"1.2.0"
 },
 "paseo":{
-"drvPath":"/nix/store/mb55wyavwr9w4f0p89pgpa4q6r2vr433-paseo-0.20.0.drv",
+"drvPath":"/nix/store/hlpql5vka4wsf72pq6wryz0vqpanbc1c-paseo-0.20.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -8515,7 +8560,7 @@
 "version":"0.20.0"
 },
 "pegtl":{
-"drvPath":"/nix/store/xyyjcv2s81ssc75f4giiy48zc4kxzbcb-PEGTL-4.0.2.drv",
+"drvPath":"/nix/store/ldrmvdlabkk6yqc03wp22jzzibxdayxs-PEGTL-4.0.2.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -8643,6 +8688,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -8668,7 +8714,7 @@
 "version":"4.0.2"
 },
 "perf-cpp":{
-"drvPath":"/nix/store/jnnngqiiv1j9x1z472qfnxh9c2icgbyv-perf-cpp-1.1.1.drv",
+"drvPath":"/nix/store/dp9hbmd0zbyl9bws42i5gh7w1ii366fi-perf-cpp-1.1.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -8796,6 +8842,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -8821,7 +8868,7 @@
 "version":"1.1.1"
 },
 "plutovg":{
-"drvPath":"/nix/store/hn6b0i8ix2m30n6hgnxhxvzi7pxhmxr9-plutovg-1.3.3.drv",
+"drvPath":"/nix/store/7h6xg3lc5jl50blfblxzmaphf0vq0zna-plutovg-1.3.3.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -8949,6 +8996,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -8974,7 +9022,7 @@
 "version":"1.3.3"
 },
 "pmlb":{
-"drvPath":"/nix/store/yqa155bkdx7cq3mh4yxv2lxkbsbv2xxa-python3.14-pmlb-1.0.1.post3.drv",
+"drvPath":"/nix/store/1sbanh5csy74f9ggaq9kk46j43s762hs-python3.14-pmlb-1.0.1.post3.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -9037,6 +9085,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -9086,6 +9135,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -9113,7 +9163,7 @@
 "version":"1.0.1.post3"
 },
 "pmt":{
-"drvPath":"/nix/store/fasgxxbbm592xhahswcas4hpmknx465j-pmt-1.3.1.drv",
+"drvPath":"/nix/store/1wllwslyqzs4lqm6pa1awrfpiqi6slgm-pmt-1.3.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -9241,6 +9291,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -9266,7 +9317,7 @@
 "version":"1.3.1"
 },
 "practrand-rng-test":{
-"drvPath":"/nix/store/g00b2r2wd4q9sqpwivfwp25gkn5sl072-PractRand.drv",
+"drvPath":"/nix/store/p0z43x960cdxsfhwa4lb0iv87d0fbpab-PractRand.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -9318,7 +9369,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/3svvmnln74ggnfzscyn0qrxnqvlz73ka-source/pkgs/practrand-rng-test/default.nix",
+"file":"/nix/store/x2wv868v1qnby9qpfnx2x3j1wf3qsk0c-source/pkgs/practrand-rng-test/default.nix",
 "line":33
 },
 "name":"PractRand",
@@ -9348,7 +9399,7 @@
 "version":""
 },
 "q5go":{
-"drvPath":"/nix/store/xnkqr0zycjscfqifm6mi4bn1ahxgs9q4-q5go-2.1.3.drv",
+"drvPath":"/nix/store/8wx9rm6ksg2vxyrffl8ws5f907475228-q5go-2.1.3.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -9476,6 +9527,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -9501,7 +9553,7 @@
 "version":"2.1.3"
 },
 "qobuz-linux":{
-"drvPath":"/nix/store/5hkwb3llm8aazk5s4djg41jmkna54f8i-qobuz-linux-1.0.1-65b8d71.drv",
+"drvPath":"/nix/store/vrg8s8xg1lnzyya2jjcjrhizwd30lzxh-qobuz-linux-1.0.1-65b8d71.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -9563,7 +9615,7 @@
 "version":"1.0.1-65b8d71"
 },
 "ricercar":{
-"drvPath":"/nix/store/j2pwrq56rcvryf56i1077b936bfvsxyg-ricercar-0.10.0.drv",
+"drvPath":"/nix/store/1yrs4gzxsyj68k6cpgcyajr57n8cbvly-ricercar-0.10.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -9668,7 +9720,7 @@
 "version":"0.10.0"
 },
 "scidb":{
-"drvPath":"/nix/store/56cbx62xkf6bf53s5gsh37ig2hqdrhcm-scidb-r1573.drv",
+"drvPath":"/nix/store/qrz3m58slr0n7hgl4lmkbkmcf7gxqcz6-scidb-r1573.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -9766,7 +9818,7 @@
 "version":""
 },
 "scnlib":{
-"drvPath":"/nix/store/sp3ah9zsn39wmdwddwqpkv4qi5zsmx8w-scnlib-4.0.1.drv",
+"drvPath":"/nix/store/843d6rbf4xvdljk67pxan3pv5b92ldv6-scnlib-4.0.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -9894,6 +9946,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -9919,7 +9972,7 @@
 "version":"4.0.1"
 },
 "seq":{
-"drvPath":"/nix/store/d642qr11ya8gxqwhsml2dys164fv75zd-seq-2.3.drv",
+"drvPath":"/nix/store/3mhr7lng98qyz2f0cglxxf841i290lfk-seq-2.3.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -10047,6 +10100,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -10072,7 +10126,7 @@
 "version":"2.3"
 },
 "singleton":{
-"drvPath":"/nix/store/zcl6jgf2k255lp1kbnrp2dqf470w1yji-singleton-1.6.0.drv",
+"drvPath":"/nix/store/2dml2whl6f30hqcpwr2v9iw2cpz660x9-singleton-1.6.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -10200,6 +10254,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -10225,7 +10280,7 @@
 "version":"1.6.0"
 },
 "sleef":{
-"drvPath":"/nix/store/w3cq42hf2jijwixkqkyf84m8g9ydhl9n-sleef-3.9.0.drv",
+"drvPath":"/nix/store/rdsn8spqvlc77xf138vl3q12kfbwhp79-sleef-3.9.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -10353,6 +10408,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -10378,7 +10434,7 @@
 "version":"3.9.0"
 },
 "slint":{
-"drvPath":"/nix/store/48ayxz8sqzqyfc8jxn8id8b7v9kzgnks-slint-1.19.1.drv",
+"drvPath":"/nix/store/6l1is68lc1v8w20pv854wyc1qnccykwr-slint-1.19.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -10477,7 +10533,7 @@
 "version":"1.19.1"
 },
 "span-lite":{
-"drvPath":"/nix/store/vdllvn41dbgs6j840p15lcbpf2ia7rrx-span-lite-0.11.0.drv",
+"drvPath":"/nix/store/1g6w18h7rgxl1r01wq9npnqacr1svh95-span-lite-0.11.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -10605,6 +10661,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -10630,7 +10687,7 @@
 "version":"0.11.0"
 },
 "taskflow":{
-"drvPath":"/nix/store/q7gsz46a1kwlzkaqjxb2nbj8c5cng9pj-taskflow-4.1.0.drv",
+"drvPath":"/nix/store/ad5yyxjrmlzba27i2smcy56b06pfbx8i-taskflow-4.1.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -10758,6 +10815,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -10783,7 +10841,7 @@
 "version":"4.1.0"
 },
 "tessil-robin-map":{
-"drvPath":"/nix/store/q97233mrzpi1bz1577d6aavqqzacajm8-tessil-robin-map-1.4.1.drv",
+"drvPath":"/nix/store/hg0x9fpn7n2rd5isgzxz23gxgz165csf-tessil-robin-map-1.4.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -10911,6 +10969,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -10936,7 +10995,7 @@
 "version":"1.4.1"
 },
 "testu01":{
-"drvPath":"/nix/store/zbqh4vxwwirjvb414qiw1igdcrwk2nxb-TestU01-1.2.3.drv",
+"drvPath":"/nix/store/3x824flcl69lbnx6aglpbk4a1s4ag807-TestU01-1.2.3.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -10990,7 +11049,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/3svvmnln74ggnfzscyn0qrxnqvlz73ka-source/pkgs/testu01/default.nix",
+"file":"/nix/store/x2wv868v1qnby9qpfnx2x3j1wf3qsk0c-source/pkgs/testu01/default.nix",
 "line":26
 },
 "name":"TestU01-1.2.3",
@@ -11020,7 +11079,7 @@
 "version":"1.2.3"
 },
 "tl-expected":{
-"drvPath":"/nix/store/jqvnsk9l93jc90729qijk2vbys5y6s68-tl-expected-1.3.1.drv",
+"drvPath":"/nix/store/7nriwkivchwqmkclj5zb2lcpij8rd5y4-tl-expected-1.3.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -11148,6 +11207,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -11173,7 +11233,7 @@
 "version":"1.3.1"
 },
 "tlfloat":{
-"drvPath":"/nix/store/8k9cl4hq42mplxr5h0prr0c9qlbwfk27-tlfloat-1.15.0.drv",
+"drvPath":"/nix/store/jzlpymwlwrjrw2rg3dl8j0g294impid0-tlfloat-1.15.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -11301,6 +11361,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -11326,7 +11387,7 @@
 "version":"1.15.0"
 },
 "tlx":{
-"drvPath":"/nix/store/gvgp25m0ahy7hxli9dqy513wiyl4jrx6-tlx-0.6.1.drv",
+"drvPath":"/nix/store/h1ck1b4xpvbfinaz407ymg0c1lxyyw5l-tlx-0.6.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -11454,6 +11515,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -11479,7 +11541,7 @@
 "version":"0.6.1"
 },
 "trng":{
-"drvPath":"/nix/store/7fk9yl2fds97rxg5r2r5gka6iq5bcsl0-trng-4.29.drv",
+"drvPath":"/nix/store/cf8dcypxp7rdqbvjpp1qkgp4m3ik4n9g-trng-4.29.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -11607,6 +11669,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -11632,7 +11695,7 @@
 "version":"4.29"
 },
 "unordered_dense":{
-"drvPath":"/nix/store/a8ybydp4hk7mnl41qi8kcdfv4czmknhk-unordered_dense-5.4.0.drv",
+"drvPath":"/nix/store/kia29g5ck4v9vz4l9vsf5a23kglf9iga-unordered_dense-5.4.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -11760,6 +11823,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -11785,7 +11849,7 @@
 "version":"5.4.0"
 },
 "vdt":{
-"drvPath":"/nix/store/l8ar7gck3ghkgnnpr86x8h1kfr7wnw2f-vdt-0.4.4.drv",
+"drvPath":"/nix/store/rwcjw1m6ymnxznpqfpn8kf18xyvhsnjl-vdt-0.4.4.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -11913,6 +11977,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -11938,7 +12003,7 @@
 "version":"0.4.4"
 },
 "vectorclass":{
-"drvPath":"/nix/store/pyp02mh9ca8c1c8b44di93dpyr3bsw7x-vectorclass-2.02.03.drv",
+"drvPath":"/nix/store/5vn8gg2qn2awgm0zqfs4d8gc4cn3mm69-vectorclass-2.02.03.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -12066,6 +12131,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -12091,7 +12157,7 @@
 "version":"2.02.03"
 },
 "velaterm":{
-"drvPath":"/nix/store/5i8jhabc2y3dc511xw5b39n3zz8lc0cf-velaterm-0.3.9.drv",
+"drvPath":"/nix/store/mligjsry9v9aj88vddk43zhdn6grjms1-velaterm-0.3.9.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -12190,7 +12256,7 @@
 "version":"0.3.9"
 },
 "xad":{
-"drvPath":"/nix/store/r8w0wb5j64f017lcac15wcbgisz3n371-xad-2.3.0.drv",
+"drvPath":"/nix/store/ibipxchzs6bsids5grbbb4w6nigsy7in-xad-2.3.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -12318,6 +12384,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -12343,7 +12410,7 @@
 "version":"2.3.0"
 },
 "xxhash_cpp":{
-"drvPath":"/nix/store/q8ik2hlakrq1fa80bwph5yqrk8i53prm-xxhash_cpp-0.8.1.drv",
+"drvPath":"/nix/store/9f6vzdbbfy1b0ijisghma48z9h9f5zp9-xxhash_cpp-0.8.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -12471,6 +12538,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
