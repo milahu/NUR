@@ -6,7 +6,7 @@ error:
       |   ^
    108|
 
-… while evaluating the attribute 'bruvtab'
+… while evaluating the attribute 'brush'
   at <nixpkgs> + /lib/attrsets.nix:977:47:
    976|   */
    977|   nameValuePair = name: value: { inherit name value; };
@@ -70,7 +70,7 @@ error:
    165|
 
 … while calling anonymous lambda
-  at ./pkgs/emacs-packages/bruvtab.nix:1:1:
+  at ./pkgs/emacs-packages/brush.nix:1:1:
      1| {
       | ^
      2|   emacs,
@@ -545,11 +545,11 @@ error:
     38|       name
 
 … while calling the 'getFlake' builtin
-  at ./pkgs/emacs-packages/bruvtab.nix:10:14:
-     9|   # updated 2026-12-02
-    10|   upstream = builtins.getFlake "github:nagy/emacs-bruvtab/6baebf55bc2080e7b55d76d27c1ead1d546e0e45";
+  at ./pkgs/emacs-packages/brush.nix:11:14:
+    10|   # updated 2026-12-22
+    11|   upstream = builtins.getFlake "github:nagy/emacs-brush/f7a57887b15dc4416d827c1ca40f53aa39bf8a67";
       |              ^
-    11|   # `bruvtab' is not a nixpkgs attribute, so the CLI cannot be a
+    12| in
 
 … while calling anonymous lambda
   at «flakes-internal»/call-flake.nix:15:1:
@@ -580,14 +580,14 @@ error:
     73|
 
 … while calling 'outputs'
-  at /nix/store/plh3vk4lgzazdpgqfp41r9ghrbma6rf9-source/flake.nix:23:5:
-    22|   outputs =
-    23|     inputs@{
+  at /nix/store/pgzqkinxfv9yh9cjxgzwphj6f87w6sjy-source/flake.nix:22:5:
+    21|   outputs =
+    22|     inputs@{
       |     ^
-    24|       flake-parts,
+    23|       flake-parts,
 
 … from call site
-  at /nix/store/plh3vk4lgzazdpgqfp41r9ghrbma6rf9-source/flake.nix:30:5:
+  at /nix/store/pgzqkinxfv9yh9cjxgzwphj6f87w6sjy-source/flake.nix:30:5:
     29|     }:
     30|     flake-parts.lib.mkFlake { inherit inputs; } {
       |     ^
@@ -600,7 +600,7 @@ error:
       |                                     ^
     69|         node.inputs or { }
 
-… while evaluating the attribute 'flake-parts.result'
+… while evaluating the attribute 'flake-parts_2.result'
   at «flakes-internal»/call-flake.nix:94:7:
     93|     {
     94|       result =
@@ -637,4 +637,4 @@ error:
       |           ^
     57|
 
-error: access to URI 'github:hercules-ci/flake-parts/024633cd702b10285db5cb19b40ad48d2399ba60?narHash=sha256-zTwuwezD0w3hpga6a6P8emidzAZFyWqlNeRBlpWOOl8%3D' is forbidden in restricted mode
+error: access to URI 'github:hercules-ci/flake-parts/63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc?narHash=sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4%3D' is forbidden in restricted mode
