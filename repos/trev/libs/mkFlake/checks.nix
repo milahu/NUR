@@ -30,6 +30,29 @@ let
         # keep bin/flake-release as the Mach-O binary rather than a makeWrapper script
         postInstall = "";
       });
+      # programs can fail to link libprotoc even if protobuf builds
+      libprotocProgram = fixturePkgs.stdenv.mkDerivation {
+        name = "libprotoc-program";
+        dontUnpack = true;
+        strictDeps = true;
+        nativeBuildInputs = [ fixturePkgs.buildPackages.pkg-config ];
+        buildInputs = [ fixturePkgs.protobuf ];
+        buildPhase = ''
+          cat > main.cc <<'EOF'
+          #include <google/protobuf/compiler/java/generator.h>
+          #include <iostream>
+          int main() {
+            google::protobuf::compiler::java::JavaGenerator generator;
+            std::cout << (generator.GetSupportedFeatures() != 0) << std::endl;
+          }
+          EOF
+          $CXX -std=c++20 main.cc -o main.exe $($PKG_CONFIG --cflags protobuf) \
+            -lprotoc $($PKG_CONFIG --libs protobuf) -lpthread
+        '';
+        installPhase = ''
+          install -Dm755 main.exe -t $out/bin
+        '';
+      };
     in
     {
       packages = {
@@ -38,7 +61,10 @@ let
           hello
           libiconv
           fix-hash
+          abseil-cpp
+          protobuf
           ;
+        libprotoc-program = libprotocProgram;
         go-cgo = goCgo;
         go-pure = goPure;
         go-versioned = goVersioned;
@@ -114,6 +140,52 @@ let
     }
   );
   devShells = devShellsFixture.devShells.x86_64-linux;
+
+  # mkFlake warns about outputs that fail to evaluate, which would fail this flake's own
+  # checks with abort-on-warn, and tryEval drops error messages, so evaluate the broken
+  # outputs with nix-instantiate
+  brokenOutputsExpr = pkgs.writeText "mkflake-broken-outputs.nix" ''
+    let
+      nixpkgs = {
+        outPath = "${self.inputs.nixpkgs}";
+        lib = import "${self.inputs.nixpkgs}/lib";
+      };
+      noOverlay = _: _: { };
+      outputs = {
+        broken = throw "mkflake-broken-output";
+        broken-meta.meta.platforms = throw "mkflake-broken-platforms";
+        unavailable.meta.platforms = [ ];
+        working.meta.platforms = [ "x86_64-linux" ];
+      };
+      flake = import ${./.} {
+        inherit nixpkgs;
+        systems = [ "x86_64-linux" ];
+        schemas = { };
+        overlays = {
+          packages = noOverlay;
+          images = noOverlay;
+          libs = noOverlay;
+          trev = noOverlay;
+          static-pie = noOverlay;
+          mingw = noOverlay;
+        };
+      } (_system: _pkgs: {
+        packages = outputs;
+        devShells = outputs;
+      });
+      schemas = import ${../../schemas} { inherit nixpkgs; };
+      inventory = key: (schemas.''${key}.inventory { x86_64-linux = outputs; }).children.x86_64-linux.children;
+    in
+    {
+      names = map (key: builtins.attrNames flake.''${key}.x86_64-linux) [ "packages" "devShells" ];
+      package = flake.packages.x86_64-linux.broken.name;
+      devShell = flake.devShells.x86_64-linux.broken;
+      devShell-meta = flake.devShells.x86_64-linux.broken-meta.meta.platforms;
+      schema-packages = (inventory "packages").broken;
+      schema-images = (inventory "images").broken;
+      schema-appimages = (inventory "appimages").broken;
+    }
+  '';
 
   globalAttrsFixture = self.libs.mkFlake (
     _system: _fixturePkgs: {
@@ -264,6 +336,42 @@ pkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
       touch $out
     '';
 
+  # Outputs that fail to evaluate are kept, so using them throws their own error
+  broken-outputs =
+    pkgs.runCommand "mkFlake-broken-outputs"
+      {
+        nativeBuildInputs = [ pkgs.nix ];
+      }
+      ''
+        # a private store, so nix-instantiate doesn't need the daemon or /nix/var
+        export HOME="$TMPDIR"
+        export NIX_STORE_DIR="$TMPDIR/store"
+        export NIX_STATE_DIR="$TMPDIR/state"
+        export NIX_LOG_DIR="$TMPDIR/log"
+        export NIX_CONF_DIR="$TMPDIR/etc"
+
+        names=$(nix-instantiate --eval --strict --json ${brokenOutputsExpr} -A names)
+        test "$names" = '[["broken","broken-meta","working"],["broken","broken-meta","working"]]'
+
+        expect_error() {
+          if nix-instantiate --eval --strict ${brokenOutputsExpr} -A "$1" 2>error.log; then
+            echo "expected $1 to fail" >&2
+            exit 1
+          fi
+          cat error.log >&2
+          grep -F "error: $2" error.log
+        }
+
+        expect_error package mkflake-broken-output
+        expect_error devShell mkflake-broken-output
+        expect_error devShell-meta mkflake-broken-platforms
+        expect_error schema-packages mkflake-broken-output
+        expect_error schema-images mkflake-broken-output
+        expect_error schema-appimages mkflake-broken-output
+
+        touch $out
+      '';
+
   static-pie =
     let
       hello = packages.hello.x86_64-unknown-linux-musl;
@@ -319,6 +427,27 @@ pkgs.lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
       done
       touch $out
     '';
+
+  mingw-protobuf =
+    let
+      protobuf = packages.protobuf.x86_64-w64-mingw32;
+      program = packages.libprotoc-program.x86_64-w64-mingw32;
+    in
+    # the native packages aren't changed
+    assert packages.abseil-cpp.drvPath == pkgs.abseil-cpp.drvPath;
+    assert packages.protobuf.drvPath == pkgs.protobuf.drvPath;
+    pkgs.runCommand "mkFlake-mingw-protobuf" { nativeBuildInputs = [ pkgs.wineWow64Packages.minimal ]; }
+      ''
+        export HOME="$TMPDIR" WINEDEBUG=-all
+
+        echo 'syntax = "proto3"; message Fixture { int32 id = 1; }' > fixture.proto
+        wine ${protobuf}/bin/protoc.exe --cpp_out=. fixture.proto
+        grep -F "class Fixture" fixture.pb.h
+
+        test "$(wine ${program}/bin/main.exe | tr -d '\r')" = 1
+
+        touch $out
+      '';
 
   darwin-structure =
     assert builtins.hasAttr target packages.hello;

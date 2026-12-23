@@ -10,6 +10,14 @@ Extra [packages](#packages), [bundlers](#bundlers), [images](#images) and [libs]
 
 Packages are [cached](#cache) and kept up-to-date automatically. Available here or the [Nix User Repository](https://nur.nix-community.org/repos/trev/).
 
+### [blood](https://github.com/anomalyco/blood)
+
+Fast systems programming language that compiles to native code and WebAssembly; includes the compiler and CLI
+
+```elm
+nix run github:spotdemo4/trevpkgs#blood
+```
+
 ### [bumper](https://trev.zip/llc/bumper)
 
 Version bumper for projects using git and semantic versioning
@@ -364,6 +372,16 @@ A feature-rich command-line audio/video downloader; unstable version
 nix run github:spotdemo4/trevpkgs#yt-dlp
 ```
 
+### [zed-blood](https://github.com/anomalyco/blood/tree/dev/editors/zed)
+
+[Blood](https://github.com/anomalyco/blood) language support for the Zed editor, which isn't in the extension registry yet
+
+Using with [`nix-community/home-manager`](https://github.com/nix-community/home-manager):
+
+```nix
+xdg.dataFile."zed/extensions/installed/blood".source = pkgs.trev.zed-blood;
+```
+
 ### [zig-protobuf](https://github.com/Arwalk/zig-protobuf)
 
 A protobuf 3 implementation for zig
@@ -416,7 +434,7 @@ nix bundle --bundler github:spotdemo4/trevpkgs#appimage
 
 Utility function to simplify creating flakes.
 
-- Imports nixpkgs and adds all the [overlays](#overlays), including [static-pie](#static-pie)
+- Imports nixpkgs and adds all the [overlays](#overlays), including [static-pie](#static-pie) and [mingw](#mingw)
 - Inserts system attributes where necessary (like [flake-utils.lib.eachDefaultSystem](https://github.com/numtide/flake-utils))
 - Creates cross-compiled sub-derivations for `packages`, `images` and `appimages`
 - Adds every package to `checks` as `package_<name>`, so `nix flake check` builds them
@@ -464,6 +482,8 @@ nix build .#default.arm64-apple-darwin
 Darwin cross-compilation is best-effort per package. Target binaries cannot run on the Linux builder, so builds and checks must inspect them without executing them. For target-specific package logic, use `pkgs.stdenv.hostPlatform`; the `system` callback argument remains the build system.
 
 Every package has an attribute for each target, and targets the package isn't available on are `null`. Cross packages are only evaluated when you read their attribute, so check for `null` rather than using `package ? <target>`.
+
+Packages and dev shells that aren't available on a system are left out of its outputs. Ones that fail to evaluate are kept with a warning, and throw their own error when used.
 
 View all possible cross-compilation targets with:
 
@@ -763,6 +783,35 @@ pkgs.mkSwiftPackage (finalAttrs: {
 });
 ```
 
+### mkBloodPackage
+
+Builds a [Blood](https://github.com/anomalyco/blood) executable with `blood build --release`, using the [`blood`](#blood) package (`blood` replaces it). Dependencies are fetched from `package.lock`, so a hash isn't needed. It pins every dependency to a git commit, so each one is fetched with `builtins.fetchGit` during evaluation (only that commit), and blood checks its content hash in the build. The binary cache can't serve fetches made during evaluation. The lock is read from `src` during evaluation, `lock` can point to it elsewhere, e.g. to avoid import from derivation. The dependency derivation is named without the version, and only changes with the pins. Packages without dependencies (no `package.lock`) are supported.
+
+`bloodDepsHash` fetches the dependencies with `blood pkg fetch` instead, so nothing is read from `src` during evaluation. Set it to `""` to get the hash from the mismatch. It also checks that the tags in `package.lock` are still on the pinned commits, which are otherwise trusted.
+
+The `entry` in `package.blood` is built, and installed as `meta.mainProgram` (`pname` by default). `entry` sets another one, which is required for workspaces. `bloodBuildFlags` and `bloodTestFlags` are passed to `blood build` and `blood test`. Libraries that are linked with `ffi` come from `buildInputs`.
+
+Checks are enabled by default (`doCheck`), running `blood test` when the package has tests. It can't test other platforms, so they're skipped when cross-compiling, including for `pkgsStatic`.
+
+On Linux, it cross-compiles to x86_64 and aarch64, with glibc or musl. musl executables are always static, but not position-independent. Blood targets x86-64-v3 (AVX2) and ARMv8.2 CPUs by default, set `env.BLOOD_CPU = "generic"` to support older ones.
+
+```nix
+pkgs.mkBloodPackage (finalAttrs: {
+  pname = "blood-pkg";
+  version = "1.0.0";
+  src = ./.;
+});
+
+pkgs.mkBloodPackage (finalAttrs: {
+  pname = "blood-pkg";
+  version = "1.0.0";
+  src = fetchFromGitHub { ... };
+  bloodDepsHash = "sha256-...";
+  entry = "app.main";
+  buildInputs = [ pkgs.zlib ];
+});
+```
+
 ### bufFetchDeps & bufHook
 
 Creates a fixed-output derivation for [buf](https://buf.build/) dependencies
@@ -899,6 +948,16 @@ Makes gcc link static executables (e.g. `pkgsStatic`) as static PIE for ASLR, un
 ```nix
 import nixpkgs {
   overlays = [ trev.overlays.static-pie ];
+}
+```
+
+### mingw
+
+Makes nixpkgs' `abseil-cpp` and `protobuf` build for `x86_64-w64-mingw32` and `aarch64-w64-mingw32`. They're static libraries there, as their DLLs have problems of their own. Other platforms are left as they are.
+
+```nix
+import nixpkgs {
+  overlays = [ trev.overlays.mingw ];
 }
 ```
 
