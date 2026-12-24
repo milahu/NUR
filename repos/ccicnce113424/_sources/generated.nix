@@ -159,23 +159,23 @@
   };
   open-orpheus-dev = {
     pname = "open-orpheus-dev";
-    version = "e7dde511ccfc76f630c7b4d888656030ceba13bc";
+    version = "ebc56c88eb0fb2a583c5122fcf98936a84c439f7";
     src = fetchFromGitHub {
       owner = "YUCLing";
       repo = "open-orpheus";
-      rev = "e7dde511ccfc76f630c7b4d888656030ceba13bc";
+      rev = "ebc56c88eb0fb2a583c5122fcf98936a84c439f7";
       fetchSubmodules = true;
-      sha256 = "sha256-7G+adLas11E1kTqZda/k97BJ4sgGHPwhTkXjrVdirDM=";
+      sha256 = "sha256-Jpr291qTvfAFgmNJdwYPkaMh09csJdgkGn3qUL0ZUng=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-7G+adLas11E1kTqZda_k97BJ4sgGHPwhTkXjrVdirDM=/Cargo.lock";
+      lockFile = ./. + "/sha256-Jpr291qTvfAFgmNJdwYPkaMh09csJdgkGn3qUL0ZUng=/Cargo.lock";
       outputHashes = {
         "font-kit-0.14.3" = "sha256-1/5w7y6XhNNg7jRZmJazM188v6vWkdYHn+94WqmJpMg=";
         "freetype-sys-0.23.0" = "sha256-erVVW/EX4ijAR5vIXLAAO4CE+PU9t3qGPj1Mp7/EV9I=";
         "avs3a-0.1.0" = "sha256-OcI39YMDhcBpP6Tij11rATcKtp+mVrXHsjy8gRSm3eI=";
       };
     };
-    date = "2026-12-22";
+    date = "2026-12-23";
   };
   pilinara = {
     pname = "pilinara";
@@ -250,21 +250,21 @@
   };
   reboot-to-windows = {
     pname = "reboot-to-windows";
-    version = "67d3abded8977cd59116d45893e1aefe4c902c0f";
+    version = "00fb72d723a2275af643164fd4ed8d836d2ba80e";
     src = fetchFromGitHub {
       owner = "ccicnce113424";
       repo = "reboot-to-windows";
-      rev = "67d3abded8977cd59116d45893e1aefe4c902c0f";
+      rev = "00fb72d723a2275af643164fd4ed8d836d2ba80e";
       fetchSubmodules = false;
-      sha256 = "sha256-WnkIBhPhxvtUGM96X+xSb82HcpLCEFrP4l4DpzphJEc=";
+      sha256 = "sha256-ke9m17E9QYq/q4841CaQi0Lm91zKN7yR1As67enzq38=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-WnkIBhPhxvtUGM96X+xSb82HcpLCEFrP4l4DpzphJEc=/Cargo.lock";
+      lockFile = ./. + "/sha256-ke9m17E9QYq_q4841CaQi0Lm91zKN7yR1As67enzq38=/Cargo.lock";
       outputHashes = {
         
       };
     };
-    date = "2026-12-22";
+    date = "2026-12-23";
   };
   splayer-kde-bar-lyc = {
     pname = "splayer-kde-bar-lyc";
@@ -322,15 +322,15 @@
   };
   uosc-danmaku-git = {
     pname = "uosc-danmaku-git";
-    version = "74ade6cbed91bd58aee219010ded9d96598262cf";
+    version = "b1d98d3de600c9e1ecbad5c50d9b4aaa82afa203";
     src = fetchFromGitHub {
       owner = "Tony15246";
       repo = "uosc_danmaku";
-      rev = "74ade6cbed91bd58aee219010ded9d96598262cf";
+      rev = "b1d98d3de600c9e1ecbad5c50d9b4aaa82afa203";
       fetchSubmodules = false;
-      sha256 = "sha256-b8CLOHc9Nje03Q6ePAwrNdqCBFKyyGXj251Clt2XoZQ=";
+      sha256 = "sha256-67kYXXt++u0RaoLC5PHRMmcRuxnZonB4Dxqcc4rQe+o=";
     };
-    date = "2026-11-25";
+    date = "2026-12-24";
   };
   waywallen-bin = {
     pname = "waywallen-bin";
