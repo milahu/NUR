@@ -8,13 +8,13 @@
 {
   aws-sigv4-proxy = {
     pname = "aws-sigv4-proxy";
-    version = "v1.13.1";
+    version = "v1.14";
     src = fetchFromGitHub {
       owner = "awslabs";
       repo = "aws-sigv4-proxy";
-      rev = "v1.13.1";
+      rev = "v1.14";
       fetchSubmodules = false;
-      sha256 = "sha256-+O/9aP+QLwir56lXw1doZIaV24fqkhDg16FSMTFRzLQ=";
+      sha256 = "sha256-nW1B4q5XA9Z5mDyUUhu+dgCE7QQKxEIXwZ67LqZxvAA=";
     };
   };
   baibot = {
@@ -345,17 +345,17 @@
   };
   rime-cantonese = {
     pname = "rime-cantonese";
-    version = "259f0e48bba840c3a2e0d117539e96937f3d89bc";
+    version = "408663cda1ca1a48eeadef4ad41a1ecac1886ca1";
     src = fetchgit {
       url = "https://github.com/rime/rime-cantonese.git";
-      rev = "259f0e48bba840c3a2e0d117539e96937f3d89bc";
+      rev = "408663cda1ca1a48eeadef4ad41a1ecac1886ca1";
       fetchSubmodules = true;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-ctyYZQVCd9Sc7oqPmP4lO1Q0TYDQILqt/BRloaEWjPg=";
+      sha256 = "sha256-CWfwQS5J4lRQOGB36clPijg5ZZTL52/1jIFREvUi2LI=";
     };
-    date = "2026-08-13";
+    date = "2026-12-23";
   };
   rime-double-pinyin = {
     pname = "rime-double-pinyin";
@@ -401,17 +401,17 @@
   };
   rime-ice = {
     pname = "rime-ice";
-    version = "a324536f15d62f0f46315c4ee93f58d01d294342";
+    version = "1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9";
     src = fetchgit {
       url = "https://github.com/iDvel/rime-ice.git";
-      rev = "a324536f15d62f0f46315c4ee93f58d01d294342";
+      rev = "1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9";
       fetchSubmodules = true;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-OMnjYyg2Mi2wlTnSDJWrk4FnrtRiKGAxwzB0bWJepGo=";
+      sha256 = "sha256-JUNXD7Ln8ul8GjBjWc61DzkgSxX682Fd5am8Yr4yD/0=";
     };
-    date = "2026-12-14";
+    date = "2026-12-23";
   };
   rime-loengfan = {
     pname = "rime-loengfan";
