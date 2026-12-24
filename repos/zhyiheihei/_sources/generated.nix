@@ -56,14 +56,14 @@
   };
   epd-food-server = {
     pname = "epd-food-server";
-    version = "5b96085f2e108ce9acebee4749554298ff76d626";
+    version = "b7410a654a9e8f006a96ad0a175161284863f46b";
     src = fetchgit {
       url = "https://github.com/zhyiheihei/EPD-Dashboard.git";
-      rev = "5b96085f2e108ce9acebee4749554298ff76d626";
+      rev = "b7410a654a9e8f006a96ad0a175161284863f46b";
       fetchSubmodules = false;
-      hash = "sha256-VWYx4P4lIN5FNx2wScAA45trkFkmQ75hjkU2nuBd0eM=";
+      hash = "sha256-KQGoOVg7/cevH4VYRGLXnLBZj5P4e9x1UOHti9+b0mw=";
     };
-    date = "2026-10-27";
+    date = "2026-12-23";
   };
   filecodebox = {
     pname = "filecodebox";
@@ -108,10 +108,10 @@
   };
   lceda-pro-linux-x64 = {
     pname = "lceda-pro-linux-x64";
-    version = "4.1.128";
+    version = "4.1.140";
     src = fetchurl {
-      url = "https://image.lceda.cn/files/lceda-pro-linux-x64-4.1.128.zip";
-      hash = "sha256-Rh1bLWAD9kKrlrbccdgMHdMZbFgp+Loey8bfsfHLI/U=";
+      url = "https://image.lceda.cn/files/lceda-pro-linux-x64-4.1.140.zip";
+      hash = "sha256-qODAOoQcHVPn6vljGGsl7Ub7FJF3f6CE0qjOfcVZVx8=";
     };
   };
   navdash = {
@@ -126,38 +126,38 @@
   };
   nexttodo-linux-arm64 = {
     pname = "nexttodo-linux-arm64";
-    version = "1.2.1154";
+    version = "1.3.1261";
     src = fetchurl {
-      url = "https://gh-proxy.com/https://github.com/JunieXD/NextTodo/releases/download/v1.2.1154/nexttodo-linux-arm64";
-      hash = "sha256-2c6i1ffBPPHeV3a+qv83gBR812MTcwy6JknP6VnE77w=";
+      url = "https://gh-proxy.com/https://github.com/JunieXD/NextTodo/releases/download/v1.3.1261/nexttodo-linux-arm64";
+      hash = "sha256-qitueaZvlhIEVZDtMeQojm4VkcgFggo/XKMFESOCnPQ=";
     };
   };
   nexttodo-linux-x64 = {
     pname = "nexttodo-linux-x64";
-    version = "1.2.1154";
+    version = "1.3.1261";
     src = fetchurl {
-      url = "https://gh-proxy.com/https://github.com/JunieXD/NextTodo/releases/download/v1.2.1154/nexttodo-linux-x64";
-      hash = "sha256-Cp9bnwQTZspa2/XHl2MsAAvy9ox0UQsRzUJuc+t3nGY=";
+      url = "https://gh-proxy.com/https://github.com/JunieXD/NextTodo/releases/download/v1.3.1261/nexttodo-linux-x64";
+      hash = "sha256-GWF8QWWLg2YwoGFZw+tJiobBSoEZOs9Apyhc0M35SBs=";
     };
   };
   nexus-media = {
     pname = "nexus-media";
-    version = "v5.15.4";
+    version = "v5.15.5";
     src = fetchFromGitHub {
       owner = "linyuan0213";
       repo = "nexus-media";
-      tag = "v5.15.4";
-      hash = "sha256-sd0ZL+UFAh3DXg3Se4hC+URW8DT27mmgov60QVveK5E=";
+      tag = "v5.15.5";
+      hash = "sha256-UJViVqKeOilt1w8nLZ645QZ04KXsmDkYTkWR+U+ui4U=";
     };
   };
   nexus-media-web = {
     pname = "nexus-media-web";
-    version = "v5.15.4";
+    version = "v5.15.5";
     src = fetchFromGitHub {
       owner = "linyuan0213";
       repo = "nexus-media-web";
-      tag = "v5.15.4";
-      hash = "sha256-2vlLSO4iIM7enANZDEkaslRb01Q5x62NpXnHi3poQfQ=";
+      tag = "v5.15.5";
+      hash = "sha256-hgUDgRUvdQNbrKATPlNmR4WB8uVQKrG9NhvrHaiCN6w=";
     };
   };
   pinyin2hanzi = {
