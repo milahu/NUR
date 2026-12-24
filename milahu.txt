@@ -1,9 +1,0 @@
-error:
-… while evaluating a path segment
-  at ./pkgs/development/python-modules/argos-translate-files/default.nix:60:87:
-    59|     homepage = "https://github.com/LibreTranslate/argos-translate-files";
-    60|     changelog = "https://github.com/LibreTranslate/argos-translate-files/releases/tag/${finalAttrs.src.tag}";
-      |                                                                                       ^
-    61|     license = lib.licenses.agpl3Only;
-
-error: cannot coerce null to a string: null

@@ -546,8 +546,8 @@ error:
 
 … while calling the 'getFlake' builtin
   at ./pkgs/emacs-packages/brush.nix:11:14:
-    10|   # updated 2026-12-22
-    11|   upstream = builtins.getFlake "github:nagy/emacs-brush/f7a57887b15dc4416d827c1ca40f53aa39bf8a67";
+    10|   # updated 2026-12-24
+    11|   upstream = builtins.getFlake "github:nagy/emacs-brush/c96f730f34558d1e619fcb0095fd45b163b5fa46";
       |              ^
     12| in
 
@@ -580,18 +580,18 @@ error:
     73|
 
 … while calling 'outputs'
-  at /nix/store/pgzqkinxfv9yh9cjxgzwphj6f87w6sjy-source/flake.nix:22:5:
-    21|   outputs =
-    22|     inputs@{
+  at /nix/store/78jba6x9igdk02rl705j9hh476bla94i-source/flake.nix:23:5:
+    22|   outputs =
+    23|     inputs@{
       |     ^
-    23|       flake-parts,
+    24|       flake-parts,
 
 … from call site
-  at /nix/store/pgzqkinxfv9yh9cjxgzwphj6f87w6sjy-source/flake.nix:30:5:
-    29|     }:
-    30|     flake-parts.lib.mkFlake { inherit inputs; } {
+  at /nix/store/78jba6x9igdk02rl705j9hh476bla94i-source/flake.nix:31:5:
+    30|     }:
+    31|     flake-parts.lib.mkFlake { inherit inputs; } {
       |     ^
-    31|       imports = [
+    32|       imports = [
 
 … while calling anonymous lambda
   at «flakes-internal»/call-flake.nix:68:37:
