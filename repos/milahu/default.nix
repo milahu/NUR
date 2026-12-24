@@ -293,6 +293,8 @@ pkgs.lib.makeScope pkgs.newScope (self: let inherit (self) callPackage; in rec {
         ctranslate2-cpp = pkgs.ctranslate2;
       };
 
+      argos-translate-files = callPackage ./pkgs/development/python-modules/argos-translate-files { };
+
       gnumake-tokenpool = callPackage ./pkgs/python3/pkgs/gnumake-tokenpool { };
 
       chromecontroller = callPackage ./pkgs/python3/pkgs/chromecontroller/chromecontroller.nix { };
@@ -756,6 +758,8 @@ pkgs.lib.makeScope pkgs.newScope (self: let inherit (self) callPackage; in rec {
         pkgs-camoufox = callPackage ./pkgs/by-name/ca/camoufox-unwrapped/package.nix { };
       };
 
+      leasehold = callPackage ./pkgs/development/python-modules/leasehold { };
+
     #}))); # python3.pkgs
 
   #}))); # python3
@@ -809,6 +813,10 @@ pkgs.lib.makeScope pkgs.newScope (self: let inherit (self) callPackage; in rec {
   pdf-toc = python3Packages.pdf-toc;
 
   fsindex = python3Packages.fsindex;
+
+  leasehold = python3Packages.leasehold;
+
+  argos-translate-files = python3Packages.argos-translate-files;
 
   deno = pkgs.deno // {
     pkgs = (pkgs.deno.pkgs or {}) // (
@@ -1712,6 +1720,13 @@ pkgs.lib.makeScope pkgs.newScope (self: let inherit (self) callPackage; in rec {
       hash = oldAttrs.src.outputHash;
     };
   });
+
+  # FIXME eval error: path is not valid
+  # tagspaces = callPackage ./pkgs/by-name/ta/tagspaces/package.nix { };
+
+  opticbook4800-sane = callPackage ./pkgs/by-name/op/opticbook4800-sane/package.nix { };
+
+  epubveri = callPackage ./pkgs/by-name/ep/epubveri/package.nix { };
 
 }
 
