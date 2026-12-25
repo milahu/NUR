@@ -188,10 +188,10 @@
   };
   moe-koe-music = {
     pname = "moe-koe-music";
-    version = "v1.7.3";
+    version = "v1.7.4";
     src = fetchurl {
-      url = "https://github.com/iAJue/MoeKoeMusic/releases/download/v1.7.3/MoeKoe_Music_v1.7.3-x86_64.AppImage";
-      sha256 = "sha256-Y9Q0+XbfM99wiL/7qBWLmSIeBOt0el0d4WtGFkcIPE0=";
+      url = "https://github.com/iAJue/MoeKoeMusic/releases/download/v1.7.4/MoeKoe_Music_v1.7.4-x86_64.AppImage";
+      sha256 = "sha256-JKaiDsqgaL6B6fGgTgIVE3B63i6gEOkmXAiis8TvXXo=";
     };
   };
   mstickereditor = {
@@ -345,17 +345,17 @@
   };
   rime-cantonese = {
     pname = "rime-cantonese";
-    version = "408663cda1ca1a48eeadef4ad41a1ecac1886ca1";
+    version = "9aa2d8c7bb570501f7f4f8dd26d46f51e3182e9f";
     src = fetchgit {
       url = "https://github.com/rime/rime-cantonese.git";
-      rev = "408663cda1ca1a48eeadef4ad41a1ecac1886ca1";
+      rev = "9aa2d8c7bb570501f7f4f8dd26d46f51e3182e9f";
       fetchSubmodules = true;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-CWfwQS5J4lRQOGB36clPijg5ZZTL52/1jIFREvUi2LI=";
+      sha256 = "sha256-HI+tQN+6vrLs7JDq8zl8oNVbGKRdpqL433JwOZnJl38=";
     };
-    date = "2026-12-23";
+    date = "2026-12-24";
   };
   rime-double-pinyin = {
     pname = "rime-double-pinyin";
@@ -603,17 +603,17 @@
   };
   v86 = {
     pname = "v86";
-    version = "3d290f2fcdde31e41a70374fc87fc6ba19bc6849";
+    version = "5dfb86b60f356a5607caad3c9d5ad6aaf9d44fac";
     src = fetchgit {
       url = "https://github.com/copy/v86.git";
-      rev = "3d290f2fcdde31e41a70374fc87fc6ba19bc6849";
+      rev = "5dfb86b60f356a5607caad3c9d5ad6aaf9d44fac";
       fetchSubmodules = true;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-quupH3xCN2JgPGg+J37Pun2yCxBZs2ddUl9ZWFKrIh8=";
+      sha256 = "sha256-GjV2s6zxx8a9sGqe6quNyTmAWejFnRsyz2DkUqY2xsM=";
     };
-    date = "2026-11-27";
+    date = "2026-12-24";
   };
   vlmcsd = {
     pname = "vlmcsd";
