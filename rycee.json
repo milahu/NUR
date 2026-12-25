@@ -1,16 +1,16 @@
 {
 "name":"rycee",
-"fetch_time":0.306,
-"eval_time":2.012,
+"fetch_time":0.093,
+"eval_time":1.769,
 "source":{
 "url":"https://gitlab.com/rycee/nur-expressions",
-"rev":"2bf4721290ec157012f9356c7d6c8a37ba4d4cd6",
-"sha256":"1h2ylimqmxi7dvcaznjkxl6avhm31a7kqv8pv5dl3cd3mlipxk6v",
+"rev":"eae51043545e96eb41f9bbb9348649ec91515eb3",
+"sha256":"1sy872r0x25zcdphggvshxffc4kywh6cg35022rp9ldssixqh6nm",
 "date":null
 },
-"source_storepath":"/nix/store/hmdgasfj66v9s0jlh1jk09zbcbkxp2dz-source",
+"source_storepath":"/nix/store/xmfjjkshxrl689vh8zv4ac7z4dc57i16-source",
 "nixpkgs_storepath":"/nix/store/7n0b3f9vrs5f2bacyn6rmr4gxzrp08fc-source",
-"nur_combined_rev":"38d0997f2f9d16bcb9f09eba8ba85442d840ae78",
+"nur_combined_rev":"eab61fcbb5b8cd6cde2ca039d3162348ea025c30",
 "packages":{
 "firefox-addons.a11ycss":{
 "drvPath":"/nix/store/b7rn25cdsrmcxq7y3hs41m26f9c8kf73-a11ycss-2.1.0.drv",
@@ -484,7 +484,7 @@
 "version":"1.3.9resigned1"
 },
 "firefox-addons.adaptive-tab-bar-colour":{
-"drvPath":"/nix/store/zd5x6nrg1j2rcapcgzzq5mc84q5bi1kc-adaptive-tab-bar-colour-4.4.1.drv",
+"drvPath":"/nix/store/mbd3rjc9yzg23jnkbf325i7rrfccp2j6-adaptive-tab-bar-colour-4.4.2.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -539,7 +539,7 @@
 "http://*/*",
 "https://*/*"
 ],
-"name":"adaptive-tab-bar-colour-4.4.1",
+"name":"adaptive-tab-bar-colour-4.4.2",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -636,14 +636,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"adaptive-tab-bar-colour-4.4.1",
+"name":"adaptive-tab-bar-colour-4.4.2",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"adaptive-tab-bar-colour",
 "system":"x86_64-linux",
-"version":"4.4.1"
+"version":"4.4.2"
 },
 "firefox-addons.adblocker-ultimate":{
 "drvPath":"/nix/store/z3gcf8mska09kjwjr65i8nijrpxihs63-adblocker-ultimate-4.4.8.drv",
@@ -7957,7 +7957,7 @@
 "version":"1.1.0"
 },
 "firefox-addons.biliflashdrop":{
-"drvPath":"/nix/store/bky1fp3sq6w03nh9r4w79cbrdf76f103-biliflashdrop-0.25.2.drv",
+"drvPath":"/nix/store/d1dvdwnbgli2w4h5ryk1ddcnpr0kacl9-biliflashdrop-0.25.3.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -8007,7 +8007,7 @@
 "scripting",
 "https://*.bilibili.com/*"
 ],
-"name":"biliflashdrop-0.25.2",
+"name":"biliflashdrop-0.25.3",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -8104,14 +8104,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"biliflashdrop-0.25.2",
+"name":"biliflashdrop-0.25.3",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"biliflashdrop",
 "system":"x86_64-linux",
-"version":"0.25.2"
+"version":"0.25.3"
 },
 "firefox-addons.binnen-i-be-gone":{
 "drvPath":"/nix/store/cbxh4kdh9y1ji86p04s6vx61iwsqlp5a-binnen-i-be-gone-3.1.1.drv",
@@ -10970,7 +10970,7 @@
 "version":"3.4.2"
 },
 "firefox-addons.bypass-paywalls-clean":{
-"drvPath":"/nix/store/2hpjgr70pi67qm8d9gaqv8nqyaszwwkk-bypass-paywalls-clean-4.5.2.1.drv",
+"drvPath":"/nix/store/6pihm51fg0li0gay3s2q40p21dzfany4-bypass-paywalls-clean-4.5.2.3.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -11279,7 +11279,6 @@
 "*://*.financialexpress.com/*",
 "*://*.financialpost.com/*",
 "*://*.firstthings.com/*",
-"*://*.flair.nl/*",
 "*://*.flugrevue.de/*",
 "*://*.fmrmagazine.com/*",
 "*://*.fnlondon.com/*",
@@ -11469,7 +11468,6 @@
 "*://*.letelegramme.fr/*",
 "*://*.letemps.ch/*",
 "*://*.levante-emv.com/*",
-"*://*.libelle.nl/*",
 "*://*.liberation-champagne.fr/*",
 "*://*.liberation.fr/*",
 "*://*.lindependant.fr/*",
@@ -11493,7 +11491,6 @@
 "*://*.manager-magazin.de/*",
 "*://*.manoramaonline.com/*",
 "*://*.marca.com/*",
-"*://*.margriet.nl/*",
 "*://*.marketwatch.com/*",
 "*://*.masslive.com/*",
 "*://*.maz-online.de/*",
@@ -11952,7 +11949,7 @@
 "*://gitflic.ru/*",
 "*://*/*"
 ],
-"name":"bypass-paywalls-clean-4.5.2.1",
+"name":"bypass-paywalls-clean-4.5.2.3",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -12049,14 +12046,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"bypass-paywalls-clean-4.5.2.1",
+"name":"bypass-paywalls-clean-4.5.2.3",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"bypass-paywalls-clean",
 "system":"x86_64-linux",
-"version":"4.5.2.1"
+"version":"4.5.2.3"
 },
 "firefox-addons.c-c-search-extension":{
 "drvPath":"/nix/store/h2dlk9y3067wa81n290adj4mk2wlxsgs-c-c-search-extension-0.4.0.drv",
@@ -20451,7 +20448,7 @@
 "version":"2.9"
 },
 "firefox-addons.danish-language-pack":{
-"drvPath":"/nix/store/3s6ghq97i1slgllsymvapn6kgxz0jqk3-danish-language-pack-163.0.20261221.90540.drv",
+"drvPath":"/nix/store/dwrnpwh0diwni40s3dy8q5187q0af90x-danish-language-pack-162.0.20261224.190828.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -20496,7 +20493,7 @@
 },
 "maintainers":[],
 "mozPermissions":[],
-"name":"danish-language-pack-163.0.20261221.90540",
+"name":"danish-language-pack-162.0.20261224.190828",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -20593,14 +20590,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"danish-language-pack-163.0.20261221.90540",
+"name":"danish-language-pack-162.0.20261224.190828",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"danish-language-pack",
 "system":"x86_64-linux",
-"version":"163.0.20261221.90540"
+"version":"162.0.20261224.190828"
 },
 "firefox-addons.dark-background-light-text":{
 "drvPath":"/nix/store/v9lni125k6c8g9psk4ps5hkln7q245nd-dark-background-light-text-0.7.8.drv",
@@ -21557,7 +21554,7 @@
 "version":"6.2651.2"
 },
 "firefox-addons.dearrow":{
-"drvPath":"/nix/store/yqkc6xpljjxw3x9h9dfvgi5s8n7nhr82-dearrow-2.3.12.drv",
+"drvPath":"/nix/store/igrfsw91b25hhcb528r3yx3z1hfrnwgs-dearrow-2.3.13.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -21614,7 +21611,7 @@
 "scripting",
 "https://dearrow.ajay.app/*"
 ],
-"name":"dearrow-2.3.12",
+"name":"dearrow-2.3.13",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -21711,14 +21708,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"dearrow-2.3.12",
+"name":"dearrow-2.3.13",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"dearrow",
 "system":"x86_64-linux",
-"version":"2.3.12"
+"version":"2.3.13"
 },
 "firefox-addons.decentraleyes":{
 "drvPath":"/nix/store/9z6xak992188ax0jgba4gvlp9k995ldk-decentraleyes-3.0.3.drv",
@@ -22037,7 +22034,7 @@
 "version":"2.0.4"
 },
 "firefox-addons.deutsch-de-language-pack":{
-"drvPath":"/nix/store/9kqr1cxfrg4zy2lmamyxcmmsxjjqb7k9-deutsch-de-language-pack-163.0.20261221.90540.drv",
+"drvPath":"/nix/store/22bisk3hqm1xq6cl8764xk97gamypsva-deutsch-de-language-pack-162.0.20261224.190828.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -22082,7 +22079,7 @@
 },
 "maintainers":[],
 "mozPermissions":[],
-"name":"deutsch-de-language-pack-163.0.20261221.90540",
+"name":"deutsch-de-language-pack-162.0.20261224.190828",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -22179,14 +22176,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"deutsch-de-language-pack-163.0.20261221.90540",
+"name":"deutsch-de-language-pack-162.0.20261224.190828",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"deutsch-de-language-pack",
 "system":"x86_64-linux",
-"version":"163.0.20261221.90540"
+"version":"162.0.20261224.190828"
 },
 "firefox-addons.df-youtube":{
 "drvPath":"/nix/store/n99avg70qphrva00xd705a3i2gylqdsd-df-youtube-1.13.504.drv",
@@ -30459,7 +30456,7 @@
 "version":"7.7"
 },
 "firefox-addons.french-language-pack":{
-"drvPath":"/nix/store/g214bax21sjvjyplds3xx8mcym510wr8-french-language-pack-163.0.20261221.90540.drv",
+"drvPath":"/nix/store/hhylp813pis9wd1pxhvk0kmywh3319xr-french-language-pack-162.0.20261224.190828.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -30504,7 +30501,7 @@
 },
 "maintainers":[],
 "mozPermissions":[],
-"name":"french-language-pack-163.0.20261221.90540",
+"name":"french-language-pack-162.0.20261224.190828",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -30601,14 +30598,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"french-language-pack-163.0.20261221.90540",
+"name":"french-language-pack-162.0.20261224.190828",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"french-language-pack",
 "system":"x86_64-linux",
-"version":"163.0.20261221.90540"
+"version":"162.0.20261224.190828"
 },
 "firefox-addons.furiganaize":{
 "drvPath":"/nix/store/jccmkba817ml5yng1kz7cchgyj36hl9a-furiganaize-0.7.2.drv",
@@ -30924,7 +30921,7 @@
 "version":"0.3.1"
 },
 "firefox-addons.gaidhlig-language-pack":{
-"drvPath":"/nix/store/6wj8653wwrc5q8y7552zklymvb4vwc93-gaidhlig-language-pack-163.0.20261221.90540.drv",
+"drvPath":"/nix/store/msxsy97vn60bz0cjnglfsj08h19sd5cz-gaidhlig-language-pack-162.0.20261224.190828.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -30969,7 +30966,7 @@
 },
 "maintainers":[],
 "mozPermissions":[],
-"name":"gaidhlig-language-pack-163.0.20261221.90540",
+"name":"gaidhlig-language-pack-162.0.20261224.190828",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -31066,14 +31063,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"gaidhlig-language-pack-163.0.20261221.90540",
+"name":"gaidhlig-language-pack-162.0.20261224.190828",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"gaidhlig-language-pack",
 "system":"x86_64-linux",
-"version":"163.0.20261221.90540"
+"version":"162.0.20261224.190828"
 },
 "firefox-addons.gaoptout":{
 "name":"gaoptout-1.0.8",
@@ -49910,14 +49907,14 @@
 "version":"0.3.2"
 },
 "firefox-addons.modern-for-hacker-news":{
-"name":"modern-for-hacker-news-1.14",
+"name":"modern-for-hacker-news-1.15",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"modern-for-hacker-news",
 "system":"x86_64-linux",
-"version":"1.14"
+"version":"1.15"
 },
 "firefox-addons.modern-for-wikipedia":{
 "name":"modern-for-wikipedia-1.25",
@@ -50069,7 +50066,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10007",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10006",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -50239,7 +50236,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10053",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10052",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -50395,7 +50392,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10074",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10073",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -50550,7 +50547,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10089",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10088",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -50709,7 +50706,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10104",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10103",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -50865,7 +50862,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10125",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10124",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -51184,7 +51181,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10140",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10139",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -51346,7 +51343,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10169",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10168",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -51503,7 +51500,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10193",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10192",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -51658,7 +51655,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10212",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10211",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -51823,7 +51820,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10247",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10246",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -52002,7 +51999,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10262",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10261",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -52165,7 +52162,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10303",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10302",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -52323,7 +52320,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10327",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10326",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -52475,7 +52472,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10347",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10346",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -52636,7 +52633,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10362",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10361",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -52792,7 +52789,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10385",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10384",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -52945,7 +52942,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10400",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10399",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -53109,7 +53106,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10415",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10414",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -53266,7 +53263,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10441",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10440",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -53429,7 +53426,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10476",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10475",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -53591,7 +53588,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10491",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10490",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -53747,7 +53744,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10514",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10513",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -53904,7 +53901,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10533",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10532",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -54061,7 +54058,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10548",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10547",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -54213,7 +54210,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10562",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10561",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -54366,7 +54363,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10577",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10576",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -54520,7 +54517,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10592",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10591",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -54686,7 +54683,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10607",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10606",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -54842,7 +54839,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10635",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10634",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -55008,7 +55005,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10650",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10649",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -55172,7 +55169,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10677",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10676",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -55333,7 +55330,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10704",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10703",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -55483,7 +55480,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10727",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10726",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -55640,7 +55637,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10748",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10747",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -55808,7 +55805,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10793",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10792",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -55969,7 +55966,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10813",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10812",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -56111,7 +56108,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10835",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10834",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -56266,7 +56263,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10849",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10848",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -56449,7 +56446,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10951",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10950",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -56605,7 +56602,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10976",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10975",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -56764,7 +56761,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10991",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:10990",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -56919,7 +56916,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11011",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11010",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -57150,7 +57147,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11026",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11025",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -57306,7 +57303,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11119",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11118",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -57460,7 +57457,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11133",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11132",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -57616,7 +57613,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11148",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11147",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -57772,7 +57769,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11163",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11162",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -57940,7 +57937,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11190",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11189",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -58101,7 +58098,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11220",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11219",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -58264,7 +58261,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11274",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11273",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -58427,7 +58424,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11298",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11297",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -58599,7 +58596,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11349",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11348",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -58755,7 +58752,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11163",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11162",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -58912,7 +58909,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11373",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11372",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -59068,7 +59065,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11388",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11387",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -59225,7 +59222,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11403",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11402",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -59389,7 +59386,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11418",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11417",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -59568,7 +59565,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11444",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11443",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -59726,7 +59723,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11485",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11484",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -59869,7 +59866,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11500",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11499",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -60017,7 +60014,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11514",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11513",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -60178,7 +60175,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11528",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11527",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -60339,7 +60336,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11550",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11549",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -60507,7 +60504,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11600",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11599",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -61059,7 +61056,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11615",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:11614",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -61218,7 +61215,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12029",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12028",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -61383,7 +61380,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12050",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12049",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -61569,7 +61566,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12077",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12076",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -61726,7 +61723,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12125",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12124",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -61884,7 +61881,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12140",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12139",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -62046,7 +62043,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12160",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12159",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -62203,7 +62200,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12184",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12183",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -62364,7 +62361,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12199",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12198",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -62527,7 +62524,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12222",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12221",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -62693,7 +62690,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12247",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12246",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -62860,7 +62857,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12275",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12274",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -63019,7 +63016,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12304",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12303",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -63176,7 +63173,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12325",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12324",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -63473,7 +63470,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12343",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12342",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -63619,7 +63616,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12357",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12356",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -63781,7 +63778,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12371",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12370",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -63940,7 +63937,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12395",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12394",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -64105,7 +64102,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12416",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12415",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -64260,7 +64257,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12442",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12441",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -64420,7 +64417,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12457",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12456",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -64575,7 +64572,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12478",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12477",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -64734,7 +64731,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12492",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12491",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -64894,7 +64891,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12514",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12513",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -65049,7 +65046,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12536",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12535",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -65209,7 +65206,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12551",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12550",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -65370,7 +65367,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12573",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12572",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -65528,7 +65525,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12596",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12595",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -66258,7 +66255,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12611",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:12610",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -66417,7 +66414,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13203",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13202",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -66577,7 +66574,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13224",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13223",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -66740,7 +66737,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13245",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13244",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -66896,7 +66893,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13270",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13269",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -67055,7 +67052,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13285",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13284",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -67213,7 +67210,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13306",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13305",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -67438,7 +67435,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13349",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13348",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -67600,7 +67597,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13426",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13425",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -67756,7 +67753,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13450",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13449",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -67918,7 +67915,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13465",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13464",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -68084,7 +68081,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13489",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13488",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -68238,7 +68235,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13516",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13515",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -68588,7 +68585,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13531",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13530",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -68750,7 +68747,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13743",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13742",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -68910,7 +68907,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13767",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13766",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -69071,7 +69068,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13789",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13788",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -69226,7 +69223,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13811",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13810",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -69246,7 +69243,7 @@
 "version":"0.5"
 },
 "firefox-addons.remove-youtube-s-suggestions":{
-"drvPath":"/nix/store/ygh7k1ippm2wyl78050hnzx74p4r5v7h-remove-youtube-s-suggestions-4.7.5.drv",
+"drvPath":"/nix/store/2ggwiq3lvyj7ycs7db72pmi3yb0ilci5-remove-youtube-s-suggestions-4.7.6.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -69297,7 +69294,7 @@
 "*://www.youtube.com/*",
 "*://m.youtube.com/*"
 ],
-"name":"remove-youtube-s-suggestions-4.7.5",
+"name":"remove-youtube-s-suggestions-4.7.6",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -69384,7 +69381,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13829",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13828",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -69394,14 +69391,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"remove-youtube-s-suggestions-4.7.5",
+"name":"remove-youtube-s-suggestions-4.7.6",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"remove-youtube-s-suggestions",
 "system":"x86_64-linux",
-"version":"4.7.5"
+"version":"4.7.6"
 },
 "firefox-addons.return-youtube-dislikes":{
 "drvPath":"/nix/store/ilkxf257r83f1ailfl22zgcdx3qdk9fp-return-youtube-dislikes-4.1.7.drv",
@@ -69542,7 +69539,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13848",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13847",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -69698,7 +69695,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13869",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13868",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -69846,7 +69843,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13884",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13883",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -70005,7 +70002,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13898",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13897",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -70163,7 +70160,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13919",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13918",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -70322,7 +70319,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13939",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13938",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -70485,7 +70482,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13960",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13959",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -70663,7 +70660,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13985",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:13984",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -70824,7 +70821,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14025",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14024",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -70998,7 +70995,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14078",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14077",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -71018,7 +71015,7 @@
 "version":"28.11"
 },
 "firefox-addons.scots-language-pack":{
-"drvPath":"/nix/store/hz6xc3pv43q892wnksxgwf031ya67hh5-scots-language-pack-163.0.20261221.90540.drv",
+"drvPath":"/nix/store/9n4m53zw4bjal5k8ji162bchz4pridx0-scots-language-pack-162.0.20261224.190828.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -71063,7 +71060,7 @@
 },
 "maintainers":[],
 "mozPermissions":[],
-"name":"scots-language-pack-163.0.20261221.90540",
+"name":"scots-language-pack-162.0.20261224.190828",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -71150,7 +71147,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14104",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14103",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -71160,14 +71157,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"scots-language-pack-163.0.20261221.90540",
+"name":"scots-language-pack-162.0.20261224.190828",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"scots-language-pack",
 "system":"x86_64-linux",
-"version":"163.0.20261221.90540"
+"version":"162.0.20261224.190828"
 },
 "firefox-addons.screenshot-capture-annotate":{
 "drvPath":"/nix/store/09gzd97jn3w65g50y3wnsvrq8cakppw3-screenshot-capture-annotate-4.3.7.21.drv",
@@ -71314,7 +71311,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14119",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14118",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -71482,7 +71479,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14145",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14144",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -71660,7 +71657,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14195",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14194",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -71818,7 +71815,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14225",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14224",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -71990,7 +71987,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14265",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14264",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -72297,7 +72294,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14288",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14287",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -72530,7 +72527,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14303",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14302",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -72690,7 +72687,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14398",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14397",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -72857,7 +72854,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14420",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14419",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -73020,7 +73017,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14449",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14448",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -73187,7 +73184,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14474",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14473",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -73339,7 +73336,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14502",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14501",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -73498,7 +73495,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14517",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14516",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -73666,7 +73663,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14538",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14537",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -73825,7 +73822,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14568",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14567",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -73986,7 +73983,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14589",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14588",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -74156,7 +74153,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14637",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14636",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -74316,7 +74313,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14658",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14657",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -74476,7 +74473,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14681",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14680",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -74641,7 +74638,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14703",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14702",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -74802,7 +74799,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14730",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14729",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -74957,7 +74954,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14753",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14752",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -75109,7 +75106,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14767",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14766",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -75271,7 +75268,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14800",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14799",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -75454,7 +75451,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14815",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14814",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -75603,7 +75600,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14859",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14858",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -75763,7 +75760,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14880",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14879",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -75922,7 +75919,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14902",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14901",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -76080,7 +76077,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14922",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14921",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -76293,7 +76290,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14943",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:14942",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -76492,7 +76489,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15018",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15017",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -76651,7 +76648,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15079",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15078",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -76808,7 +76805,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15100",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15099",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -76972,7 +76969,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15115",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15114",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -77136,7 +77133,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15141",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15140",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -77292,7 +77289,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15167",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15166",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -77471,7 +77468,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15209",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15208",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -77623,7 +77620,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15239",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15238",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -77785,7 +77782,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15254",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15253",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -77950,7 +77947,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15278",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15277",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -78105,7 +78102,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15305",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15304",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -78268,7 +78265,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15320",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15319",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -78427,7 +78424,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15344",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15343",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -78589,7 +78586,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15366",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15365",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -78754,7 +78751,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15390",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15389",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -78910,7 +78907,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15417",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15416",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -79068,7 +79065,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15431",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15430",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -79235,7 +79232,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15446",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15445",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -79392,7 +79389,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15475",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15474",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -79552,7 +79549,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15490",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15489",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -79720,7 +79717,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15547",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15546",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -79883,7 +79880,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15567",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15566",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -80046,7 +80043,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15592",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15591",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -80203,7 +80200,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15617",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15616",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -80362,7 +80359,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15631",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15630",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -80519,7 +80516,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15652",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15651",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -80677,7 +80674,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15667",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15666",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -80853,7 +80850,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15772",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15771",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -80996,7 +80993,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15787",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15786",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -81163,7 +81160,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15829",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15828",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -81320,7 +81317,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15844",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15843",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -81485,7 +81482,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15859",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15858",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -81647,7 +81644,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15886",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15885",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -81814,7 +81811,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15924",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15923",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -81973,7 +81970,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15939",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15938",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -82138,7 +82135,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15960",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:15959",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -82309,7 +82306,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16017",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16016",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -82475,7 +82472,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16040",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16039",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -82631,7 +82628,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16067",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16066",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -82790,7 +82787,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16082",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16081",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -82948,7 +82945,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16102",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16101",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -83104,7 +83101,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16122",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16121",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -83261,7 +83258,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16136",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16135",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -83423,7 +83420,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16151",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16150",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -83601,7 +83598,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16184",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16183",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -83908,7 +83905,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16223",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16222",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -84064,7 +84061,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16237",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16236",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -84219,7 +84216,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16251",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16250",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -84374,7 +84371,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16265",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16264",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -84532,7 +84529,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16280",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16279",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -84688,7 +84685,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16294",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16293",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -84845,7 +84842,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16309",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16308",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -85000,7 +84997,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16324",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16323",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -85164,7 +85161,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16339",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16338",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -85322,7 +85319,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16365",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16364",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -85500,7 +85497,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16438",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16437",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -85667,7 +85664,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16452",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16451",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -86021,7 +86018,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16482",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16481",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -86199,7 +86196,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16698",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16697",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -86359,7 +86356,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16738",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16737",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -86537,7 +86534,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16698",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16697",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -86696,7 +86693,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16760",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16759",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -86849,7 +86846,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16781",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16780",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -87014,7 +87011,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16796",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16795",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -87173,7 +87170,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16823",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16822",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -87337,7 +87334,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16838",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16837",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -87494,7 +87491,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16864",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16863",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -87660,7 +87657,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16907",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16906",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -87817,7 +87814,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16922",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16921",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -87976,7 +87973,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16937",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16936",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -88131,7 +88128,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16957",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16956",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -88285,7 +88282,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16971",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16970",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -88610,7 +88607,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16985",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:16984",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -88768,7 +88765,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17173",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17172",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -88946,7 +88943,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17275",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17274",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -89288,7 +89285,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17290",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17289",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -89451,7 +89448,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17494",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17493",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -89619,7 +89616,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17519",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17518",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -89783,7 +89780,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17549",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17548",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -89947,7 +89944,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17575",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17574",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -90105,7 +90102,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17601",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17600",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -90261,7 +90258,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17616",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17615",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -90433,7 +90430,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17660",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17659",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -90591,7 +90588,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17684",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17683",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -90611,14 +90608,14 @@
 "version":"1.25.3"
 },
 "firefox-addons.wappalyzer":{
-"name":"wappalyzer-6.12.15",
+"name":"wappalyzer-6.12.16",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"wappalyzer",
 "system":"x86_64-linux",
-"version":"6.12.15"
+"version":"6.12.16"
 },
 "firefox-addons.watchmarker-for-youtube":{
 "drvPath":"/nix/store/90p7zwifrddkwdn9r2w698d261kd26rz-watchmarker-for-youtube-5.1.0.drv",
@@ -90767,7 +90764,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17726",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17725",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -90944,7 +90941,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17778",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17777",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -91112,7 +91109,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17807",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17806",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -91275,7 +91272,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17837",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17836",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -91436,7 +91433,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17862",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17861",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -91593,7 +91590,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17884",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17883",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -91752,7 +91749,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17899",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17898",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -92100,7 +92097,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17920",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:17919",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -92247,7 +92244,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18130",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18129",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -92406,7 +92403,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18144",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18143",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -92631,7 +92628,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18165",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18164",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -92792,7 +92789,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18252",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18251",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -92948,7 +92945,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18275",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18274",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -93115,7 +93112,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18292",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18291",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -93281,7 +93278,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18342",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18341",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -93454,7 +93451,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18357",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18356",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -93607,7 +93604,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18392",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18391",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -93770,7 +93767,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18407",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18406",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -93926,7 +93923,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18432",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18431",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -94082,7 +94079,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18447",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18446",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -94239,7 +94236,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18462",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18461",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -94397,7 +94394,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18477",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18476",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -94554,7 +94551,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18497",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18496",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -94717,7 +94714,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18512",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18511",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -94874,7 +94871,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18536",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18535",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -95031,7 +95028,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18556",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18555",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -95193,7 +95190,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18571",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18570",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -95364,7 +95361,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18619",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18618",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -95521,7 +95518,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18642",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18641",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -95667,7 +95664,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18660",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18659",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -95823,7 +95820,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18678",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18677",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -95989,7 +95986,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18720",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18719",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -96147,7 +96144,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18735",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18734",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -96303,7 +96300,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18754",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18753",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -96323,7 +96320,7 @@
 "version":"1.5.3"
 },
 "firefox-addons.youtube-subscription-groups":{
-"drvPath":"/nix/store/dmlmyjwfp6mixisqa4jw9778fkzklkv0-youtube-subscription-groups-18.12.27.drv",
+"drvPath":"/nix/store/x48s3pfzlar8z565v7yq5kwscib3d1ws-youtube-subscription-groups-18.12.29.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -96367,7 +96364,7 @@
 "https://*.youtube.com/*",
 "webRequest"
 ],
-"name":"youtube-subscription-groups-18.12.27",
+"name":"youtube-subscription-groups-18.12.29",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -96454,7 +96451,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18773",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18772",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -96464,14 +96461,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"youtube-subscription-groups-18.12.27",
+"name":"youtube-subscription-groups-18.12.29",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"youtube-subscription-groups",
 "system":"x86_64-linux",
-"version":"18.12.27"
+"version":"18.12.29"
 },
 "firefox-addons.youtube-suite-search-fixer":{
 "drvPath":"/nix/store/7rdrx3rzng4zcg449mjazkah9wrqv3gv-youtube-suite-search-fixer-10.1.3.drv",
@@ -96611,7 +96608,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18795",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18794",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -96771,7 +96768,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18813",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18812",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -96928,7 +96925,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18836",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18835",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -97089,7 +97086,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18851",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18850",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -97250,7 +97247,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18873",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18872",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -97404,7 +97401,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18896",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18895",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -97559,7 +97556,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18911",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18910",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -97716,7 +97713,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18926",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18925",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -97876,7 +97873,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18941",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18940",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -98038,7 +98035,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18962",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18961",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -98196,7 +98193,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18987",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:18986",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -98502,7 +98499,7 @@
 "aarch64-uefi",
 "x86_64-uefi"
 ],
-"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:19006",
+"position":"./pkgs/firefox-addons/generated-firefox-addons.nix:19005",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
