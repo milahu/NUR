@@ -320,9 +320,17 @@ impl<'a> Evaluator<'a> {
             .or_else(|| named.iter().find(|(n, _)| n == "args").map(|(_, v)| v))
             .ok_or_else(|| Error::at("Missing argument $args.".to_string(), pos))?;
         match v {
-            Value::List(l) if l.keywords.is_some() => {
-                Ok(Value::Map(Map::new(l.keywords.clone().unwrap_or_default())))
-            }
+            // A fresh map, not a share of the argument list's storage.
+            // `sass_eq` treats two maps with the same `Rc` as equal without
+            // walking their values, which is what makes a NaN map equal to
+            // itself. Two `meta.keywords` results are distinct maps: dart-sass
+            // 1.104.1 answers `false` for
+            // `meta.keywords($args) == meta.keywords($args)` when a keyword is
+            // `math.div(0, 0)` (measured 2026-12-20). Sharing the `Rc` made
+            // that comparison `true`.
+            Value::List(l) if l.keywords.is_some() => Ok(Value::Map(Map::new(
+                l.keywords.as_deref().cloned().unwrap_or_default(),
+            ))),
             other => Err(Error::at(
                 format!("$args: {} is not an argument list.", other.to_inspect_message()),
                 pos,
@@ -398,7 +406,7 @@ impl<'a> Evaluator<'a> {
             }
         }
         if css {
-            return Ok(Value::Function(SassFunction {
+            return Ok(Value::function(SassFunction {
                 name,
                 css: true,
                 module: None,
@@ -406,7 +414,7 @@ impl<'a> Evaluator<'a> {
             }));
         }
         match self.resolve_function_name(&name, pos)? {
-            Some(f) => Ok(Value::Function(f)),
+            Some(f) => Ok(Value::function(f)),
             None => Err(Error::at(
                 format!("Function not found: {}", crate::value::serialize_quoted(&name)),
                 pos,
@@ -582,7 +590,7 @@ impl<'a> Evaluator<'a> {
                 ));
             }
             if let Some(f) = module.function(name) {
-                return Ok(Value::Function(SassFunction {
+                return Ok(Value::function(SassFunction {
                     name: name.to_string(),
                     css: false,
                     module: None,
@@ -596,7 +604,7 @@ impl<'a> Evaluator<'a> {
             // `get-function("get")`).
             if let Some((owner, bare)) = resolve_forwarded_builtin(module, name) {
                 if let Some(owner) = crate::value::BuiltinModule::from_name(&owner) {
-                    return Ok(Value::Function(SassFunction {
+                    return Ok(Value::function(SassFunction {
                         name: bare,
                         css: false,
                         module: Some(owner),
@@ -616,7 +624,7 @@ impl<'a> Evaluator<'a> {
                 // module (`color.scale` is not the global `scale-color`, and
                 // dart neither prints nor compares them as the same function).
                 let module = crate::value::BuiltinModule::from_name(builtin);
-                return Ok(Value::Function(SassFunction {
+                return Ok(Value::function(SassFunction {
                     name: name.replace('_', "-"),
                     css: false,
                     module,
@@ -944,22 +952,15 @@ impl<'a> Evaluator<'a> {
     /// value (variables) or a first-class reference (functions/mixins).
     ///
     /// The order is observable — the result is a map, and a Sass map keeps
-    /// insertion order — and the two branches below order differently on
-    /// purpose:
+    /// insertion order — and it is dart's DECLARATION order in both branches
+    /// below. Sorting either is a bug that sass-spec does not catch: its
+    /// modules happen to declare their members alphabetically.
     ///
-    /// - a BUILT-IN module answers in dart's DECLARATION order, from the member
-    ///   table in `builtins`. `sass:math` ends with `div`, not `unit`, and
+    /// - a BUILT-IN module answers from the member table in `builtins`.
+    ///   `sass:math` ends with `div`, not `unit`, and
     ///   `sass:meta` begins `feature-exists, inspect, type-of` (#64).
-    /// - a USER module answers SORTED BY NAME, and dart uses declaration order
-    ///   there too, so this one still diverges (#209). It is not a choice so
-    ///   much as what the data allows: the member scopes are `HashMap`s, whose
-    ///   iteration order is randomized, so sorting is the only deterministic
-    ///   answer available until the order is recorded. The reason no test
-    ///   notices is that every spec module happens to declare its members
-    ///   alphabetically — a property of the corpus, not of the compiler.
-    ///
-    /// So do NOT unify these by sorting both: that would undo #64. Unifying
-    /// them the other way is #209.
+    /// - a USER module answers from the order recorded while it was evaluated
+    ///   (#209, see `member_order`).
     fn meta_module_members(
         &self,
         pos_args: &[Value],
@@ -1007,7 +1008,7 @@ impl<'a> Evaluator<'a> {
                             quoted: true,
                         });
                         let val = match kind {
-                            MemberKind::Function => Value::Function(SassFunction {
+                            MemberKind::Function => Value::function(SassFunction {
                                 name: name.to_string(),
                                 css: false,
                                 module: owner,
@@ -1038,36 +1039,30 @@ impl<'a> Evaluator<'a> {
                 return Ok(Value::Map(Map::new(entries)));
             }
         };
-        let mut names: Vec<String> = match kind {
-            MemberKind::Variable => module.vars.borrow().keys().cloned().collect(),
-            MemberKind::Function => module.functions.borrow().keys().cloned().collect(),
-            MemberKind::Mixin => module.mixins.borrow().keys().cloned().collect(),
-        };
-        names.retain(|n| !is_private_member(n));
-        names.sort();
+        let names = module.listed_members(kind);
         let entries: Vec<(Value, Value)> = names
-            .into_iter()
+            .iter()
             .map(|name| {
-                // Member names are canonicalized to the dashed form for the map
-                // key (dart-sass: `$e_f` is keyed `"e-f"`); the value keeps the
-                // variable's own value verbatim.
+                // Listed in the canonical dashed form (dart-sass: `$e_f` is
+                // keyed `"e-f"`), which the lookups below accept for any
+                // spelling.
                 let key = Value::Str(SassStr {
-                    text: name.replace('_', "-").into(),
+                    text: name.clone(),
                     quoted: true,
                 });
                 let val = match kind {
-                    MemberKind::Variable => module.var(&name).unwrap_or(Value::Null),
-                    MemberKind::Function => Value::Function(SassFunction {
-                        name: name.clone(),
+                    MemberKind::Variable => module.var(name).unwrap_or(Value::Null),
+                    MemberKind::Function => Value::function(SassFunction {
+                        name: name.to_string(),
                         css: false,
                         module: None,
                         user: module
-                            .function(&name)
+                            .function(name)
                             .map(|f| Rc::clone(&f) as Rc<dyn std::any::Any>),
                     }),
                     MemberKind::Mixin => Value::Mixin(Box::new(SassMixin {
-                        name: name.clone(),
-                        user: module.mixin(&name).map(|m| m as Rc<dyn std::any::Any>),
+                        name: name.to_string(),
+                        user: module.mixin(name).map(|m| m as Rc<dyn std::any::Any>),
                     })),
                 };
                 (key, val)

@@ -14,7 +14,6 @@ design work or affect compiled output are tracked as issues
 ([#63](https://github.com/momiji-rs/sasso/issues/63),
 [#66](https://github.com/momiji-rs/sasso/issues/66),
 [#148](https://github.com/momiji-rs/sasso/issues/148),
-[#209](https://github.com/momiji-rs/sasso/issues/209),
 [#215](https://github.com/momiji-rs/sasso/issues/215),
 [#220](https://github.com/momiji-rs/sasso/issues/220),
 [#224](https://github.com/momiji-rs/sasso/issues/224),
@@ -236,17 +235,7 @@ for one, where the equivalent map check recurses. Eight shapes emit a meaningles
 property value — or, through an interpolated property name, a meaningless
 property. Measured 2026-09-29.
 
-### 1.8 Extra source-map segments on empty lines in expanded USWDS
-
-Compile the pinned USWDS entry (`@forward "uswds";`, commit `95717ff`) with
-`--style=expanded --embed-source-map --embed-sources` and its packages load
-path. The CSS matches Dart Sass 1.104.1 byte for byte. All 22,776 of Dart's
-mapping segments agree at their generated coordinates. Sasso emits another 41
-segments at column zero of empty generated lines. The compressed source map
-matches byte for byte. Measured on 2026-12-10.
-[Framework entry and load path](../bench/real-world/projects.json)
-
-### 1.9 Variable views across forwards and legacy imports
+### 1.8 Variable views across forwards and legacy imports
 
 Measured on 2026-12-11 with the Dart Sass 1.104.1 CLI in expanded and compressed mode, with and without an external source map.
 
@@ -258,7 +247,7 @@ Measured on 2026-12-11 with the Dart Sass 1.104.1 CLI in expanded and compressed
 | Declare a variable before the first legacy import of a same-named forward, then emit its value | The CSS and source map use the forwarded definition | The CSS uses the forwarded definition and the map points to the earlier local declaration |
 | Configure a module's starred variable with a non-null value using `@use … with` or `@forward … with` | Maps the value to the configuring expression | Emits the configured CSS with the value's mapping segment omitted |
 
-### 1.10 Indentation in preserved comments in compressed CSS
+### 1.9 Indentation in preserved comments in compressed CSS
 
 On the pinned Bootstrap entry (`d35950e`), sasso 0.22.3 keeps two extra spaces
 on each of four lines of the license comment. On Nextcloud (`4d3b85a`), it
@@ -266,6 +255,19 @@ keeps one extra space on three lines in each of three license comments.
 Everything after aligning those comment bytes matches the Dart Sass 1.104.1
 CLI. Expanded CSS matches on both entries. Measured on 2026-12-11.
 [Framework entries and CSS hashes](../bench/releases/0.22.3/frameworks.md)
+
+### 1.10 Line breaks in at-rules, custom properties and preserved comments
+
+Measured on 2026-12-24 with Dart Sass 1.104.1 and the sasso CLI using
+`--embed-source-map`. Inputs use `\n` for a newline. Each case also differed
+on master (`0a3e8d2`) before the USWDS fix.
+
+| Style and input | Dart Sass | sasso |
+|---|---|---|
+| Compressed `@foo a\nb;` | Emits `@foo a\nb` with mappings `AAAA;AAAA` | Same CSS with mappings `AAAA` |
+| Expanded `@foo a\n\nb;` | Collapses the two line breaks to one | Keeps both line breaks |
+| Expanded `.x {\n  --v:\n    1px\n \n    2px;\n}` | Leaves an empty line between the values | Joins the space to the indentation before `2px` |
+| Compressed `/*!a\n \n*/` | Removes the space and emits mappings `AAAA;;AAAA` | Keeps the space and emits mappings `AAAA;AAAA;AAAA` |
 
 ## 2. Values and built-in semantics
 
@@ -424,26 +426,20 @@ dart-sass 1.104.1:        sasso:
 
 With LF endings the same file matches exactly.
 
-## 4. Module member enumeration ([#209](https://github.com/momiji-rs/sasso/issues/209))
+## 4. Module member enumeration
 
-The BUILT-IN half is fixed (#64, #202): all seven modules enumerate, in dart's
-declaration order, and the counts agree — 116 functions, 2 mixins, 7 variables,
-re-measured 2026-09-29.
-
-A USER module still diverges. `meta.module-*` returns a map, a Sass map keeps
-insertion order, and dart returns members as DECLARED while sasso sorts them by
-name. For a module declaring `zzz, alpha, mid`:
+The members a module declares, and those it forwards from user modules, are
+listed in dart's order (#64 and #202 for the built-in modules, #209 for user
+modules). What is still missing is a built-in module's members reached through a
+user module's `@forward`. They resolve when used, but `meta.module-*` does not
+list them. With `_other.scss` holding `@forward "sass:math" show $pi, div; $z: 9;`:
 
 | input | dart-sass 1.104.1 | sasso |
 |---|---|---|
-| `map.keys(meta.module-functions("other"))` | `"zzz", "alpha", "mid"` | `"alpha", "mid", "zzz"` |
+| `map.keys(meta.module-variables("other"))` | `"pi", "z"` | `"z"` |
+| `map.keys(meta.module-functions("other"))` | `"div"` | none |
 
-All three kinds, every member present in both — only the order differs. Sorting
-is not an arbitrary choice there: the member scopes are `HashMap`s, so
-declaration order is unrecoverable and sorting was the only deterministic answer
-available. The `@forward` half is measured on #209: forwarded members come
-first, in `@forward` order, and `show` uses the CLAUSE's order where `hide`
-keeps the source's. Measured 2026-09-28.
+Measured 2026-12-24.
 
 dart's eager `Two forwarded modules both define a function named length.` check
 needs the same table and is

@@ -11,6 +11,42 @@ Conformance is tracked separately as a ratchet against the official
 
 ## [Unreleased]
 
+## [0.23.4] - 2026-12-24
+
+### Changed
+
+- Repeated calls to `meta.module-variables`, `meta.module-functions` and
+  `meta.module-mixins` reuse the ordered public names of a user module.
+  Each call still reads current values (#345).
+- `Value` shrinks from 64 to 40 bytes on 64-bit targets. Rare large variants
+  (`Color`, slash-division, `calc()`, first-class functions) sit behind
+  pointers, and an argument list's keyword map is shared through `Rc`, so every list
+  element, map entry, argument and variable binding is 24 bytes smaller.
+  Measured 2026-12-20 on x86-64 Linux against master: Bulma peak RSS
+  109.16 → 88.94 MiB and 183.1 → 166.9 ms/compile; a 4,194,304-element
+  `list.join` doubling 517.0 → 324.9 MiB and 255.8 → 194.3 ms/compile.
+  A 32-byte layout that also thins `Number`'s unit handle was measured and
+  not taken: it saved more RSS but slowed that same `join` case
+  (194.3 → 205.0 ms) and put an extra pointer chase on every unit read.
+
+### Fixed
+
+- Source maps give a blank line inside a line-spanning construct, such as the
+  empty line of a multi-line comment, no mapping, as Dart Sass 1.104.1 does.
+  sasso mapped it to the construct's start. This removes the 41 extra
+  segments on empty lines in expanded USWDS (formerly divergence 1.8).
+- `meta.module-variables()`, `meta.module-functions()` and
+  `meta.module-mixins()` list a user module's members in the order dart-sass
+  does, by declaration and with forwarded members first, instead of sorted by
+  name. A stylesheet that loops over a module to emit custom properties now
+  emits them in the same order as dart-sass (`#209`).
+- Unassigned `!global` variables from functions, mixins and content blocks
+  become `null` when their stylesheet finishes. At module level, a later
+  assignment keeps the variable's position in `meta.module-variables()`.
+  Inside a rule, an imported stylesheet can create a local binding even
+  when an outer variable is `null`. If a mixin saved from that import later
+  creates module variables, the live map lists them in assignment order.
+
 ## [0.23.3] - 2026-12-17
 
 ### Fixed
@@ -4614,7 +4650,8 @@ real-world SCSS byte-identically to dart-sass.
 - Distribution: CLI binary (prebuilt via cargo-dist), library crate, and a
   zero-dependency WebAssembly build published to npm as `@momiji-rs/sasso`.
 
-[Unreleased]: https://github.com/momiji-rs/sasso/compare/v0.23.3...HEAD
+[Unreleased]: https://github.com/momiji-rs/sasso/compare/v0.23.4...HEAD
+[0.23.4]: https://github.com/momiji-rs/sasso/compare/v0.23.3...v0.23.4
 [0.23.3]: https://github.com/momiji-rs/sasso/compare/v0.23.2...v0.23.3
 [0.23.2]: https://github.com/momiji-rs/sasso/compare/v0.23.1...v0.23.2
 [0.23.1]: https://github.com/momiji-rs/sasso/compare/v0.23.0...v0.23.1
