@@ -179,16 +179,16 @@
   };
   pilinara = {
     pname = "pilinara";
-    version = "2.2.1";
+    version = "2.2.2";
     src = fetchFromGitHub {
       owner = "Starfallan";
       repo = "PiliNara";
-      rev = "2.2.1";
+      rev = "2.2.2";
       fetchSubmodules = false;
-      sha256 = "sha256-Q75aAUHrYOBkMd3E1wVy83n+gOeATdSbVU19uVTDGgU=";
+      sha256 = "sha256-jfSYloXRav3IkS8CunAMvRHkdzXSMF2yTVscPkD+WiY=";
     };
     extract = {
-      "pubspec.lock" = ./. + "/sha256-Q75aAUHrYOBkMd3E1wVy83n+gOeATdSbVU19uVTDGgU=/pubspec.lock";
+      "pubspec.lock" = ./. + "/sha256-jfSYloXRav3IkS8CunAMvRHkdzXSMF2yTVscPkD+WiY=/pubspec.lock";
     };
   };
   piliplus = {
@@ -250,21 +250,21 @@
   };
   reboot-to-windows = {
     pname = "reboot-to-windows";
-    version = "00fb72d723a2275af643164fd4ed8d836d2ba80e";
+    version = "727b0d46fe57e6faf79d0347bceafacaa12fbb19";
     src = fetchFromGitHub {
       owner = "ccicnce113424";
       repo = "reboot-to-windows";
-      rev = "00fb72d723a2275af643164fd4ed8d836d2ba80e";
+      rev = "727b0d46fe57e6faf79d0347bceafacaa12fbb19";
       fetchSubmodules = false;
-      sha256 = "sha256-ke9m17E9QYq/q4841CaQi0Lm91zKN7yR1As67enzq38=";
+      sha256 = "sha256-10rI2S7egYuuUyFV5fSp5YEDu4abAh7m7g1aFXGBMd0=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-ke9m17E9QYq_q4841CaQi0Lm91zKN7yR1As67enzq38=/Cargo.lock";
+      lockFile = ./. + "/sha256-10rI2S7egYuuUyFV5fSp5YEDu4abAh7m7g1aFXGBMd0=/Cargo.lock";
       outputHashes = {
         
       };
     };
-    date = "2026-12-23";
+    date = "2026-12-24";
   };
   splayer-kde-bar-lyc = {
     pname = "splayer-kde-bar-lyc";
@@ -282,21 +282,21 @@
   };
   splayer-next-dev = {
     pname = "splayer-next-dev";
-    version = "24cc5445923e644fdce1631d03490ae219713abb";
+    version = "d2489f4a5feef31c6b3f2789b45827b173b3e2e2";
     src = fetchFromGitHub {
       owner = "SPlayer-Dev";
       repo = "SPlayer-Next";
-      rev = "24cc5445923e644fdce1631d03490ae219713abb";
+      rev = "d2489f4a5feef31c6b3f2789b45827b173b3e2e2";
       fetchSubmodules = false;
-      sha256 = "sha256-ycl/AAgbonaSFHiTw24hmNwyRYPh8eTRWgRwyYRidHM=";
+      sha256 = "sha256-AEZYtogJ3CspamKp5cFwXMkt1JciZL7dlTGoF3Cz1bI=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-ycl_AAgbonaSFHiTw24hmNwyRYPh8eTRWgRwyYRidHM=/Cargo.lock";
+      lockFile = ./. + "/sha256-AEZYtogJ3CspamKp5cFwXMkt1JciZL7dlTGoF3Cz1bI=/Cargo.lock";
       outputHashes = {
         "ffmpeg_audio-0.4.0" = "sha256-sUDVvR61i+ZKfB3TlifQfiWYJ9F9rzCHP++p7ZkvYhc=";
       };
     };
-    date = "2026-12-20";
+    date = "2026-12-25";
   };
   svt-av1-essential = {
     pname = "svt-av1-essential";
