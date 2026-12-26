@@ -1,19 +1,19 @@
 {
 "name":"eh5",
-"fetch_time":1.148,
-"eval_time":0.561,
+"fetch_time":0.559,
+"eval_time":0.553,
 "source":{
 "url":"https://github.com/EHfive/flakes",
-"rev":"ddc444d82754a9989030606b65fec7670ae7b2ce",
-"sha256":"02r0l8igdk6ys81jahvqil8l80r8pl3imza6jjdydazvjccbl7li",
+"rev":"a0c63d2f09522a895e61f2c7c83dfec7cc5a1332",
+"sha256":"14wbpzzavx9am6bb27d8776y09gvx326i6i0ch863vb1j4r5nkf6",
 "date":null
 },
-"source_storepath":"/nix/store/cp8lnpwzig7gdp8h87h03nzc4gg220km-source",
-"nixpkgs_storepath":"/nix/store/7n0b3f9vrs5f2bacyn6rmr4gxzrp08fc-source",
-"nur_combined_rev":"bdab0e4183ab690a240624f56e6e392717cdeae9",
+"source_storepath":"/nix/store/8xk574si75n6809dpsfnk915njv9yp01-source",
+"nixpkgs_storepath":"/nix/store/ag0zj82rk55l3r28zvx98dyx9lnzrza2-source",
+"nur_combined_rev":"b98e73f1e663d1b67fd3c6a33db844e9fe7d86a5",
 "packages":{
 "dae-unstable":{
-"drvPath":"/nix/store/zvz2qv31ds6w9x53zcvw20sn1qi0zfax-dae-2.0.0-unstable-2026-08-26.drv",
+"drvPath":"/nix/store/vrsvb21cqndzmvbwi3hyxb0nmkxrqk47-dae-2.0.0-unstable-2026-08-26.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -112,7 +112,7 @@
 "version":"2.0.0-unstable-2026-08-26"
 },
 "einat":{
-"drvPath":"/nix/store/pngcpi3r32jd4ga2hx255gm14ds130ij-einat-0.2.0.drv",
+"drvPath":"/nix/store/qryhx1b8d090m4c882pgs6r1h0k0rn67-einat-0.2.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -216,7 +216,7 @@
 "version":"0.2.0"
 },
 "fake-hwclock":{
-"drvPath":"/nix/store/n5bmkgxri74jbv4bj27q2n7y7xgczzjs-fake-hwclock.drv",
+"drvPath":"/nix/store/f7vww7541505w08lbgb0db5ipw13hhkj-fake-hwclock.drv",
 "meta":{
 "description":"Fake hardware clock",
 "license":{
@@ -250,7 +250,7 @@
 "version":"2.4.7"
 },
 "ipv6toolkit":{
-"drvPath":"/nix/store/s5lnphkkd6agvg6dl5lxjcprnhd1rndb-ipv6toolkit-2.2.drv",
+"drvPath":"/nix/store/b26fbacil6cz31sq69vbz9xqq9vl8aq8-ipv6toolkit-2.2.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -324,7 +324,7 @@
 "version":"2.2"
 },
 "kcptun":{
-"drvPath":"/nix/store/pk7k4l3w9s0mm2ywnl4m962iczh65s31-kcptun-unstable-2025-02-25.drv",
+"drvPath":"/nix/store/qmrl9p6z4nvir9pz75i29a2w5c44dlfm-kcptun-unstable-2025-02-25.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -428,7 +428,7 @@
 "version":"2025-02-25"
 },
 "mosdns":{
-"drvPath":"/nix/store/h9ism9bhiqf8px08yzqqls3gm79nwiac-mosdns-5.3.4.drv",
+"drvPath":"/nix/store/0133glc1qpicfdh7m576rj200lb7glh4-mosdns-5.3.4.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -532,7 +532,7 @@
 "version":"5.3.4"
 },
 "rtl8152-led-ctrl":{
-"drvPath":"/nix/store/2cfmh3prazapca9njp6fr44smb66s120-rtl8152-led-ctrl-0.1.1.drv",
+"drvPath":"/nix/store/zy5zblzjbxhn5kgpkdrkhhak57mjvyv4-rtl8152-led-ctrl-0.1.1.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -624,7 +624,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./packages/rtl8152-led-ctrl/default.nix:30",
 "problems":{
@@ -656,7 +657,7 @@
 "version":"2026.10"
 },
 "udpspeeder":{
-"drvPath":"/nix/store/avl2nf65mglkdkkbz3lsqqwskxya1jiw-udpspeeder-unstable-2023-07-22.drv",
+"drvPath":"/nix/store/24zv5k85kbzdd2pvxzzc8l4qmahinblx-udpspeeder-unstable-2023-07-22.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -731,7 +732,7 @@
 "version":"2023-07-22"
 },
 "usque-unstable":{
-"drvPath":"/nix/store/0b39ck6h9mw9ywfgbnrnqm9nkg8v5jcx-usque-5.0.0.drv",
+"drvPath":"/nix/store/fr8r1alvrqxpvi0qa5qpjmx4vy83nhkp-usque-5.0.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -797,7 +798,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/cp8lnpwzig7gdp8h87h03nzc4gg220km-source/packages/usque-unstable/default.nix",
+"file":"/nix/store/8xk574si75n6809dpsfnk915njv9yp01-source/packages/usque-unstable/default.nix",
 "line":60
 },
 "name":"usque-5.0.0",
@@ -867,7 +868,7 @@
 "version":"5.0.0"
 },
 "vlmcsd":{
-"drvPath":"/nix/store/9fgpbyi0snvh7c9713fnivlyqwzxgd2y-vlmcsd-1113.drv",
+"drvPath":"/nix/store/zmpp2fy3p2xfi0iisiyp8nsl49rdymn9-vlmcsd-1113.drv",
 "meta":{
 "available":true,
 "broken":false,

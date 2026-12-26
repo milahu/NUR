@@ -1,19 +1,19 @@
 {
 "name":"hhr2020",
-"fetch_time":0.513,
-"eval_time":2.237,
+"fetch_time":0.493,
+"eval_time":1.871,
 "source":{
 "url":"https://github.com/hhr2020/nur-packages",
-"rev":"10b4e5021c4e99d7a9fbb19e3103c09e6c72efc3",
-"sha256":"1jb03f104180rbccp3k2wmsyr8bvmmqg55lbwd6qv242gay313gr",
+"rev":"7c9912670fab66155443be5798b8246c640b9a85",
+"sha256":"05lvvjw12yjwlf89a1fw8n618vjicrp432zmy32vvwnq6r9qx75i",
 "date":null
 },
-"source_storepath":"/nix/store/j8bhnqmvk5ngg1dla51h8hilbyaav6b2-source",
-"nixpkgs_storepath":"/nix/store/zny2ijhx8l2d7b514li42rahj2l1qrv6-source",
-"nur_combined_rev":"da3e25df8d304ce85e1c06d7273d459f050b90aa",
+"source_storepath":"/nix/store/fq6cl5ka9kzcl6qpj2gk7pjcms72wbgb-source",
+"nixpkgs_storepath":"/nix/store/ag0zj82rk55l3r28zvx98dyx9lnzrza2-source",
+"nur_combined_rev":"613d60bc65970961ad3295ec388e67f6c5702474",
 "packages":{
 "celechron":{
-"drvPath":"/nix/store/n891kwd4p128br6q416j758rxici64dk-celechron-1.3.1.drv",
+"drvPath":"/nix/store/sab4b1mx9f5gr45ssndnbxrpspvhvl51-celechron-1.3.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -69,7 +69,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/j8bhnqmvk5ngg1dla51h8hilbyaav6b2-source/pkgs/celechron/default.nix",
+"file":"/nix/store/fq6cl5ka9kzcl6qpj2gk7pjcms72wbgb-source/pkgs/celechron/default.nix",
 "line":109
 },
 "name":"celechron-1.3.1",
@@ -159,6 +159,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -181,7 +182,7 @@
 "version":"1.3.1"
 },
 "ez4connect":{
-"drvPath":"/nix/store/50iv1hyp2x686zlrgmh0qgln5j9hgzp4-ez4connect-1.9.1.drv",
+"drvPath":"/nix/store/97wimkcig32906z2ci70l8hvkg8c7bn0-ez4connect-1.9.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -237,7 +238,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/j8bhnqmvk5ngg1dla51h8hilbyaav6b2-source/pkgs/ez4connect/default.nix",
+"file":"/nix/store/fq6cl5ka9kzcl6qpj2gk7pjcms72wbgb-source/pkgs/ez4connect/default.nix",
 "line":51
 },
 "name":"ez4connect-1.9.1",
@@ -327,6 +328,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -347,7 +349,7 @@
 "version":"1.9.1"
 },
 "fiz":{
-"drvPath":"/nix/store/j8hlbih1x05lgwpj54g46bgdzxj64m5w-fiz-0.3.9.drv",
+"drvPath":"/nix/store/p642zashk8933qizlbnqwrx9ir1kpidd-fiz-0.3.9.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -415,7 +417,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/j8bhnqmvk5ngg1dla51h8hilbyaav6b2-source/pkgs/fiz/default.nix",
+"file":"/nix/store/fq6cl5ka9kzcl6qpj2gk7pjcms72wbgb-source/pkgs/fiz/default.nix",
 "line":75
 },
 "name":"fiz-0.3.9",
@@ -467,7 +469,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/fiz/default.nix:73",
 "problems":{},
@@ -484,7 +487,7 @@
 "version":"0.3.9"
 },
 "loko":{
-"drvPath":"/nix/store/fbqn650yaivilx8p6y6nqpvg2hviv0c1-loko-0.13.1.drv",
+"drvPath":"/nix/store/1y1hq9v04mcdadhdlvz36d8wkm7h8cnb-loko-0.13.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -540,7 +543,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/j8bhnqmvk5ngg1dla51h8hilbyaav6b2-source/pkgs/loko/default.nix",
+"file":"/nix/store/fq6cl5ka9kzcl6qpj2gk7pjcms72wbgb-source/pkgs/loko/default.nix",
 "line":72
 },
 "name":"loko-0.13.1",
@@ -630,6 +633,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -650,7 +654,7 @@
 "version":"0.13.1"
 },
 "nattypetester":{
-"drvPath":"/nix/store/dr5r08r1kz4jjlzxvzrdl6v4wvpjnmrl-nattypetester-10.0.10.drv",
+"drvPath":"/nix/store/5lf0nvn69lsj58s33y561xa44vbbaz3b-nattypetester-10.0.10.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -707,7 +711,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/j8bhnqmvk5ngg1dla51h8hilbyaav6b2-source/pkgs/nattypetester/default.nix",
+"file":"/nix/store/fq6cl5ka9kzcl6qpj2gk7pjcms72wbgb-source/pkgs/nattypetester/default.nix",
 "line":116
 },
 "name":"nattypetester-10.0.10",
@@ -740,7 +744,7 @@
 "version":"10.0.10"
 },
 "q5go":{
-"drvPath":"/nix/store/h4cbswi8p6hbwgrd2xzwfdl0zgyqwi5z-q5go-2.1.3-unstable-2023-05-01.drv",
+"drvPath":"/nix/store/k9awslnczq7k3sw92v6syqpqry28zl6h-q5go-2.1.3-unstable-2023-05-01.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -823,7 +827,7 @@
 "version":"1.0.0"
 },
 "qbittorrent-dual-boot-py":{
-"drvPath":"/nix/store/kh5p1q7npn0wn48kjv3awanxn54xnvyi-qbittorrent-dual-boot-py-0.1.3.drv",
+"drvPath":"/nix/store/i1ky3r8aga00ydwjicsaln8i7v7imv8a-qbittorrent-dual-boot-py-0.1.4.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -886,6 +890,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -924,10 +929,10 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/j8bhnqmvk5ngg1dla51h8hilbyaav6b2-source/pkgs/qbittorrent-dual-boot-py/default.nix",
+"file":"/nix/store/fq6cl5ka9kzcl6qpj2gk7pjcms72wbgb-source/pkgs/qbittorrent-dual-boot-py/default.nix",
 "line":39
 },
-"name":"qbittorrent-dual-boot-py-0.1.3",
+"name":"qbittorrent-dual-boot-py-0.1.4",
 "nonTeamMaintainers":[
 {
 "github":"HHR2020",
@@ -965,6 +970,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "i686-freebsd",
@@ -976,7 +982,7 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"qbittorrent-dual-boot-py-0.1.3",
+"name":"qbittorrent-dual-boot-py-0.1.4",
 "outputName":"out",
 "outputs":{
 "dist":null,
@@ -984,10 +990,10 @@
 },
 "pname":"qbittorrent-dual-boot-py",
 "system":"x86_64-linux",
-"version":"0.1.3"
+"version":"0.1.4"
 },
 "soar":{
-"drvPath":"/nix/store/8ly73s31n4wwvx4wqfjjbrjx2dabjf7h-soar-0.14.2.drv",
+"drvPath":"/nix/store/vz96d5waz8kbhqym7zrgb9f9hj8fgczc-soar-0.14.2.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -1055,7 +1061,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/j8bhnqmvk5ngg1dla51h8hilbyaav6b2-source/pkgs/soar/default.nix",
+"file":"/nix/store/fq6cl5ka9kzcl6qpj2gk7pjcms72wbgb-source/pkgs/soar/default.nix",
 "line":42
 },
 "name":"soar-0.14.2",
@@ -1105,7 +1111,7 @@
 "version":"0.14.2"
 },
 "zju-connect":{
-"drvPath":"/nix/store/0sd67c3d3j1ad7h2nx57b6xnhw7m0q8v-zju-connect-1.3.1.drv",
+"drvPath":"/nix/store/8xwyywwiwjadppp1chk1zywrnvjd9m4d-zju-connect-1.3.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1161,7 +1167,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/j8bhnqmvk5ngg1dla51h8hilbyaav6b2-source/pkgs/zju-connect/default.nix",
+"file":"/nix/store/fq6cl5ka9kzcl6qpj2gk7pjcms72wbgb-source/pkgs/zju-connect/default.nix",
 "line":27
 },
 "name":"zju-connect-1.3.1",
@@ -1222,7 +1228,7 @@
 "version":"1.3.1"
 },
 "zju-learning-assistant":{
-"drvPath":"/nix/store/mzw9xzi2qxc3r68724cr64997nq2jp51-zju-learning-assistant-1.0.1.drv",
+"drvPath":"/nix/store/2s7nc494z2z68pzm72kyxdxbp6lm5fym-zju-learning-assistant-1.0.1.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -1290,7 +1296,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/j8bhnqmvk5ngg1dla51h8hilbyaav6b2-source/pkgs/zju-learning-assistant/default.nix",
+"file":"/nix/store/fq6cl5ka9kzcl6qpj2gk7pjcms72wbgb-source/pkgs/zju-learning-assistant/default.nix",
 "line":79
 },
 "name":"zju-learning-assistant-1.0.1",
@@ -1342,7 +1348,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/zju-learning-assistant/default.nix:77",
 "problems":{},

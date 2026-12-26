@@ -1,19 +1,19 @@
 {
 "name":"linyinfeng",
-"fetch_time":0.481,
-"eval_time":5.105,
+"fetch_time":0.546,
+"eval_time":5.44,
 "source":{
 "url":"https://github.com/linyinfeng/nur-packages",
-"rev":"cb95652086d7920b762e86bf74e5fa0679775fef",
-"sha256":"12jdr896smhcc3h2h12r8397dzs6plfra3mhhwhjwqks84xys1j3",
+"rev":"e03bd9ef4df96c9fb2a14e32f8ed882faee9948d",
+"sha256":"0bpqlhdbjmhblsh8iynsimfx0pqcnbaqibmb12zmms29qbihkp7w",
 "date":null
 },
-"source_storepath":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source",
-"nixpkgs_storepath":"/nix/store/7n0b3f9vrs5f2bacyn6rmr4gxzrp08fc-source",
-"nur_combined_rev":"ad0d4c0e16f5d9b3a10570dc1603579e2595b85e",
+"source_storepath":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source",
+"nixpkgs_storepath":"/nix/store/ag0zj82rk55l3r28zvx98dyx9lnzrza2-source",
+"nur_combined_rev":"2679776a45755d6af8e7c3a7c950e2d610af586a",
 "packages":{
 "activate-dpt":{
-"drvPath":"/nix/store/lxp4lxqjmgdvfjgci7aq0z9mk2kcifkz-activate-dpt-0.1.drv",
+"drvPath":"/nix/store/gvyv4klsjx52vrf9h8i66x90p7292fnw-activate-dpt-0.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -68,7 +68,7 @@
 ],
 "maintainersPosition":{
 "column":7,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/activate-dpt/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/activate-dpt/default.nix",
 "line":28
 },
 "name":"activate-dpt-0.1",
@@ -98,7 +98,7 @@
 "version":"0.1"
 },
 "aws-s3-reverse-proxy":{
-"drvPath":"/nix/store/rp73jg9p4km0j92s80ks8y50qc28sw52-aws-s3-reverse-proxy-1.1.1-patched.4.drv",
+"drvPath":"/nix/store/9gmrxcsmpac55rlgci5nzfnz29nmwhh2-aws-s3-reverse-proxy-1.1.1-patched.4.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -154,7 +154,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/aws-s3-reverse-proxy/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/aws-s3-reverse-proxy/default.nix",
 "line":29
 },
 "name":"aws-s3-reverse-proxy-1.1.1-patched.4",
@@ -216,7 +216,7 @@
 "version":"1.1.1-patched.4"
 },
 "aws-sigv4-proxy":{
-"drvPath":"/nix/store/q0p5yk3q2viyw58q7k7cwzl6qrngkw5d-aws-sigv4-proxy-v1.14.drv",
+"drvPath":"/nix/store/56s6rdphdqavwn9gy905510qcifx7lpx-aws-sigv4-proxy-v1.14.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -272,7 +272,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/aws-sigv4-proxy/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/aws-sigv4-proxy/default.nix",
 "line":19
 },
 "name":"aws-sigv4-proxy-v1.14",
@@ -334,7 +334,7 @@
 "version":""
 },
 "baibot":{
-"drvPath":"/nix/store/xvawly909zgz9dlh3as74gc9mcrii47f-baibot-v2026.12.21.0.drv",
+"drvPath":"/nix/store/pjjjk4l8l45a1vxs2hrd5lsazq57xj26-baibot-v2026.12.21.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -401,7 +401,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/baibot/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/baibot/default.nix",
 "line":33
 },
 "name":"baibot-v2026.12.21.0",
@@ -454,7 +454,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/baibot/default.nix:31",
 "problems":{},
@@ -471,7 +472,7 @@
 "version":""
 },
 "canokey-udev-rules":{
-"drvPath":"/nix/store/px7j0rkdn57k9kwz9g5xypn4wbja25ff-canokey-udev-rules-0.1.drv",
+"drvPath":"/nix/store/x7jh8pvlqfrw8z8dk9hjcx8k9s743wja-canokey-udev-rules-0.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -517,7 +518,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/canokey-udev-rules/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/canokey-udev-rules/default.nix",
 "line":17
 },
 "name":"canokey-udev-rules-0.1",
@@ -547,7 +548,7 @@
 "version":"0.1"
 },
 "cf-terraforming":{
-"drvPath":"/nix/store/dih53qcbgw05p0j728x2gq4q0p2ga12j-cf-terraforming-0.31.0.drv",
+"drvPath":"/nix/store/n13i7g0wqrw5kxs537a0nmyms0zg8kf1-cf-terraforming-0.31.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -603,7 +604,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/cf-terraforming/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/cf-terraforming/default.nix",
 "line":43
 },
 "name":"cf-terraforming-0.31.0",
@@ -665,7 +666,7 @@
 "version":"0.31.0"
 },
 "codestable":{
-"drvPath":"/nix/store/qdq8s3vn3r4w9n7rcflfppid5shryidm-codestable-19c796de5990973a9e5d44aa9536d90513e37b5c.drv",
+"drvPath":"/nix/store/w8md495izz89b5iwd5r5rpi59ph2vwwf-codestable-19c796de5990973a9e5d44aa9536d90513e37b5c.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -720,7 +721,7 @@
 "version":"19c796de5990973a9e5d44aa9536d90513e37b5c"
 },
 "devPackages.nvfetcher-self":{
-"drvPath":"/nix/store/9xmfbgv6m11c7rykhbs1naxb9afd8x6l-nvfetcher-self-0.1.0.0.drv",
+"drvPath":"/nix/store/3ziiscqw2sknjrjs8k3hz0r1id1mp68d-nvfetcher-self-0.1.0.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -764,7 +765,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/dev-packages/nvfetcher-self/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/dev-packages/nvfetcher-self/default.nix",
 "line":25
 },
 "name":"nvfetcher-self-0.1.0.0",
@@ -798,7 +799,7 @@
 "version":"0.1.0.0"
 },
 "devPackages.update":{
-"drvPath":"/nix/store/fdf6rp2r23wdw96gg2sxn0g3ng53bpha-update.drv",
+"drvPath":"/nix/store/6l0j8ziaxgvilw7z4vzb734py4zrck2z-update.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -841,7 +842,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/dev-packages/update/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/dev-packages/update/default.nix",
 "line":99
 },
 "name":"update",
@@ -874,7 +875,7 @@
 "version":""
 },
 "dot-tar":{
-"drvPath":"/nix/store/5kjfkqf18ycdp4ng4mi76w1s5d5w9x11-dot-tar-b5f1f3f37abd9f65dd75cc5e74d32e6356090534.drv",
+"drvPath":"/nix/store/q4xxx18w8a2flbgz41xrlsf3mn07x4nf-dot-tar-b5f1f3f37abd9f65dd75cc5e74d32e6356090534.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -941,7 +942,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/dot-tar/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/dot-tar/default.nix",
 "line":24
 },
 "name":"dot-tar-b5f1f3f37abd9f65dd75cc5e74d32e6356090534",
@@ -994,7 +995,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/dot-tar/default.nix:22",
 "problems":{},
@@ -1022,7 +1024,7 @@
 "version":""
 },
 "easylpac":{
-"drvPath":"/nix/store/31wq4q3k6dximmjc2c729z9ayicxllsa-easylpac-0.9.4.drv",
+"drvPath":"/nix/store/v5dvk4plwwyk6c3h040mmkd71qnxxv9f-easylpac-0.9.4.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1079,7 +1081,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/easylpac/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/easylpac/default.nix",
 "line":82
 },
 "name":"easylpac-0.9.4",
@@ -1151,7 +1153,7 @@
 "version":"87594b2a4d6391cf69475257b286d3b844791571"
 },
 "fishPlugins.bang-bang":{
-"drvPath":"/nix/store/zm2rcl257p128rvynw0y1f641aqh9hi3-fishplugin-plugin-bang-bang-ec991b80ba7d4dda7a962167b036efc5c2d79419.drv",
+"drvPath":"/nix/store/94an353pb662dahcpfl6znrq50zxbaq6-fishplugin-plugin-bang-bang-ec991b80ba7d4dda7a962167b036efc5c2d79419.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1207,7 +1209,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/fish-plugins/bang-bang/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/fish-plugins/bang-bang/default.nix",
 "line":14
 },
 "name":"fishplugin-plugin-bang-bang-ec991b80ba7d4dda7a962167b036efc5c2d79419",
@@ -1237,7 +1239,7 @@
 "version":""
 },
 "fishPlugins.git":{
-"drvPath":"/nix/store/n5lr95qbni6kvxs9bqqmgiv4zms53n57-fishplugin-plugin-git-85d692987aabbb4018d1c38d528b7a154d6aae3f.drv",
+"drvPath":"/nix/store/4l7f166i1c78z6y3a4zg7h1h6wfmmm1f-fishplugin-plugin-git-85d692987aabbb4018d1c38d528b7a154d6aae3f.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1293,7 +1295,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/fish-plugins/git/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/fish-plugins/git/default.nix",
 "line":14
 },
 "name":"fishplugin-plugin-git-85d692987aabbb4018d1c38d528b7a154d6aae3f",
@@ -1323,7 +1325,7 @@
 "version":"85d692987aabbb4018d1c38d528b7a154d6aae3f"
 },
 "fishPlugins.replay":{
-"drvPath":"/nix/store/wvhpix0x0xr8lvd0m7qvxk3g7qpjypm2-fishplugin-replay-fish-1.2.1.drv",
+"drvPath":"/nix/store/m5il5gzasqgs9gp0gwkyn95b5r3vcr3g-fishplugin-replay-fish-1.2.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1379,7 +1381,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/fish-plugins/replay/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/fish-plugins/replay/default.nix",
 "line":14
 },
 "name":"fishplugin-replay-fish-1.2.1",
@@ -1409,7 +1411,7 @@
 "version":"1.2.1"
 },
 "hexecute":{
-"drvPath":"/nix/store/vxc4g3jwakyrasd668314rfvk7yriyll-hexecute-0.2.0.drv",
+"drvPath":"/nix/store/4ciw4iyskr5n7cwnm9bjxwngfzxzlkg7-hexecute-0.2.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1507,7 +1509,7 @@
 "version":"0.2.0"
 },
 "incusos-flasher":{
-"drvPath":"/nix/store/2i3s6f211lmc2cs1ilxw88hg3qx7s7p8-incusos-flasher-202612242004-unstable-2026-12-24.drv",
+"drvPath":"/nix/store/hdr5qx8j98s2ycan9r2rg1fccrhywgbn-incusos-flasher-202612242004-unstable-2026-12-24.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1564,7 +1566,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/incusos-flasher/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/incusos-flasher/default.nix",
 "line":49
 },
 "name":"incusos-flasher-202612242004-unstable-2026-12-24",
@@ -1620,7 +1622,7 @@
 "version":"202612242004-unstable-2026-12-24"
 },
 "libva-v4l2":{
-"drvPath":"/nix/store/5klz5fzbyi7a0hv3jqw9d21irvpiqir4-libva-v4l2-74b336a42f1771de49d40fe0daddf0b9b7b6ca40.drv",
+"drvPath":"/nix/store/429lnnhysbds7myk7qjc12m7rjm1pgwj-libva-v4l2-74b336a42f1771de49d40fe0daddf0b9b7b6ca40.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1676,7 +1678,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/libva-v4l2/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/libva-v4l2/default.nix",
 "line":42
 },
 "name":"libva-v4l2-74b336a42f1771de49d40fe0daddf0b9b7b6ca40",
@@ -1710,7 +1712,7 @@
 "version":"74b336a42f1771de49d40fe0daddf0b9b7b6ca40"
 },
 "llm-wiki-compiler":{
-"drvPath":"/nix/store/xn8dkmn08y49dqrcr16c73ji5g79vw64-llm-wiki-compiler-1.7.0.drv",
+"drvPath":"/nix/store/zqhzl8jajl6cdk6f46h73pm4llngbg0y-llm-wiki-compiler-1.7.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1767,7 +1769,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/llm-wiki-compiler/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/llm-wiki-compiler/default.nix",
 "line":56
 },
 "name":"llm-wiki-compiler-1.7.0",
@@ -1820,7 +1822,7 @@
 "version":"1.7.0"
 },
 "lpac":{
-"drvPath":"/nix/store/2nkxcw9nljy9h0108n2rhqi5gsnq28lz-lpac-v2.3.0.drv",
+"drvPath":"/nix/store/rb16374byych20q47m422wx8s420q88i-lpac-v2.3.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1889,7 +1891,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/lpac/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/lpac/default.nix",
 "line":47
 },
 "name":"lpac-v2.3.0",
@@ -1919,7 +1921,7 @@
 "version":""
 },
 "lxgw-neozhisong":{
-"drvPath":"/nix/store/xyw2c3k2agnrxbjh448nkq1rrmnwq6pp-lxgw-neozhisong-v1.071.drv",
+"drvPath":"/nix/store/xl8kyb8jgxgwsz7p6lrbssk0pcnbgwai-lxgw-neozhisong-v1.071.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1975,7 +1977,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/lxgw-neozhisong/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/lxgw-neozhisong/default.nix",
 "line":21
 },
 "name":"lxgw-neozhisong-v1.071",
@@ -2005,7 +2007,7 @@
 "version":""
 },
 "ly2video":{
-"drvPath":"/nix/store/ybhgll4xkr26ycg91nsbd6pmyjnny5bv-python3.12-ly2video-v0.5.0.drv",
+"drvPath":"/nix/store/irly72kaqws8vbphl3g00w4dszillnpg-python3.12-ly2video-v0.5.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2095,7 +2097,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/ly2video/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/ly2video/default.nix",
 "line":35
 },
 "name":"python3.12-ly2video-v0.5.0",
@@ -2200,7 +2202,7 @@
 "version":"0.2612.0"
 },
 "moe-koe-music":{
-"drvPath":"/nix/store/qwwm9fbm1d9gqqs29kpy0i59rd1rkzx4-moe-koe-music-v1.7.4.drv",
+"drvPath":"/nix/store/afmcri44lj0haiizwjj2mlbrhwxc3wcf-moe-koe-music-v1.7.4.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2263,7 +2265,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/moe-koe-music/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/moe-koe-music/default.nix",
 "line":34
 },
 "name":"moe-koe-music-v1.7.4",
@@ -2308,7 +2310,7 @@
 "version":""
 },
 "mstickereditor":{
-"drvPath":"/nix/store/g9f3zgy7fp6d39ijhlx1xakzq8hcrggz-mstickereditor-v0.3.7.drv",
+"drvPath":"/nix/store/17ww00qx2sd32ly4n57zh9l1zx5jkahg-mstickereditor-v0.3.7.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -2375,7 +2377,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/mstickereditor/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/mstickereditor/default.nix",
 "line":34
 },
 "name":"mstickereditor-v0.3.7",
@@ -2428,7 +2430,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/mstickereditor/default.nix:31",
 "problems":{},
@@ -2445,7 +2448,7 @@
 "version":""
 },
 "niri-taskbar":{
-"drvPath":"/nix/store/034cxvqz1z5p2xvsd76q5y5ni97h0lvl-niri-taskbar-v0.5.0+niri.26.04.drv",
+"drvPath":"/nix/store/wgabp5fvv0r8qnp1b2vah19mqlnkv4c3-niri-taskbar-v0.5.0+niri.26.04.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -2512,7 +2515,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/niri-taskbar/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/niri-taskbar/default.nix",
 "line":35
 },
 "name":"niri-taskbar-v0.5.0+niri.26.04",
@@ -2565,7 +2568,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/niri-taskbar/default.nix:32",
 "problems":{},
@@ -2582,7 +2586,7 @@
 "version":""
 },
 "nvfetcher-changes":{
-"drvPath":"/nix/store/hj1v68w1hawnii8imf79l6wdfycg23zb-nvfetcher-changes.drv",
+"drvPath":"/nix/store/nd0b6vpjfcxdzq9vwaqqq30bdpb2l5wi-nvfetcher-changes.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2636,7 +2640,7 @@
 "version":""
 },
 "nvfetcher-changes-commit":{
-"drvPath":"/nix/store/l6w6p1r6wngpqzabd6bcm04qzyrpjrgw-nvfetcher-changes-commit.drv",
+"drvPath":"/nix/store/v8nzzdyq652w4f7pzfiww3i5lbavybva-nvfetcher-changes-commit.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2690,7 +2694,7 @@
 "version":""
 },
 "oidc-pam":{
-"drvPath":"/nix/store/ppyhp08dpfh3dm12l7ln45l174rzirvc-oidc-pam-0.5.3.drv",
+"drvPath":"/nix/store/iikh4qvq3qzqnxyq346x5p0x050v3xf3-oidc-pam-0.5.3.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2747,7 +2751,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/oidc-pam/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/oidc-pam/default.nix",
 "line":78
 },
 "name":"oidc-pam-0.5.3",
@@ -2803,7 +2807,7 @@
 "version":"0.5.3"
 },
 "openfga-sync":{
-"drvPath":"/nix/store/9rw9yrqjnp0zr932dv4z4cb4h6f5iqs6-openfga-sync-0-unstable-2026-11-16.drv",
+"drvPath":"/nix/store/bd6f2jwv183hdgf6jnnicw8arxfz5v1g-openfga-sync-0-unstable-2026-11-16.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2860,7 +2864,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/openfga-sync/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/openfga-sync/default.nix",
 "line":76
 },
 "name":"openfga-sync-0-unstable-2026-11-16",
@@ -2916,7 +2920,7 @@
 "version":"0-unstable-2026-11-16"
 },
 "otf2psf":{
-"drvPath":"/nix/store/irq5wpb5ygdsrrvpp9w0y3b6inwzavjh-otf2psf-9b4dd578ad8f0cceb1ed3085c6447be98e087842.drv",
+"drvPath":"/nix/store/94gzla0ajc7296b3mz0614j3vxqhj8l7-otf2psf-9b4dd578ad8f0cceb1ed3085c6447be98e087842.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -2983,7 +2987,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/otf2psf/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/otf2psf/default.nix",
 "line":15
 },
 "name":"otf2psf-9b4dd578ad8f0cceb1ed3085c6447be98e087842",
@@ -3036,7 +3040,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/otf2psf/default.nix:13",
 "problems":{},
@@ -3053,7 +3058,7 @@
 "version":"9b4dd578ad8f0cceb1ed3085c6447be98e087842"
 },
 "plangothic":{
-"drvPath":"/nix/store/y6hpaswsvk7dw5arx646r27m4h8nw0m5-plangothic-2.9.5795.drv",
+"drvPath":"/nix/store/18d367zmvrc7gb0dbckj4997gnwynz9h-plangothic-2.9.5795.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3109,7 +3114,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/plangothic/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/plangothic/default.nix",
 "line":57
 },
 "name":"plangothic-2.9.5795",
@@ -3144,7 +3149,7 @@
 "version":"2.9.5795"
 },
 "rcon-cli":{
-"drvPath":"/nix/store/pg7avipjn76bm80cckvlk7xl92x3cgdv-rcon-cli-0.10.3.drv",
+"drvPath":"/nix/store/gpdpcb33wg5scz1gjm7bmx4511309w1h-rcon-cli-0.10.3.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3200,7 +3205,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rcon-cli/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rcon-cli/default.nix",
 "line":36
 },
 "name":"rcon-cli-0.10.3",
@@ -3262,7 +3267,7 @@
 "version":"0.10.3"
 },
 "rimePackages.librime":{
-"drvPath":"/nix/store/y0qm9kcgs4h6rq0azm214q2mw3vr79fm-librime-1.18.0.drv",
+"drvPath":"/nix/store/s4nxq9n2jzn8qhcqkzzzql9yh1hvfhpa-librime-1.19.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3318,10 +3323,10 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/7n0b3f9vrs5f2bacyn6rmr4gxzrp08fc-source/pkgs/by-name/li/librime/package.nix",
+"file":"/nix/store/ag0zj82rk55l3r28zvx98dyx9lnzrza2-source/pkgs/by-name/li/librime/package.nix",
 "line":66
 },
-"name":"librime-1.18.0",
+"name":"librime-1.19.0",
 "nonTeamMaintainers":[
 {
 "email":"nixos@vonfry.name",
@@ -3365,17 +3370,17 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"librime-1.18.0",
+"name":"librime-1.19.0",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"librime",
 "system":"x86_64-linux",
-"version":"1.18.0"
+"version":"1.19.0"
 },
 "rimePackages.rime-bopomofo":{
-"drvPath":"/nix/store/3pbdasnhcfn4p1b5cvii2fchmmkmy48g-rime-bopomofo-03edcf12bc5bcabf79a876eefc849943e8323eda.drv",
+"drvPath":"/nix/store/2ciin28q7yg6a38s9sqfsm5ip54v164h-rime-bopomofo-03edcf12bc5bcabf79a876eefc849943e8323eda.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3431,7 +3436,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rime-packages/rime-bopomofo/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rime-packages/rime-bopomofo/default.nix",
 "line":42
 },
 "name":"rime-bopomofo-03edcf12bc5bcabf79a876eefc849943e8323eda",
@@ -3461,7 +3466,7 @@
 "version":"03edcf12bc5bcabf79a876eefc849943e8323eda"
 },
 "rimePackages.rime-cangjie":{
-"drvPath":"/nix/store/5spvnrmzsa2qc6cgndwd798fh87jxcjk-rime-cangjie-09f8650c378229eeeb720f8e4a00eccb36175382.drv",
+"drvPath":"/nix/store/agf812j1xd3qdnd48gm69567kcgk0zl1-rime-cangjie-09f8650c378229eeeb720f8e4a00eccb36175382.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3517,7 +3522,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rime-packages/rime-cangjie/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rime-packages/rime-cangjie/default.nix",
 "line":39
 },
 "name":"rime-cangjie-09f8650c378229eeeb720f8e4a00eccb36175382",
@@ -3547,7 +3552,7 @@
 "version":"09f8650c378229eeeb720f8e4a00eccb36175382"
 },
 "rimePackages.rime-cantonese":{
-"drvPath":"/nix/store/swlgbywlhcca81zrzr914yc2w81fl1qk-rime-cantonese-9aa2d8c7bb570501f7f4f8dd26d46f51e3182e9f.drv",
+"drvPath":"/nix/store/4w481l2v7assj21ijhnas31mjjry70lf-rime-cantonese-1350a4fd94761bbb54df053da5c5c628c1d2ebf5.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3615,10 +3620,10 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rime-packages/rime-cantonese/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rime-packages/rime-cantonese/default.nix",
 "line":54
 },
-"name":"rime-cantonese-9aa2d8c7bb570501f7f4f8dd26d46f51e3182e9f",
+"name":"rime-cantonese-1350a4fd94761bbb54df053da5c5c628c1d2ebf5",
 "nonTeamMaintainers":[
 {
 "email":"lin.yinfeng@outlook.com",
@@ -3635,17 +3640,17 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"rime-cantonese-9aa2d8c7bb570501f7f4f8dd26d46f51e3182e9f",
+"name":"rime-cantonese-1350a4fd94761bbb54df053da5c5c628c1d2ebf5",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"rime-cantonese",
 "system":"x86_64-linux",
-"version":"9aa2d8c7bb570501f7f4f8dd26d46f51e3182e9f"
+"version":"1350a4fd94761bbb54df053da5c5c628c1d2ebf5"
 },
 "rimePackages.rime-double-pinyin":{
-"drvPath":"/nix/store/jhp9wqh8gzxm279bck24wyl98psb269l-rime-double-pinyin-6fe1fc507ff3301972c28c4f23ec89679815a743.drv",
+"drvPath":"/nix/store/x17dw8j26635j7dz930ffxkz687adzin-rime-double-pinyin-6fe1fc507ff3301972c28c4f23ec89679815a743.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3701,7 +3706,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rime-packages/rime-double-pinyin/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rime-packages/rime-double-pinyin/default.nix",
 "line":42
 },
 "name":"rime-double-pinyin-6fe1fc507ff3301972c28c4f23ec89679815a743",
@@ -3731,7 +3736,7 @@
 "version":"6fe1fc507ff3301972c28c4f23ec89679815a743"
 },
 "rimePackages.rime-emoji":{
-"drvPath":"/nix/store/5447wp1qdbc2ih1aswdv90709gzxshld-rime-emoji-afd6d297cd2c75feb5c389d79ea9768a2b22295b.drv",
+"drvPath":"/nix/store/xhzwn2lpac7djic9vigkychvjaw1vcm7-rime-emoji-afd6d297cd2c75feb5c389d79ea9768a2b22295b.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3787,7 +3792,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rime-packages/rime-emoji/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rime-packages/rime-emoji/default.nix",
 "line":19
 },
 "name":"rime-emoji-afd6d297cd2c75feb5c389d79ea9768a2b22295b",
@@ -3817,7 +3822,7 @@
 "version":""
 },
 "rimePackages.rime-essay":{
-"drvPath":"/nix/store/yw71hwng3bjzvly2pb80sa22l7bb7ydm-rime-essay-231c194e114d0cdd33cb8efb436d31faac55b8bc.drv",
+"drvPath":"/nix/store/i9dlniayp8kqfnfs02nd2dw7rr7hbp62-rime-essay-231c194e114d0cdd33cb8efb436d31faac55b8bc.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3873,7 +3878,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rime-packages/rime-essay/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rime-packages/rime-essay/default.nix",
 "line":20
 },
 "name":"rime-essay-231c194e114d0cdd33cb8efb436d31faac55b8bc",
@@ -3903,7 +3908,7 @@
 "version":"231c194e114d0cdd33cb8efb436d31faac55b8bc"
 },
 "rimePackages.rime-ice":{
-"drvPath":"/nix/store/0hs100xbvfmrhrd498v74qlp3d0nyycd-rime-ice-1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9.drv",
+"drvPath":"/nix/store/zs9i5v24rvscfpn73n6ipx8h5wp57vvs-rime-ice-1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3959,7 +3964,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rime-packages/rime-ice/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rime-packages/rime-ice/default.nix",
 "line":116
 },
 "name":"rime-ice-1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9",
@@ -3989,7 +3994,7 @@
 "version":"1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9"
 },
 "rimePackages.rime-loengfan":{
-"drvPath":"/nix/store/kj126r9j1bb6xh8523550b4a0wnr0hkl-rime-loengfan-987ac95b02f957e8764a2f45222a4006c188ed50.drv",
+"drvPath":"/nix/store/sfpinqkzws543cghhm3bs22npg4jm5v1-rime-loengfan-987ac95b02f957e8764a2f45222a4006c188ed50.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4045,7 +4050,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rime-packages/rime-loengfan/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rime-packages/rime-loengfan/default.nix",
 "line":39
 },
 "name":"rime-loengfan-987ac95b02f957e8764a2f45222a4006c188ed50",
@@ -4075,7 +4080,7 @@
 "version":"987ac95b02f957e8764a2f45222a4006c188ed50"
 },
 "rimePackages.rime-luna-pinyin":{
-"drvPath":"/nix/store/bvsgyf5f7xmcap8f3dbbvr03k8ibivdc-rime-luna-pinyin-f37b542c8cc41e79682e5e3040154ce6e3f17ff8.drv",
+"drvPath":"/nix/store/nyz1h4z2c7n8ys41vykvyq0wgdys53m8-rime-luna-pinyin-f37b542c8cc41e79682e5e3040154ce6e3f17ff8.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4131,7 +4136,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rime-packages/rime-luna-pinyin/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rime-packages/rime-luna-pinyin/default.nix",
 "line":36
 },
 "name":"rime-luna-pinyin-f37b542c8cc41e79682e5e3040154ce6e3f17ff8",
@@ -4161,7 +4166,7 @@
 "version":""
 },
 "rimePackages.rime-pinyin-simp":{
-"drvPath":"/nix/store/bibx6x9lqk5nqv7h9wdxn719i2if6i68-rime-pinyin-simp-615f87326eb3a03bc529c1e0c63b2f6bd30fa456.drv",
+"drvPath":"/nix/store/kmbgl826j707ykjdwg4m33hz527n9y5l-rime-pinyin-simp-615f87326eb3a03bc529c1e0c63b2f6bd30fa456.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4217,7 +4222,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rime-packages/rime-pinyin-simp/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rime-packages/rime-pinyin-simp/default.nix",
 "line":36
 },
 "name":"rime-pinyin-simp-615f87326eb3a03bc529c1e0c63b2f6bd30fa456",
@@ -4247,7 +4252,7 @@
 "version":"615f87326eb3a03bc529c1e0c63b2f6bd30fa456"
 },
 "rimePackages.rime-prelude":{
-"drvPath":"/nix/store/7lfxvm6z5ywmjivx9mzkwx03rm26y1z3-rime-prelude-f84155789a78912f7b7dada7549618a7146345b7.drv",
+"drvPath":"/nix/store/xwxshl431kgfmzjkk3kdnl99hjzhj4mk-rime-prelude-f84155789a78912f7b7dada7549618a7146345b7.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4303,7 +4308,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rime-packages/rime-prelude/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rime-packages/rime-prelude/default.nix",
 "line":31
 },
 "name":"rime-prelude-f84155789a78912f7b7dada7549618a7146345b7",
@@ -4333,7 +4338,7 @@
 "version":""
 },
 "rimePackages.rime-quick":{
-"drvPath":"/nix/store/wmhkwdh8di7dhgw236xici0k9ql491f4-rime-quick-b398117c9bd6c844a3ba9eda19a5ce97308e7d75.drv",
+"drvPath":"/nix/store/c2icvrpxpkch4799rk8qn7x70d6g2xc0-rime-quick-b398117c9bd6c844a3ba9eda19a5ce97308e7d75.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4389,7 +4394,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rime-packages/rime-quick/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rime-packages/rime-quick/default.nix",
 "line":38
 },
 "name":"rime-quick-b398117c9bd6c844a3ba9eda19a5ce97308e7d75",
@@ -4419,7 +4424,7 @@
 "version":""
 },
 "rimePackages.rime-stroke":{
-"drvPath":"/nix/store/hfsvy1va934ab16l75rwb0d5iky66qwm-rime-stroke-f82e1d854e8bed022a743e6bbdeb798b6193ce07.drv",
+"drvPath":"/nix/store/9anckma4242jp0180pw25vlhs4fbsvkx-rime-stroke-f82e1d854e8bed022a743e6bbdeb798b6193ce07.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4475,7 +4480,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rime-packages/rime-stroke/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rime-packages/rime-stroke/default.nix",
 "line":36
 },
 "name":"rime-stroke-f82e1d854e8bed022a743e6bbdeb798b6193ce07",
@@ -4505,7 +4510,7 @@
 "version":""
 },
 "rimePackages.rime-terra-pinyin":{
-"drvPath":"/nix/store/y26zzgm5b52fm56rwbi56qv3k1xchakh-rime-terra-pinyin-9883eb491ee51be286767c48999a47b6749fdba6.drv",
+"drvPath":"/nix/store/lxw5ys64y3z6f764cgc4d5glfd20j6jy-rime-terra-pinyin-9883eb491ee51be286767c48999a47b6749fdba6.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4561,7 +4566,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rime-packages/rime-terra-pinyin/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rime-packages/rime-terra-pinyin/default.nix",
 "line":36
 },
 "name":"rime-terra-pinyin-9883eb491ee51be286767c48999a47b6749fdba6",
@@ -4591,7 +4596,7 @@
 "version":"9883eb491ee51be286767c48999a47b6749fdba6"
 },
 "rimePackages.rime-wubi":{
-"drvPath":"/nix/store/c1p7a7zf4m9hycvqsslamhprgsswhcpk-rime-wubi-3c3ae84262477f41dadb20aff6bc2b39fa3b38de.drv",
+"drvPath":"/nix/store/1zrhg9zyk9dwyc0xn841y32zvsvf99f6-rime-wubi-3c3ae84262477f41dadb20aff6bc2b39fa3b38de.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4647,7 +4652,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rime-packages/rime-wubi/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rime-packages/rime-wubi/default.nix",
 "line":35
 },
 "name":"rime-wubi-3c3ae84262477f41dadb20aff6bc2b39fa3b38de",
@@ -4677,7 +4682,7 @@
 "version":"3c3ae84262477f41dadb20aff6bc2b39fa3b38de"
 },
 "rimePackages.rime-wugniu":{
-"drvPath":"/nix/store/1a65297v275bsjv6s5dc4rpfcrwgc3hk-rime-wugniu-e25e61ef118a97ac62048a6b4803ce88addbd3d0.drv",
+"drvPath":"/nix/store/kmjj97hj52ya5gxmklrpl39zf40yy4z8-rime-wugniu-e25e61ef118a97ac62048a6b4803ce88addbd3d0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4733,7 +4738,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rime-packages/rime-wugniu/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rime-packages/rime-wugniu/default.nix",
 "line":35
 },
 "name":"rime-wugniu-e25e61ef118a97ac62048a6b4803ce88addbd3d0",
@@ -4763,7 +4768,7 @@
 "version":""
 },
 "rimePackages.rimeDataBuildHook":{
-"drvPath":"/nix/store/1fx82vgkbrvppxxji0h37cd1s4db6p4q-rime-data-build-hook.sh.drv",
+"drvPath":"/nix/store/z1piiqzm0vdm0rcp7zyq6sn3fh9f4fd2-rime-data-build-hook.sh.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -4818,7 +4823,7 @@
 "version":""
 },
 "rlt":{
-"drvPath":"/nix/store/9gddbj334c6hny5d0dgrvb7fgb8q5cmv-rlt-v0.1.7.drv",
+"drvPath":"/nix/store/8prn7fvhvf2z5sgvn9ah1bixzdcqqczv-rlt-v0.1.7.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -4885,7 +4890,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/rlt/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/rlt/default.nix",
 "line":27
 },
 "name":"rlt-v0.1.7",
@@ -4938,7 +4943,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/rlt/default.nix:25",
 "problems":{},
@@ -4955,7 +4961,7 @@
 "version":""
 },
 "sable-web":{
-"drvPath":"/nix/store/pk4q6zbgh6bmbx7z2igvvlzq6z3qf8w7-sable-web-26.12.3.drv",
+"drvPath":"/nix/store/0y4ms2gfw6wl29gxbcz1h8nas7z01b2x-sable-web-26.12.3.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -5011,7 +5017,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/sable-web/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/sable-web/default.nix",
 "line":42
 },
 "name":"sable-web-26.12.3",
@@ -5123,7 +5129,7 @@
 "version":"26.12.3"
 },
 "ssl-handshake":{
-"drvPath":"/nix/store/sdz5x0dpc2s7m2a1n9vpaas085793y34-ssl-handshake-1.9.drv",
+"drvPath":"/nix/store/vjhr2wfj3m2ljbp4mfgcvxxq03a1r1k1-ssl-handshake-1.9.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -5180,7 +5186,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/ssl-handshake/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/ssl-handshake/default.nix",
 "line":37
 },
 "name":"ssl-handshake-1.9",
@@ -5253,7 +5259,7 @@
 "version":""
 },
 "tg-send":{
-"drvPath":"/nix/store/vr4kpf754lxpbg9kk3k4cfj2q71z7bdn-tg-send-4d4382488a5240252f5d50c7eb9f33cea6cef0ac.drv",
+"drvPath":"/nix/store/3c8pkslnmdbafd9fl65x7flaxn4yiddc-tg-send-4d4382488a5240252f5d50c7eb9f33cea6cef0ac.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -5320,7 +5326,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/tg-send/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/tg-send/default.nix",
 "line":23
 },
 "name":"tg-send-4d4382488a5240252f5d50c7eb9f33cea6cef0ac",
@@ -5373,7 +5379,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/tg-send/default.nix:21",
 "problems":{},
@@ -5390,17 +5397,83 @@
 "version":"4d4382488a5240252f5d50c7eb9f33cea6cef0ac"
 },
 "v86":{
-"name":"v86-5dfb86b60f356a5607caad3c9d5ad6aaf9d44fac",
+"drvPath":"/nix/store/nxhgycl8v5yzmk4iz0wml5107lwj3jxs-v86-012aa3fb43573677d11b8a02fa5c6087bf15a5e2.drv",
+"meta":{
+"available":true,
+"broken":false,
+"description":"x86 PC emulator and x86-to-wasm JIT, running in the browser",
+"homepage":"https://copy.sh/v86",
+"identifiers":{
+"cpeParts":{
+"edition":"*",
+"language":"*",
+"other":"*",
+"part":"a",
+"product":"v86",
+"sw_edition":"*",
+"target_hw":"*",
+"target_sw":"*"
+},
+"possibleCPEs":[],
+"purlParts":{},
+"purls":[],
+"v1":{
+"cpeParts":{
+"edition":"*",
+"language":"*",
+"other":"*",
+"part":"a",
+"product":"v86",
+"sw_edition":"*",
+"target_hw":"*",
+"target_sw":"*"
+},
+"possibleCPEs":[],
+"purls":[]
+}
+},
+"insecure":false,
+"maintainers":[
+{
+"email":"lin.yinfeng@outlook.com",
+"github":"linyinfeng",
+"githubId":11229748,
+"name":"Lin Yinfeng"
+}
+],
+"maintainersPosition":{
+"column":5,
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/v86/default.nix",
+"line":49
+},
+"name":"v86-012aa3fb43573677d11b8a02fa5c6087bf15a5e2",
+"nonTeamMaintainers":[
+{
+"email":"lin.yinfeng@outlook.com",
+"github":"linyinfeng",
+"githubId":11229748,
+"name":"Lin Yinfeng"
+}
+],
+"outputsToInstall":[
+"out"
+],
+"position":"./pkgs/v86/default.nix:47",
+"problems":{},
+"unfree":false,
+"unsupported":false
+},
+"name":"v86-012aa3fb43573677d11b8a02fa5c6087bf15a5e2",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"v86",
 "system":"x86_64-linux",
-"version":"5dfb86b60f356a5607caad3c9d5ad6aaf9d44fac"
+"version":"012aa3fb43573677d11b8a02fa5c6087bf15a5e2"
 },
 "vlmcsd":{
-"drvPath":"/nix/store/mn8i1kxjnb9w5glzjf2bvla9a3jlf6lb-vlmcsd-svn1113.drv",
+"drvPath":"/nix/store/hh7l94z9gywi9w7bmdzhpqnl692zsgi2-vlmcsd-svn1113.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -5446,7 +5519,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/vlmcsd/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/vlmcsd/default.nix",
 "line":37
 },
 "name":"vlmcsd-svn1113",
@@ -5476,7 +5549,7 @@
 "version":""
 },
 "yacd":{
-"drvPath":"/nix/store/g03468kczdh47r7jmabbcqhqynkkq8jd-yacd-v0.3.8.drv",
+"drvPath":"/nix/store/z3ivrmb73yp62jb8jkfn9p46njp4137n-yacd-v0.3.8.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -5532,7 +5605,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/yacd/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/yacd/default.nix",
 "line":18
 },
 "name":"yacd-v0.3.8",
@@ -5562,7 +5635,7 @@
 "version":""
 },
 "zeronsd":{
-"drvPath":"/nix/store/avivhaf7lr8ydvg1blnbg8iis8w8zflj-zeronsd-v0.5.2.drv",
+"drvPath":"/nix/store/9ri15yqjaca3zpzb4d8fkhfppq857kax-zeronsd-v0.5.2.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -5629,7 +5702,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/klmmsdnishlbfpshnm3immckmr497zxf-source/pkgs/zeronsd/default.nix",
+"file":"/nix/store/py8k1m47wksgys25xn2ns1kl909jgya1-source/pkgs/zeronsd/default.nix",
 "line":26
 },
 "name":"zeronsd-v0.5.2",
@@ -5682,7 +5755,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/zeronsd/default.nix:24",
 "problems":{},
