@@ -1,30 +1,57 @@
 error:
-… while evaluating the attribute 'fftest'
-  at <nixpkgs> + /lib/attrsets.nix:977:47:
-   976|   */
-   977|   nameValuePair = name: value: { inherit name value; };
-      |                                               ^
-   978|
+… while evaluating attribute 'patchPhase' of derivation 'edb-context-viewer-0.21.6'
+  at ./pkgs/by-name/mkPiExtension/package.nix:83:7:
+    82|       npmDeps = args.npmDeps or npmDeps;
+    83|       patchPhase = ''
+      |       ^
+    84|         runHook prePatch
 
 … from call site
-  at ./pkgs/unfixed.nix:53:23:
-    52|         {
-    53|           "${name}" = callPackage default { };
-      |                       ^
-    54|         }
+  at ./pkgs/by-name/mkPiExtension/package.nix:87:17:
+    86|           ${lib.getExe buildPackages.jq} --slurp '.[0] * .[1]' package-lock.json "$npmDeps/extra-integrities.json" \
+    87|             | ${lib.getExe' buildPackages.sponge "sponge"} package-lock.json
+      |                 ^
+    88|         fi
 
-… while calling anonymous lambda
-  at <nixpkgs> + /lib/customisation.nix:312:19:
-   311|     in
-   312|     autoArgs: fn: args:
-      |                   ^
-   313|     let
+… while calling 'getExe''
+  at <nixpkgs> + /lib/meta.nix:566:8:
+   565|   getExe' =
+   566|     x: y:
+      |        ^
+   567|     assert
 
-… while calling the 'abort' builtin
-  at <nixpkgs> + /lib/customisation.nix:334:7:
-   333|       # which is especially relevant with allowAliases = false
-   334|       abort (makeErrorMessage autoArgs fn args fargs unpassedArgs);
+… in the condition of the assert statement
+  at <nixpkgs> + /lib/meta.nix:567:5:
+   566|     x: y:
+   567|     assert
+      |     ^
+   568|       isDerivation x
+
+… in the left operand of the OR (||) operator
+  at <nixpkgs> + /lib/meta.nix:569:7:
+   568|       isDerivation x
+   569|       || throw "lib.meta.getExe': The first argument is of type ${typeOf x}, but it should be a derivation instead.";
       |       ^
-   335|
+   570|     assert
 
-error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "linuxconsoletools" at ./pkgs/by-name/fftest/package.nix:3, did you mean "linuxConsoleTools"?'
+… from call site
+  at <nixpkgs> + /lib/meta.nix:568:7:
+   567|     assert
+   568|       isDerivation x
+      |       ^
+   569|       || throw "lib.meta.getExe': The first argument is of type ${typeOf x}, but it should be a derivation instead.";
+
+… while calling 'isDerivation'
+  at <nixpkgs> + /lib/attrsets.nix:1414:18:
+  1413|   */
+  1414|   isDerivation = value: value.type or null == "derivation";
+      |                  ^
+  1415|
+
+error: attribute 'sponge' missing
+at ./pkgs/by-name/mkPiExtension/package.nix:87:29:
+    86|           ${lib.getExe buildPackages.jq} --slurp '.[0] * .[1]' package-lock.json "$npmDeps/extra-integrities.json" \
+    87|             | ${lib.getExe' buildPackages.sponge "sponge"} package-lock.json
+      |                             ^
+    88|         fi
+Did you mean one of sone or stone?
