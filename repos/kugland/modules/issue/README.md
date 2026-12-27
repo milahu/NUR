@@ -13,18 +13,18 @@ Generates a colorful `/etc/issue` for the Linux console. It shows:
 agetty fills in the hostname, tty, distro, kernel and addresses when it shows the prompt, so they
 are always current.
 
+![The login prompt on tty1, with the hostname, distro, kernel and IP addresses](./screenshot.png)
+
 ## Options
 
 | Option      | Default                                             | Description                       |
 | ----------- | --------------------------------------------------- | --------------------------------- |
 | `enable`    | `false`                                             | Replace `/etc/issue`.             |
 | `padding`   | `16`                                                | Left margin, in columns.          |
-| `netIfaces` | `config.hostConfig.{primary,wireless}NetIface`      | Network interfaces to show.       |
-| `colors`    | First 16 colors of `config.scheme.toList`           | The 16 console colors, as `rrggbb` hex strings without `#`. |
+| `netIfaces` | none, required                                      | Network interfaces to show.       |
+| `colors`    | The default palette of the Linux console            | The 16 console colors, as `rrggbb` hex strings without `#`. |
 
-The defaults of `netIfaces` and `colors` read `config.hostConfig` and `config.scheme`, which are
-defined in my own configuration. If you use this module, set both options yourself. `netIfaces`
-must not be empty.
+`netIfaces` must not be empty.
 
 ## What it does
 
@@ -43,8 +43,8 @@ must not be empty.
     enable = true;
     netIfaces = [ "eth0" "wlan0" ];
     colors = [
-      "1d1f21" "cc6666" "b5bd68" "f0c674" "81a2be" "b294bb" "8abeb7" "c5c8c6"
-      "969896" "cc6666" "b5bd68" "f0c674" "81a2be" "b294bb" "8abeb7" "ffffff"
+      "181716" "c74f49" "51c236" "c4903b" "648ecf" "b475ca" "3bc4bf" "ccc8c4"
+      "83827b" "ff7068" "7fff57" "ffbf57" "7db7ff" "df91f4" "57fffc" "ffffff"
     ];
   };
 }
