@@ -1,5 +1,5 @@
 error:
-… while evaluating attribute 'cargoDeps' of derivation 'agent2api-3.7.5'
+… while evaluating attribute 'cargoDeps' of derivation 'agent2api-3.7.6'
   at <nixpkgs> + /pkgs/build-support/rust/build-rust-package/default.nix:96:7:
     95|
     96|       cargoDeps =
@@ -86,54 +86,12 @@ error:
       |               ^
    126|
 
-… from call site
-  at <nixpkgs> + /pkgs/build-support/rust/import-cargo-lock.nix:138:22:
-   137|   # individually.
-   138|   gitShaOutputHash = mapAttrs' (
-      |                      ^
-   139|     nameVer: hash:
-
-… while calling 'mapAttrs''
-  at <nixpkgs> + /lib/attrsets.nix:1045:18:
-  1044|   */
-  1045|   mapAttrs' = f: set: listToAttrs (mapAttrsToList f set);
-      |                  ^
-  1046|
-
-… while calling the 'listToAttrs' builtin
-  at <nixpkgs> + /lib/attrsets.nix:1045:23:
-  1044|   */
-  1045|   mapAttrs' = f: set: listToAttrs (mapAttrsToList f set);
-      |                       ^
-  1046|
-
-… while evaluating the `name` attribute of an element of the list passed to builtins.listToAttrs
-  at <nixpkgs> + /pkgs/build-support/rust/import-cargo-lock.nix:145:7:
-   144|     {
-   145|       name = rev;
-      |       ^
-   146|       value = hash;
-
-… while calling the 'listToAttrs' builtin
-  at <nixpkgs> + /pkgs/build-support/rust/import-cargo-lock.nix:128:18:
-   127|   # Map package name + version to git commit SHA for packages with a git source.
-   128|   namesGitShas = listToAttrs (map nameGitSha (filter (pkg: hasGitPrefix pkg.source) depPackages));
-      |                  ^
-   129|
-
 … while calling the 'map' builtin
-  at <nixpkgs> + /pkgs/build-support/rust/import-cargo-lock.nix:128:31:
-   127|   # Map package name + version to git commit SHA for packages with a git source.
-   128|   namesGitShas = listToAttrs (map nameGitSha (filter (pkg: hasGitPrefix pkg.source) depPackages));
-      |                               ^
-   129|
-
-… while calling the 'filter' builtin
-  at <nixpkgs> + /pkgs/build-support/rust/import-cargo-lock.nix:128:47:
-   127|   # Map package name + version to git commit SHA for packages with a git source.
-   128|   namesGitShas = listToAttrs (map nameGitSha (filter (pkg: hasGitPrefix pkg.source) depPackages));
-      |                                               ^
-   129|
+  at <nixpkgs> + /pkgs/build-support/rust/import-cargo-lock.nix:125:41:
+   124|   # being evaluated otherwise, since there could be no git dependencies.
+   125|   depCrates = deepSeq gitShaOutputHash (map mkCrate depPackages);
+      |                                         ^
+   126|
 
 … while calling the 'filter' builtin
   at <nixpkgs> + /pkgs/build-support/rust/import-cargo-lock.nix:118:17:
@@ -158,6 +116,6 @@ error:
       |                                               ^
    106|
 
-… while realising the context of path '/nix/store/i5bckbmdbj2fxwqrrhw2p3qzccq9m4yl-source/desktop-tauri/src-tauri/Cargo.lock'
+… while realising the context of path '/nix/store/x57lhdy5my7787paxlrg77jm6ma0dvs7-source/desktop-tauri/src-tauri/Cargo.lock'
 
-error: path '/nix/store/zgiq6bvyas038jkq67wfwwp6jcqgnp12-source.drv' is not valid
+error: path '/nix/store/mjp9wryjr4ch189asxafj2hbddd7kr4i-source.drv' is not valid
