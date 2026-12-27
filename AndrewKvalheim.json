@@ -1,19 +1,19 @@
 {
 "name":"AndrewKvalheim",
-"fetch_time":5.383,
-"eval_time":2.547,
+"fetch_time":7.619,
+"eval_time":2.992,
 "source":{
 "url":"https://codeberg.org/AndrewKvalheim/configuration",
-"rev":"d6850b96a6a3221b53cc3b74dc0dcd8c5e8c5e34",
-"sha256":"02knpbnlyv1xsy9wr15b9n5l249lnqc688m0rpdr198qlzknk58k",
+"rev":"8e0c841a8e930defe9ad72f73362242082a8bfdf",
+"sha256":"1bkbpdav11wmb4lra8dcncjpkxwhql938vq4v8l8mpl2032mri92",
 "date":null
 },
-"source_storepath":"/nix/store/0nq0mm9c7ypqn08ndpvii795mllyxlgk-configuration",
-"nixpkgs_storepath":"/nix/store/7n0b3f9vrs5f2bacyn6rmr4gxzrp08fc-source",
-"nur_combined_rev":"bd55ed51310a472e6d9a5bd53053c3dfe84a52d8",
+"source_storepath":"/nix/store/cs09wj4ch1zj6vc2l5rmfqj0s5yhzsbq-configuration",
+"nixpkgs_storepath":"/nix/store/1byxdfk3i53id4677wbz7482k2xv0wsn-source",
+"nur_combined_rev":"127bb00c96eb7a296e4fa730fd5ce9d80c8066e4",
 "packages":{
 "ai-robots-txt":{
-"drvPath":"/nix/store/qswxiyq74v9b8xfm3kaz7v7h4l59lrzl-ai-robots-txt-2.3.drv",
+"drvPath":"/nix/store/mv2ja1z5kcncagaym5mk3v55bpmwhiw0-ai-robots-txt-2.3.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -85,7 +85,7 @@
 "version":"2.3"
 },
 "apex":{
-"drvPath":"/nix/store/kgjr55kgkz3ib7y7kp6bs6pyx8b10qn3-apex-1.0.0-rc4-unstable-2021-12-09.drv",
+"drvPath":"/nix/store/3cxias5m302mdbbcw4kimkfa5k7ychpd-apex-1.0.0-rc4-unstable-2021-12-09.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -199,7 +199,7 @@
 "version":"0.1"
 },
 "busyserve":{
-"drvPath":"/nix/store/l86adq99fbaqw2d6wbffrl05ibd4wri8-python3.14-busyserve-1.0.3.drv",
+"drvPath":"/nix/store/fjcnk97hph9im5b4kzdynyy0h0v2mhwg-python3.14-busyserve-1.0.3.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -291,7 +291,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/7n0b3f9vrs5f2bacyn6rmr4gxzrp08fc-source/pkgs/development/python-modules/busylight-for-humans/default.nix",
+"file":"/nix/store/1byxdfk3i53id4677wbz7482k2xv0wsn-source/pkgs/development/python-modules/busylight-for-humans/default.nix",
 "line":79
 },
 "name":"python3.14-busyserve-1.0.3",
@@ -356,7 +356,7 @@
 "version":"1.0.3"
 },
 "caddy-with-cache-geoip-route53":{
-"drvPath":"/nix/store/my68w5r12vvxwz8jlski906wph0r0slb-caddy-2.11.9.drv",
+"drvPath":"/nix/store/1igyn4ia96ymvi0yi8qv3bgqp9s24yhb-caddy-2.11.9.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -427,7 +427,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/7n0b3f9vrs5f2bacyn6rmr4gxzrp08fc-source/pkgs/by-name/ca/caddy/package.nix",
+"file":"/nix/store/1byxdfk3i53id4677wbz7482k2xv0wsn-source/pkgs/by-name/ca/caddy/package.nix",
 "line":116
 },
 "name":"caddy-2.11.9",
@@ -502,7 +502,7 @@
 "version":"2.11.9"
 },
 "cc-icons-unicode":{
-"drvPath":"/nix/store/lhki38grhn5w6948chbkrsqsk7dikw78-cc-icons-unicode-0-unstable-2020-09-29.drv",
+"drvPath":"/nix/store/lqzqsvyczy71i2m19amd83p3dainr33v-cc-icons-unicode-0-unstable-2020-09-29.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -575,7 +575,7 @@
 "version":"0-unstable-2020-09-29"
 },
 "ch57x-keyboard-tool":{
-"drvPath":"/nix/store/6xbh2ra9849125nvw3vjaqsk0b6di8yh-ch57x-keyboard-tool-1.8.0.drv",
+"drvPath":"/nix/store/6jcnawpbn8bzp8f203fzlaclwgx4jzf5-ch57x-keyboard-tool-1.8.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -676,7 +676,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./library/ch57x-keyboard-tool.pkg.nix:18",
 "problems":{
@@ -698,7 +699,7 @@
 "version":"1.8.0"
 },
 "chunker":{
-"drvPath":"/nix/store/10sdllg6z54i238kpc875zmdhnqi79r7-chunker-1.22.1.drv",
+"drvPath":"/nix/store/z3xw33780cf6s4bxzwvmnv1fz5gfy5j9-chunker-1.22.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -771,7 +772,7 @@
 "version":"1.22.1"
 },
 "co2monitor":{
-"drvPath":"/nix/store/dga12jfbcz3a2v2yhnssalamswf0knb3-co2monitor-0-unstable-2021-08-10.drv",
+"drvPath":"/nix/store/cidq2w7bngpyhc33vb0h2m52m0d2g9n0-co2monitor-0-unstable-2021-08-10.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -876,7 +877,7 @@
 "version":"0-unstable-2021-08-10"
 },
 "decompiler-mc":{
-"drvPath":"/nix/store/25pd815v4rgn3h774crfpadyhx0af9ry-decompiler-mc-0.9-unstable-2026-01-17.drv",
+"drvPath":"/nix/store/qaxz24whg6fdwlljsk03z8qhvdxr6adf-decompiler-mc-0.9-unstable-2026-01-17.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -971,7 +972,7 @@
 "version":"0.9-unstable-2026-01-17"
 },
 "dmarc-report-notifier":{
-"drvPath":"/nix/store/x7gid71wln7zahva0nb4g0nvh6qx15xa-dmarc-report-notifier-1.2.0.drv",
+"drvPath":"/nix/store/76gn8mqx2gzlklh8f5nlf7qny31521ga-dmarc-report-notifier-1.2.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1113,7 +1114,7 @@
 "version":"1.2.0"
 },
 "doh":{
-"drvPath":"/nix/store/1ajblv5015ixypsqkmlymyn2bz0dpgbg-doh-0.1-unstable-2026-12-16.drv",
+"drvPath":"/nix/store/9p5a8nyi6g6iwsif0gh5qvswhhbd7m7d-doh-0.1-unstable-2026-12-16.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1186,7 +1187,7 @@
 "version":"0.1-unstable-2026-12-16"
 },
 "easy-timeline":{
-"drvPath":"/nix/store/8nkpamslf6fl2212nnk4kx2m9fg74vmw-easy-timeline-1.90-unstable-2024-08-02.drv",
+"drvPath":"/nix/store/yyjikqpwz2a1hxa0jbj9byhph6aa5hnm-easy-timeline-1.90-unstable-2024-08-02.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1260,7 +1261,7 @@
 "version":"1.90-unstable-2024-08-02"
 },
 "fastnbt-tools":{
-"drvPath":"/nix/store/dvz3rjyikvqy5k0cbf2a7aa9pkasbws6-fastnbt-tools-0.27.0.drv",
+"drvPath":"/nix/store/cdpx2msydnx8bjk1va83pk8x580ly1g9-fastnbt-tools-0.27.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -1361,7 +1362,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./library/fastnbt-tools.pkg.nix:14",
 "problems":{
@@ -1383,7 +1385,7 @@
 "version":"0.27.0"
 },
 "fediblockhole":{
-"drvPath":"/nix/store/db9wzssrpr88q0bxkhh0f8cfnrhfpx88-fediblockhole-0.4.6.drv",
+"drvPath":"/nix/store/6vd4l6sgi3jhg8kk78rqkpnccvf25yng-fediblockhole-0.4.6.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1525,7 +1527,7 @@
 "version":"0.4.6"
 },
 "feedbin-tools":{
-"drvPath":"/nix/store/cp5lfwk394xxs5q11ys8ki2d2972b8hy-feedbin-tools-0.1.0-unstable-2023-10-26.drv",
+"drvPath":"/nix/store/nxyva5l88ix6wvrd14zbbma1ha9nx95m-feedbin-tools-0.1.0-unstable-2023-10-26.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1667,7 +1669,7 @@
 "version":"0.1.0-unstable-2023-10-26"
 },
 "git-diff-image":{
-"drvPath":"/nix/store/rxkspzxjf8jqb4d7l9f3n05j45bqk9dh-git-diff-image-0-unstable-2023-09-04.drv",
+"drvPath":"/nix/store/9ymmivy2nvfcr00cx38f9z3svrjkaymb-git-diff-image-0-unstable-2023-09-04.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1740,7 +1742,7 @@
 "version":"0-unstable-2023-09-04"
 },
 "gpx-reduce":{
-"drvPath":"/nix/store/28b41vfybpm6nq5zs14wnkvmjh8pvgvz-gpx-reduce-0-unstable-2026-05-07.drv",
+"drvPath":"/nix/store/pmavjccf3z0s7bip9xys1dn5i65127kk-gpx-reduce-0-unstable-2026-05-07.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1881,7 +1883,7 @@
 "version":"0-unstable-2026-05-07"
 },
 "incremental-compress":{
-"drvPath":"/nix/store/mfag8s868l9sgpg4avfalcp2d434lyfj-incremental-compress-0-unstable-2025-03-30.drv",
+"drvPath":"/nix/store/6g6prgzv1jviw880l47lj22nm99w0c28-incremental-compress-0-unstable-2025-03-30.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1986,7 +1988,7 @@
 "version":"0-unstable-2025-03-30"
 },
 "iptables_exporter":{
-"drvPath":"/nix/store/nvf0hx6342xm5hgvgw3kp8y49zvw427y-iptables_exporter-0.4.0.drv",
+"drvPath":"/nix/store/3r7s37idvvcbhj6w8lss93q9mfijh6fb-iptables_exporter-0.4.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -2100,7 +2102,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./library/iptables_exporter.pkg.nix:16",
 "problems":{
@@ -2122,7 +2125,7 @@
 "version":"0.4.0"
 },
 "josm-imagery-used":{
-"drvPath":"/nix/store/q5p78nbv0gy5b0msf20g825fd5ykzx8f-josm-imagery-used-0.0.1.drv",
+"drvPath":"/nix/store/nwcg1nqyspmgh1nw5695caqpn93i9fg4-josm-imagery-used-0.0.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2194,7 +2197,7 @@
 "version":"0.0.1"
 },
 "josm-plugin-build-env":{
-"drvPath":"/nix/store/zsn4frszcxksjjxv4y2izv97nwrgdfiz-josm-plugin-build-env-19700-36540.drv",
+"drvPath":"/nix/store/j3ighijvnz06cz493nifnqn0rrh910w1-josm-plugin-build-env-19700-36541.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2240,7 +2243,7 @@
 "url":"https://spdx.org/licenses/GPL-2.0-or-later.html"
 },
 "maintainers":[],
-"name":"josm-plugin-build-env-19700-36540",
+"name":"josm-plugin-build-env-19700-36541",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -2250,17 +2253,17 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"josm-plugin-build-env-19700-36540",
+"name":"josm-plugin-build-env-19700-36541",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"josm-plugin-build-env",
 "system":"x86_64-linux",
-"version":"19700-36540"
+"version":"19700-36541"
 },
 "journal-brief":{
-"drvPath":"/nix/store/x5dal735hkpchxx685kqxk9zfn15ycg5-journal-brief-1.1.8.drv",
+"drvPath":"/nix/store/pnnl5a13lv55r84gbmh0s0qajrxf40lv-journal-brief-1.1.8.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2402,7 +2405,7 @@
 "version":"1.1.8"
 },
 "little-a-map":{
-"drvPath":"/nix/store/92kxqwq4kqxp59zl66fzsq55l7j5mbw2-little-a-map-0.13.13.drv",
+"drvPath":"/nix/store/0867rd01q130wipc7w80ylbcza45kjqb-little-a-map-0.13.13.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -2504,7 +2507,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./library/little-a-map.pkg.nix:20",
 "problems":{
@@ -2526,7 +2530,7 @@
 "version":"0.13.13"
 },
 "mark-applier":{
-"drvPath":"/nix/store/5xbagvn7zgvvpml9wx56wilvr0fm2ixj-mark-applier-0.5.0.drv",
+"drvPath":"/nix/store/hv11lw8ivdj5p0ggpf6z6yfmli3gnhbi-mark-applier-0.5.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2621,7 +2625,7 @@
 "version":"0.5.0"
 },
 "meshtastic-url":{
-"drvPath":"/nix/store/0ccy76w3jy40lnpzir06dwj3iwqqj3qm-meshtastic-url.drv",
+"drvPath":"/nix/store/jfhzy96mpg1am4sg3xmzgfhlfj090siq-meshtastic-url.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2675,7 +2679,7 @@
 "version":""
 },
 "minemap":{
-"drvPath":"/nix/store/qsb1ispx96svdnl7866mkxyxn0r5f03b-minemap-1.0.26.drv",
+"drvPath":"/nix/store/pvfqrj2a52sd2jpjcaigll3jpg65bhxa-minemap-1.0.26.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2748,7 +2752,7 @@
 "version":"1.0.26"
 },
 "office-hours":{
-"drvPath":"/nix/store/dbkihfqb3gdpi5h9sqx1yiqrckh4p5qx-office-hours-1.0.0.drv",
+"drvPath":"/nix/store/ak8m4my3bwp2dszddcl68pyslp3fdzaj-office-hours-1.0.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2821,7 +2825,7 @@
 "version":"1.0.0"
 },
 "on-mains-power":{
-"drvPath":"/nix/store/5v6m4v8c8m4kpjk531sk5dlnlqwdc8x0-on-mains-power.drv",
+"drvPath":"/nix/store/7lnk26x0i2y4ir0613dgnha5v80qj5pb-on-mains-power.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -2875,7 +2879,7 @@
 "version":""
 },
 "pngquant-interactive":{
-"drvPath":"/nix/store/5j898wp6q4zqly3cycggbmk4g2kphb99-pngquant-interactive-0.2.1.drv",
+"drvPath":"/nix/store/kc1b17py29m40442f58jz3mfdb59glnw-pngquant-interactive-0.2.1.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -2977,7 +2981,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./library/pngquant-interactive.pkg.nix:26",
 "problems":{
@@ -2999,7 +3004,7 @@
 "version":"0.2.1"
 },
 "rssr":{
-"drvPath":"/nix/store/ljg4sfd7y5yni1rff6xmrvldbxbhs6wm-rssr-0.7.1.drv",
+"drvPath":"/nix/store/wx61hawnhvbwajnagws8z9rf6q32nll9-rssr-0.7.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3071,7 +3076,7 @@
 "version":"0.7.1"
 },
 "sort-domains":{
-"drvPath":"/nix/store/j4ifdlx04pn96r04jllz99xd6rn4kpqq-sort-domains.drv",
+"drvPath":"/nix/store/axwgqa4vch9nvzawyg12z7i8gv6n4yw1-sort-domains.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3125,7 +3130,7 @@
 "version":""
 },
 "spf-check":{
-"drvPath":"/nix/store/rk53awg28a4i946r3x1nzlpkygf2xh6k-spf-check-0-unstable-2023-11-20.drv",
+"drvPath":"/nix/store/iwxcbzadpjvbdlyk6qliwbx5y4b576cy-spf-check-0-unstable-2023-11-20.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3198,7 +3203,7 @@
 "version":"0-unstable-2023-11-20"
 },
 "spf-tree":{
-"drvPath":"/nix/store/xxccxkg8p12qfn2wdxv2bpjkxzq28bwx-spf-tree-0-unstable-2020-12-07.drv",
+"drvPath":"/nix/store/9i48yp04whai65pdr8qiqysd9zfrbijz-spf-tree-0-unstable-2020-12-07.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3302,7 +3307,7 @@
 "version":"0-unstable-2020-12-07"
 },
 "tile-stitch":{
-"drvPath":"/nix/store/132nsrwsmrfgd3ch4n1lhij66jd34mql-tile-stitch-0-unstable-2019-07-10.drv",
+"drvPath":"/nix/store/y2k7dyikmx54qqcq8haxa2mfcj3iyz0f-tile-stitch-0-unstable-2019-07-10.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3374,7 +3379,7 @@
 "version":"0-unstable-2019-07-10"
 },
 "udon":{
-"drvPath":"/nix/store/3ls174zij5by6g9jnhgvl4s2yzs860i7-udon-0.067.drv",
+"drvPath":"/nix/store/7y381wgqzp9zqrcqwq52k6jrq6irbx1m-udon-0.067.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -3516,7 +3521,7 @@
 "version":"0.067"
 },
 "wireguard-vanity-address":{
-"drvPath":"/nix/store/k1f1rdlqf8hnqxpdaidqpfg6is823l83-wireguard-vanity-address-0.4.0.drv",
+"drvPath":"/nix/store/x7m6z0awna447hpmyfsvwamw4g6jlpjs-wireguard-vanity-address-0.4.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -3617,7 +3622,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./library/wireguard-vanity-address.pkg.nix:15",
 "problems":{
