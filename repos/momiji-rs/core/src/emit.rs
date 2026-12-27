@@ -241,6 +241,7 @@ fn emit_node_expanded(
     let indent = indent_for(depth);
     let indent = indent.as_ref();
     match node {
+        OutNode::InvalidCss(_) => unreachable!("deferred CSS checked before serialization"),
         // A module-scope wrapper is transparent: emit its contents in place
         // (the previous-sibling line state flows through the boundary).
         OutNode::ModuleScope { nodes, .. } => {
@@ -250,6 +251,8 @@ fn emit_node_expanded(
             }
             return joined;
         }
+        // Never leaves the module cache.
+        OutNode::ModuleDep(_) => {}
         OutNode::Rule {
             selectors,
             linebreaks,
@@ -389,6 +392,7 @@ fn emit_item_expanded(
     let indent = indent_for(depth);
     let indent = indent.as_ref();
     match item {
+        OutItem::InvalidCss(_) => unreachable!("deferred CSS checked before serialization"),
         OutItem::Decl {
             prop,
             value,
@@ -687,7 +691,7 @@ fn ends_with_own_semicolon(node: &OutNode) -> bool {
 /// nothing — so none of them can be the node that wrote the last byte.
 fn writes_compressed_output(node: &OutNode) -> bool {
     match node {
-        OutNode::Blank => false,
+        OutNode::Blank | OutNode::ModuleDep(_) => false,
         OutNode::Comment(text, _) => is_loud_comment(text),
         OutNode::Rule { items, .. } => items.iter().any(item_writes_compressed),
         // A module splices in transparently, so it is only as visible as its
@@ -869,6 +873,7 @@ fn write_comment_compressed(
 /// separate it from whatever follows (see [`write_items_compressed`]).
 fn write_item_compressed(out: &mut String, item: &OutItem, collector: &mut Option<SmCollector>) -> bool {
     match item {
+        OutItem::InvalidCss(_) => unreachable!("deferred CSS checked before serialization"),
         OutItem::Decl {
             prop,
             value,
@@ -942,17 +947,22 @@ fn write_selectors_compressed(out: &mut String, selectors: &[String]) {
         if i > 0 {
             out.push(',');
         }
-        out.push_str(&crate::selector::compress_selector(sel));
+        out.push_str(&crate::selector::escape_selector_names(
+            &crate::selector::compress_selector(sel),
+        ));
     }
 }
 
 fn emit_node_compressed(out: &mut String, node: &OutNode, collector: &mut Option<SmCollector>) {
     match node {
+        OutNode::InvalidCss(_) => unreachable!("deferred CSS checked before serialization"),
         OutNode::ModuleScope { nodes, .. } => {
             for n in nodes {
                 emit_node_compressed(out, n, collector);
             }
         }
+        // Never leaves the module cache.
+        OutNode::ModuleDep(_) => {}
         OutNode::Rule {
             selectors,
             linebreaks: _,
@@ -1084,6 +1094,7 @@ fn write_selector_list(out: &mut String, selectors: &[String], linebreaks: &[boo
                 out.push(' ');
             }
         }
+        let sel = crate::selector::escape_selector_names(sel);
         if sel.contains('\n') && !indent.is_empty() {
             let mut first = true;
             for line in sel.split('\n') {
@@ -1095,7 +1106,7 @@ fn write_selector_list(out: &mut String, selectors: &[String], linebreaks: &[boo
                 first = false;
             }
         } else {
-            out.push_str(sel);
+            out.push_str(&sel);
         }
     }
 }

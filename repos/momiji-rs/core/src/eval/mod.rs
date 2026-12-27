@@ -59,12 +59,17 @@ type CachedImport = std::rc::Rc<(
     Option<String>,
 )>;
 
-/// Parse imported/`@use`d source with the front-end matching its file syntax.
-fn parse_with_syntax(src: &str, syntax: Syntax) -> Result<crate::ast::Stylesheet, Error> {
+/// Parse source with the front-end matching its syntax.
+/// `dart_sass_2` is [`EvalOptions::dart_sass_2`].
+pub(crate) fn parse_with_syntax(
+    src: &str,
+    syntax: Syntax,
+    dart_sass_2: bool,
+) -> Result<crate::ast::Stylesheet, Error> {
     match syntax {
-        Syntax::Scss => crate::parser::parse(src),
-        Syntax::Css => crate::parser::parse_plain_css(src),
-        Syntax::Sass => crate::sass_parser::parse(src),
+        Syntax::Scss => crate::parser::parse(src, dart_sass_2),
+        Syntax::Css => crate::parser::parse_plain_css(src, dart_sass_2),
+        Syntax::Sass => crate::sass_parser::parse(src, dart_sass_2),
     }
 }
 
@@ -428,6 +433,8 @@ pub(crate) fn linebreaks_slice(lb: &OptLinebreaks) -> &[bool] {
 /// A flattened output node.
 #[derive(Clone)]
 pub(crate) enum OutNode {
+    /// Invalid declaration in a reference. Checked after selector pruning.
+    InvalidCss(Rc<Error>),
     Rule {
         selectors: RuleSelectors,
         /// Per-complex "line break before" flags from the source selector list
@@ -475,6 +482,10 @@ pub(crate) enum OutNode {
         key: String,
         nodes: Vec<OutNode>,
     },
+    /// Where a module's CSS loads another module, by canonical key. Only ever
+    /// in [`Module::css`], before the module's own rules: emitting the module
+    /// puts the dependency's CSS here, or nothing if it is already emitted.
+    ModuleDep(String),
     /// A bare declaration emitted directly inside an at-rule body (e.g.
     /// `@font-face { font-family: x; }`).
     AtDecl {
@@ -647,9 +658,34 @@ enum MergeResult {
     Query(ResolvedQuery),
 }
 
+// Walk only the surviving output in serialization order. The marker follows
+// its declaration through cloning, placeholder removal and media pruning.
+fn check_deferred_css(nodes: &[OutNode]) -> Result<(), Error> {
+    enum Pending<'a> {
+        Node(&'a OutNode),
+        Item(&'a OutItem),
+    }
+    use Pending::*;
+    let mut pending: Vec<_> = nodes.iter().rev().map(Node).collect();
+    while let Some(next) = pending.pop() {
+        match next {
+            Node(OutNode::InvalidCss(e)) | Item(OutItem::InvalidCss(e)) => return Err((**e).clone()),
+            Node(OutNode::ModuleScope { nodes, .. }) => pending.extend(nodes.iter().rev().map(Node)),
+            Node(OutNode::AtRule(rule)) => pending.extend(rule.body.iter().rev().map(Node)),
+            Node(OutNode::Rule { items, .. }) => pending.extend(items.iter().rev().map(Item)),
+            Item(OutItem::NestedRule(rule)) => pending.extend(rule.items.iter().rev().map(Item)),
+            Item(OutItem::NestedAtRule(rule)) => pending.extend(rule.items.iter().rev().map(Item)),
+            _ => {}
+        }
+    }
+    Ok(())
+}
+
 /// An item inside a rule block.
 #[derive(Clone)]
 pub(crate) enum OutItem {
+    /// Invalid declaration in a reference. Checked after selector pruning.
+    InvalidCss(Rc<Error>),
     Decl {
         /// The property name. Shared rather than owned, because a plain
         /// property name (which is nearly all of them) is a single literal in
@@ -872,6 +908,7 @@ impl Sink<'_> {
         match self {
             Sink::Rule { items, .. } => items.push(item),
             Sink::AtRoot { body, .. } => match item {
+                OutItem::InvalidCss(e) => body.push(OutNode::InvalidCss(e)),
                 OutItem::Decl {
                     prop,
                     value,
@@ -908,6 +945,7 @@ impl Sink<'_> {
                     na.items
                         .into_iter()
                         .map(|it| match it {
+                            OutItem::InvalidCss(e) => OutNode::InvalidCss(e),
                             OutItem::Decl {
                                 prop,
                                 value,
@@ -1144,6 +1182,9 @@ pub(crate) struct EvalOptions<'a> {
     /// plain CSS — nesting preserved, `@import "theme"` passed through, no
     /// Sass evaluation — like a `.css` file reached through `@use`.
     pub plain_css: bool,
+    /// Compile under Dart Sass 2.x rules (`Options::__with_dart_sass_2`). So
+    /// far that is slash-separated lists.
+    pub dart_sass_2: bool,
     /// Whether this compile produces a source map. Gates the variable
     /// definition-span bookkeeping (`var_spans` et al.), which only source-map
     /// emission reads: when false the span chain stays empty and every
@@ -1197,13 +1238,9 @@ pub(crate) struct Evaluator<'a> {
     /// load cycle (dart-sass "This file is already being loaded."); a path that
     /// has finished loading may be imported again (`@import` re-evaluates).
     loading: Vec<String>,
-    /// One frame per module being evaluated outside the main tree, innermost
-    /// last: a `meta.load-css` target, and each module first loaded while
-    /// one is evaluated. A module first loaded under a frame is not in the
-    /// main tree yet, so a later plain `@use` of it must still emit it (see
-    /// `Module::emitted_main`). A frame holds the modules its CSS embeds so
-    /// far, transitively (see `Module::embedded`).
-    outside_main: Vec<crate::fxhash::FxHashSet<String>>,
+    /// Reference-only loads defer declaration errors until their CSS survives pruning.
+    loading_reference: bool,
+    has_deferred_css_errors: bool,
     /// Per-compile `@import` cache (dart-sass ImportCache analogue): keyed by
     /// (url, importing dir), holding (resolved key, syntax, parsed sheet).
     import_cache: HashMap<(String, Option<Rc<str>>), CachedImport>,
@@ -1251,6 +1288,11 @@ pub(crate) struct Evaluator<'a> {
     /// `calc(1 + 2)` literal in `@supports (a: calc(1 + 2))`), matching
     /// dart-sass `_inSupportsDeclaration`.
     in_supports_declaration: bool,
+    /// Whether the calculation being evaluated is a global Sass function too
+    /// (`min`, `max`, `round`, `abs`), whose `+` and `-` take a unitless
+    /// operand beside one with a unit (dart-sass `inLegacySassFunction`). Set
+    /// by `Evaluator::eval_calc_as`, which every calculation goes through.
+    calc_legacy: bool,
     /// True while evaluating a plain-CSS (`.css`) module's statements: no
     /// function — user-defined or built-in — is invoked there (dart-sass
     /// `plainCss`); calls re-serialize verbatim. CSS calculations still
@@ -1264,6 +1306,16 @@ pub(crate) struct Evaluator<'a> {
     /// The canonical key of the module currently being evaluated (empty for
     /// the root stylesheet) — stamped onto each registered `@extend`.
     current_module: String,
+    /// Whether a module is being evaluated, not the entry stylesheet. An
+    /// importer may give a module an empty canonical key, so
+    /// `current_module` cannot tell.
+    in_module: bool,
+    /// Whether the module being evaluated has produced a CSS node, as dart
+    /// counts them: a style rule or at-rule counts even when it prints
+    /// nothing, so this can be true for a module with no [`OutNode`]s.
+    has_css: bool,
+    /// Whether it has run a style rule, so whether it can hold an `@extend`.
+    has_rule: bool,
     /// Module dependency edges: user key -> the canonical keys it loads
     /// (via `@use`/`@forward`/`meta.load-css`). An extension whose origin can
     /// reach a module along these edges may rewrite that module's CSS.
@@ -1518,6 +1570,8 @@ struct DiagFrame {
 /// An evaluated user module: its public members plus the bindings it itself
 /// `@use`d (so a `ns.member` lookup can recurse through forwards).
 struct Module {
+    /// Canonical cache key for emitting a first-class module via meta.css.
+    key: String,
     /// Top-level variables (the module's global scope). Shared and mutable so an
     /// outside `ns.$var: value` assignment updates the module and its own
     /// functions/mixins observe the new value on their next call.
@@ -1551,14 +1605,19 @@ struct Module {
     /// ordinary `@use`/`@forward` load). A module first loaded inside an
     /// `@import`/load-css clone has not — the next plain load emits it.
     emitted_main: std::cell::Cell<bool>,
-    /// For a module first evaluated outside the main tree, every module its
-    /// CSS embeds, transitively: a repeat load there embeds none of them
-    /// twice. Empty for any other module.
-    embedded: crate::fxhash::FxHashSet<String>,
-    /// The module's emitted CSS, captured at first evaluation so an
-    /// `@import`-reached module can re-emit it at each import site (dart
-    /// clones the module's CSS tree per import).
+    /// The module's own CSS. Each module it loads is an
+    /// [`OutNode::ModuleDep`] there and holds its own, so a module's CSS is
+    /// stored once and emitted by walking the graph: into the main tree on the
+    /// entry stylesheet's load, and per `@import`/`meta.load-css` copy.
     css: Vec<OutNode>,
+    /// Whether this module or any it loads has CSS (dart's
+    /// `transitivelyContainsCss`).
+    contains_css: bool,
+    /// Whether this module itself ran a style rule. Its scope is then emitted
+    /// even without nodes: the extend pass derives a module's extensions there,
+    /// which can satisfy a mandatory target although nothing is printed. It
+    /// drops the empty scope with its separator.
+    has_rule: bool,
     /// Whether every key of `vars` is already canonical (no `_`), as of when
     /// it held this many keys. See [`Module::vars_canonical`].
     vars_canon: std::cell::Cell<(usize, bool)>,
@@ -2021,7 +2080,8 @@ impl<'a> Evaluator<'a> {
             empty_rc: Rc::from(""),
             options,
             loading: Vec::new(),
-            outside_main: Vec::new(),
+            loading_reference: false,
+            has_deferred_css_errors: false,
             import_cache: HashMap::default(),
             current_url_stamp: 0,
             functions: vec![None],
@@ -2034,10 +2094,14 @@ impl<'a> Evaluator<'a> {
             extends: Vec::new(),
             decl_prefix: None,
             in_supports_declaration: false,
+            calc_legacy: false,
             in_plain_css: false,
             config_is_implicit: false,
             forwarded_globals: HashMap::default(),
             current_module: String::new(),
+            in_module: false,
+            has_css: false,
+            has_rule: false,
             module_deps: RefCell::new(HashMap::default()),
             module_dep_order: RefCell::new(HashMap::default()),
             load_css_copies: RefCell::new(Vec::new()),
@@ -2183,7 +2247,10 @@ impl<'a> Evaluator<'a> {
                 return Err(e);
             }
         }
-        self.apply_extends(out)?;
+        self.apply_extends(out, None)?;
+        if self.has_deferred_css_errors {
+            check_deferred_css(out)?;
+        }
         hoist_css_imports(out);
         self.emit_deprecation_footer();
         Ok(())
@@ -2836,6 +2903,21 @@ impl<'a> Evaluator<'a> {
         if let Some(module) = module {
             self.emit_color_module_compat(name, module, pos, len, pos_args, named);
         }
+        // Measured with 1.109.0 on 2026-12-24. The global opacity()
+        // only warns about global-builtin. Numeric CSS filters use the
+        // separate color-module-compat path above.
+        if (name == "alpha" || (name == "opacity" && module.is_some()))
+            && matches!(
+                pos_args
+                    .first()
+                    .or_else(|| named.iter().find(|(k, _)| k == "color").map(|(_, v)| v)),
+                Some(Value::Color(_))
+            )
+        {
+            let dep = crate::deprecation::Deprecation::color_opacity(name, module.is_some());
+            self.emit_deprecation(&dep, pos, len);
+            return;
+        }
         if !crate::builtins::color_function_deprecates(name) {
             return;
         }
@@ -3467,13 +3549,19 @@ impl<'a> Evaluator<'a> {
                     pos,
                     end_line,
                     value_pos,
+                    value_len,
                 } => {
                     if sink.is_top() {
                         return Err(Error::at("top-level declarations aren't allowed", *pos));
                     }
-                    if let Some(oi) =
-                        self.eval_decl(property, value, *important, *pos, *end_line, *value_pos)?
-                    {
+                    if let Some(oi) = self.eval_decl(
+                        property,
+                        value,
+                        *important,
+                        *pos,
+                        *end_line,
+                        (*value_pos, *value_len),
+                    )? {
                         sink.push_item(oi);
                         self.last_child_invisible = false;
                     }
@@ -3502,7 +3590,11 @@ impl<'a> Evaluator<'a> {
                         self.last_child_invisible = false;
                     }
                 }
-                Stmt::Rule(r) => self.eval_style_rule(r, parents, sink)?,
+                Stmt::Rule(r) => {
+                    self.has_css = true;
+                    self.has_rule = true;
+                    self.eval_style_rule(r, parents, sink)?;
+                }
                 Stmt::If(branches) => {
                     // Evaluate conditions top to bottom; run the first match's
                     // body in a fresh semi-global scope so an assignment to an
@@ -3663,11 +3755,15 @@ impl<'a> Evaluator<'a> {
                 }
                 Stmt::Import { args, .. } => self.eval_imports(args, parents, sink)?,
                 Stmt::AtRule(ar) => {
+                    // A `@charset` written as such is not a CSS node in dart
+                    // (one kept inside a style rule is part of that rule).
+                    self.has_css |= ar.body.is_some() || ar.name != "charset";
                     let lines = self.stamp(ar.lines);
                     self.eval_at_rule(&ar.name, &ar.prelude, ar.body.as_deref(), lines, parents, sink)?;
                     self.last_child_invisible = false;
                 }
                 Stmt::InterpAtRule(ar) => {
+                    self.has_css = true;
                     // The name resolves at eval time; `@keyframes` is the one
                     // rule whose special handling happens here (frame stops).
                     let resolved = self.eval_template(&ar.name)?;
@@ -3692,15 +3788,18 @@ impl<'a> Evaluator<'a> {
                     self.last_child_invisible = false;
                 }
                 Stmt::CssCustomAtRule(ar) => {
+                    self.has_css = true;
                     self.eval_css_custom_at_rule(&ar.name, &ar.prelude, &ar.body, sink)?;
                     self.last_child_invisible = false;
                 }
                 Stmt::Media(m) => {
+                    self.has_css = true;
                     let stamped = self.stamp(m.lines);
                     self.eval_media(&m.query, &m.body, stamped, parents, sink)?;
                     self.last_child_invisible = false;
                 }
                 Stmt::Supports(s) => {
+                    self.has_css = true;
                     let stamped = self.stamp(s.lines);
                     self.eval_supports(&s.condition, &s.body, stamped, parents, sink)?;
                     self.last_child_invisible = false;
@@ -3710,6 +3809,7 @@ impl<'a> Evaluator<'a> {
                     self.last_child_invisible = false;
                 }
                 Stmt::Keyframes(k) => {
+                    self.has_css = true;
                     let lines = self.stamp(k.lines);
                     self.eval_keyframes(&k.name, &k.prelude, &k.body, lines, sink)?;
                     self.last_child_invisible = false;
@@ -4086,6 +4186,16 @@ impl<'a> Evaluator<'a> {
         text
     }
 
+    // Dart Sass 1.109.0 (2026-12-25) validates CSS values at serialization.
+    // Keep the originating file and frames before leaving a reference load.
+    fn invalid_css_value(&mut self, error: Error) -> Result<OutItem, Error> {
+        if !self.loading_reference {
+            return Err(error);
+        }
+        self.has_deferred_css_errors = true;
+        Ok(OutItem::InvalidCss(Rc::new(self.finalize_error(error))))
+    }
+
     fn eval_decl(
         &mut self,
         property: &Template,
@@ -4093,7 +4203,7 @@ impl<'a> Evaluator<'a> {
         important: bool,
         pos: Pos,
         end_line: u32,
-        value_pos: Pos,
+        (value_pos, value_len): (Pos, u16),
     ) -> Result<Option<OutItem>, Error> {
         let name = trim_shared(self.eval_template_shared(property)?);
         let prop = match &self.decl_prefix {
@@ -4107,16 +4217,16 @@ impl<'a> Evaluator<'a> {
         // A map, or a first-class function, mixin or module, is not a valid
         // CSS value, nested inside a list too. The message is built out of
         // line, where it costs `eval_decl` nothing.
-        if let Some(bad) = find_not_css(&value) {
-            return Err(not_a_css_value(bad, pos));
-        }
-        // An empty unbracketed list (`()`, or e.g. `list.join((), ())`) cannot
-        // serialize as a CSS value; a bracketed `[]` is fine, as is any list
-        // with at least one element.
-        if let Value::List(l) = &value {
-            if l.items.is_empty() && !l.bracketed {
-                return Err(Error::at("() isn't a valid CSS value.", pos));
-            }
+        if let Some(error) = find_not_css(&value)
+            .map(|bad| not_a_css_value(bad, value_pos))
+            .or_else(|| {
+                matches!(&value, Value::List(l) if l.items.is_empty() && !l.bracketed)
+                    .then(|| Error::at("() isn't a valid CSS value.", value_pos))
+            })
+        {
+            return self
+                .invalid_css_value(error.with_length(value_len as usize))
+                .map(Some);
         }
         let vstr = self.declared_css(&value);
         // A value that serializes to nothing (an empty unquoted string, an
@@ -4207,22 +4317,25 @@ impl<'a> Evaluator<'a> {
             let value = self.eval_expr(value_expr)?;
             if !matches!(value, Value::Null) {
                 if let Some(bad) = find_not_css(&value) {
-                    return Err(not_a_css_value(bad, ps.pos));
+                    sink.push_item(self.invalid_css_value(
+                        not_a_css_value(bad, ps.value_pos).with_length(ps.value_len as usize),
+                    )?);
+                } else {
+                    let vstr = self.declared_css(&value);
+                    sink.push_item(OutItem::Decl {
+                        prop: full.clone(),
+                        value: vstr,
+                        important: ps.important,
+                        custom: false,
+                        // No usable end line of its own (the value precedes the
+                        // `{…}` block); the trailing-comment rule stays disabled.
+                        lines: SrcLines::default(),
+                        // A property set's leading value carries no mapping today
+                        // (its `lines` are already blank), so neither does its
+                        // value — leaving both unmapped stays self-consistent.
+                        value_span: VarSpan::default(),
+                    });
                 }
-                let vstr = self.declared_css(&value);
-                sink.push_item(OutItem::Decl {
-                    prop: full.clone(),
-                    value: vstr,
-                    important: ps.important,
-                    custom: false,
-                    // No usable end line of its own (the value precedes the
-                    // `{…}` block); the trailing-comment rule stays disabled.
-                    lines: SrcLines::default(),
-                    // A property set's leading value carries no mapping today
-                    // (its `lines` are already blank), so neither does its
-                    // value — leaving both unmapped stays self-consistent.
-                    value_span: VarSpan::default(),
-                });
             }
         }
         let saved = self.decl_prefix.replace(full);
@@ -4346,12 +4459,13 @@ impl<'a> Evaluator<'a> {
                                     // body is dart's "This at-rule is not
                                     // allowed here."); plain CSS has nothing
                                     // to validate.
-                                    let parsed = parse_with_syntax(&src, syntax).and_then(|sheet| {
-                                        if !matches!(syntax, Syntax::Css) {
-                                            validate_declarations(&sheet)?;
-                                        }
-                                        Ok(sheet)
-                                    });
+                                    let parsed = parse_with_syntax(&src, syntax, self.options.dart_sass_2)
+                                        .and_then(|sheet| {
+                                            if !matches!(syntax, Syntax::Css) {
+                                                validate_declarations(&sheet)?;
+                                            }
+                                            Ok(sheet)
+                                        });
                                     let sheet = match parsed {
                                         Ok(sheet) => sheet,
                                         Err(err) => {
@@ -4536,11 +4650,24 @@ impl<'a> Evaluator<'a> {
                             // Render any error before the context restores
                             // below strip its attribution (the `@import`
                             // frame from above is still on the stack).
-                            let result = self
-                                .exec(&sheet.stmts, parents, sink)
+                            // A file that loads modules is evaluated as a
+                            // stylesheet of its own: where its comments go
+                            // around those modules' CSS must not involve the
+                            // importing file's comments.
+                            let mut own_css = Vec::new();
+                            let separate = loads_modules && matches!(sink, Sink::Top(_));
+                            let result = if separate {
+                                self.exec(&sheet.stmts, parents, &mut Sink::Top(&mut own_css))
+                            } else {
+                                self.exec(&sheet.stmts, parents, sink)
+                            };
+                            let result = result
                                 .and_then(|_| self.settle_global_slots(&sheet.stmts))
                                 .map(|_| self.forwarded.finish_variable_views())
                                 .map_err(|e| self.finalize_error(e));
+                            if separate {
+                                splice_nodes(sink, own_css);
+                            }
                             self.leave_call(saved_member);
                             self.current_url = saved_import_url;
                             self.current_source = saved_import_source;
@@ -4688,31 +4815,6 @@ fn expr_has_substitution(e: &Expr) -> bool {
     }
 }
 
-/// Whether an expression tree contains a calculation substitution — a
-/// `var()`/`env()` reference or an interpolation — anywhere within it
-/// (recursing through operations, parentheses, nested calculations, and
-/// lists). Used to decide whether a legacy global math function such as `abs()`
-/// is being used as a CSS calculation (so its argument is preserved) rather
-/// than as the deprecated Sass global.
-fn expr_contains_calc_substitution(e: &Expr) -> bool {
-    if expr_has_substitution(e) {
-        return true;
-    }
-    match e {
-        Expr::Binary { lhs, rhs, .. } => {
-            expr_contains_calc_substitution(lhs) || expr_contains_calc_substitution(rhs)
-        }
-        Expr::Div { lhs, rhs, .. } => {
-            expr_contains_calc_substitution(lhs) || expr_contains_calc_substitution(rhs)
-        }
-        Expr::Unary { operand, .. } => expr_contains_calc_substitution(operand),
-        Expr::Paren(inner) => expr_contains_calc_substitution(inner),
-        Expr::Calc { inner } => expr_contains_calc_substitution(inner),
-        Expr::List { items, .. } => items.iter().any(expr_contains_calc_substitution),
-        _ => false,
-    }
-}
-
 /// Nest module CSS under the style rule enclosing an `@import` (descendant
 /// join on every top-level rule, recursing into at-rule bodies). dart-sass
 /// clones the module's CSS into the current parent; a top-level import
@@ -4782,12 +4884,13 @@ fn reparent_nodes(nodes: Vec<OutNode>, parents: &[String]) -> Vec<OutNode> {
     out
 }
 
-/// Whether an expression contains a SassScript-only operator (`%`, a
-/// comparison, boolean logic) that can never appear in a CSS calculation.
-/// dart-sass's parser then treats the whole call as a plain function rather
-/// than a calculation (`round(7 % 3, 1)` is the legacy one-argument
-/// `math.round` — an arity error).
-fn expr_has_non_calc_op(e: &Expr) -> bool {
+/// Whether an expression contains SassScript that can never appear in a CSS
+/// calculation: an operator such as `%`, a comparison or boolean logic, a sign
+/// on anything but a number, or a literal of another type. dart-sass then
+/// treats the whole call as a plain function rather than a calculation
+/// (`round(7 % 3, 1)` is the legacy one-argument `math.round` — an arity error;
+/// `min("a", 1)` says `"a" is not a number.`). dart-sass `isCalculationSafe`.
+fn expr_is_calc_unsafe(e: &Expr) -> bool {
     match e {
         Expr::Binary { op, lhs, rhs, .. } => {
             matches!(
@@ -4802,13 +4905,39 @@ fn expr_has_non_calc_op(e: &Expr) -> bool {
                     | BinOp::And
                     | BinOp::Or
                     | BinOp::SingleEq
-            ) || expr_has_non_calc_op(lhs)
-                || expr_has_non_calc_op(rhs)
+            ) || expr_is_calc_unsafe(lhs)
+                || expr_is_calc_unsafe(rhs)
         }
-        Expr::Div { lhs, rhs, .. } => expr_has_non_calc_op(lhs) || expr_has_non_calc_op(rhs),
-        Expr::Unary { operand, .. } => expr_has_non_calc_op(operand),
-        Expr::Paren(inner) => expr_has_non_calc_op(inner),
-        Expr::List { items, .. } => items.iter().any(expr_has_non_calc_op),
+        Expr::Div { lhs, rhs, .. } => expr_is_calc_unsafe(lhs) || expr_is_calc_unsafe(rhs),
+        // The parser keeps the sign of a literal (`-1px`) as an operator.
+        Expr::Unary { op, operand } => matches!(op, UnOp::Not) || !matches!(**operand, Expr::Number(..)),
+        Expr::Paren(inner) => expr_is_calc_unsafe(inner),
+        Expr::List {
+            items,
+            sep,
+            bracketed,
+        } => {
+            *bracketed || *sep == ListSep::Comma || items.is_empty() || items.iter().any(expr_is_calc_unsafe)
+        }
+        Expr::QuotedString(_) | Expr::Color(_) | Expr::Bool(_) | Expr::Null | Expr::Map(_) | Expr::Parent => {
+            true
+        }
+        _ => false,
+    }
+}
+
+/// Whether an operand of `e` is an unbracketed slash-separated list literal,
+/// which only Dart Sass 2.x rules produce.
+fn expr_has_slash_list(e: &Expr) -> bool {
+    match e {
+        Expr::List {
+            items,
+            sep,
+            bracketed,
+        } => (*sep == ListSep::Slash && !bracketed) || items.iter().any(expr_has_slash_list),
+        Expr::Binary { lhs, rhs, .. } => expr_has_slash_list(lhs) || expr_has_slash_list(rhs),
+        Expr::Unary { operand, .. } => expr_has_slash_list(operand),
+        Expr::Paren(inner) => expr_has_slash_list(inner),
         _ => false,
     }
 }
@@ -5508,7 +5637,19 @@ fn hoist_css_imports(out: &mut Vec<OutNode>) {
     fn visit(nodes: Vec<OutNode>, imports: &mut Vec<OutNode>, css_seen: &mut bool) -> Vec<OutNode> {
         let mut rest: Vec<OutNode> = Vec::new();
         let mut iter = nodes.into_iter().peekable();
-        // Phase 1: pre-module comment runs and embedded upstream modules.
+        // A module whose whole CSS was pulled leaves the separators around it
+        // behind: the next group's is re-derived like the eval-time one.
+        let mut seam = false;
+        fn add(rest: &mut Vec<OutNode>, mut group: Vec<OutNode>, seam: &mut bool) {
+            if *seam {
+                trim_leading_blanks(&mut group);
+                *seam = group.is_empty();
+                push_group(rest, group);
+            } else {
+                rest.extend(group);
+            }
+        }
+        // Phase 1: pre-module comment runs and upstream modules.
         let mut pending: Vec<OutNode> = Vec::new();
         loop {
             match iter.peek() {
@@ -5524,15 +5665,21 @@ fn hoist_css_imports(out: &mut Vec<OutNode>) {
                     if !*css_seen {
                         imports.extend(pending.drain(..).filter(|n| !matches!(n, OutNode::Blank)));
                     } else {
-                        rest.append(&mut pending);
+                        add(&mut rest, std::mem::take(&mut pending), &mut seam);
                     }
                     let inner_rest = visit(inner, imports, css_seen);
                     if !inner_rest.is_empty() {
                         *css_seen = true;
-                        rest.push(OutNode::ModuleScope {
+                        let scope = OutNode::ModuleScope {
                             key,
                             nodes: inner_rest,
-                        });
+                        };
+                        add(&mut rest, vec![scope], &mut seam);
+                    } else {
+                        while matches!(rest.last(), Some(OutNode::Blank)) {
+                            rest.pop();
+                        }
+                        seam = true;
                     }
                 }
                 _ => break,
@@ -5571,7 +5718,7 @@ fn hoist_css_imports(out: &mut Vec<OutNode>) {
         if own.iter().any(|n| !matches!(n, OutNode::Blank)) {
             *css_seen = true;
         }
-        rest.extend(own);
+        add(&mut rest, own, &mut seam);
         rest
     }
     let original = normalize_out_of_order(std::mem::take(out));
@@ -5658,6 +5805,15 @@ fn push_single_group(out: &mut Vec<OutNode>, node: OutNode) {
     out.push(node);
 }
 
+/// A separator, or a module scope with nothing but separators inside.
+fn invisible_wrapper(n: &OutNode) -> bool {
+    match n {
+        OutNode::Blank => true,
+        OutNode::ModuleScope { nodes, .. } => nodes.iter().all(invisible_wrapper),
+        _ => false,
+    }
+}
+
 fn separate_group(out: &mut Vec<OutNode>, group: &[OutNode]) {
     // A pack-tight or group-end sentinel attaches to the previous group
     // verbatim — no separator logic now; the NEXT group packs tight against
@@ -5671,13 +5827,6 @@ fn separate_group(out: &mut Vec<OutNode>, group: &[OutNode]) {
     // module scope (e.g. a settings module of pure variables) is invisible
     // and must not act as the separator anchor — skip it and keep drilling
     // (uswds/bulma function modules ending in `@use "settings"`).
-    fn invisible_wrapper(n: &OutNode) -> bool {
-        match n {
-            OutNode::Blank => true,
-            OutNode::ModuleScope { nodes, .. } => nodes.iter().all(invisible_wrapper),
-            _ => false,
-        }
-    }
     fn last_effective(n: &OutNode) -> &OutNode {
         if let OutNode::ModuleScope { nodes, .. } = n {
             if let Some(l) = nodes.iter().rev().find(|x| !invisible_wrapper(x)) {
@@ -5707,6 +5856,8 @@ fn separate_group(out: &mut Vec<OutNode>, group: &[OutNode]) {
         Some(
             OutNode::Raw(..) | OutNode::MediaHoist | OutNode::AtRootHoist { .. } | OutNode::AtRootPackTight,
         ) => true,
+        // The separators around a dependency are decided where it is emitted.
+        Some(OutNode::ModuleDep(_)) => true,
         _ => false,
     };
     // A consumed group-end sentinel forces the separator even when popping it
@@ -5717,58 +5868,11 @@ fn separate_group(out: &mut Vec<OutNode>, group: &[OutNode]) {
     }
 }
 
-/// The integer indices a `@for` iterates: ascending or descending, with the
-/// end included (`through`) or excluded (`to`).
-/// Normalize a Sass argument/parameter name: hyphens and underscores are
-/// interchangeable, so `$b-c` and `$b_c` refer to the same parameter. A name
-/// containing CSS escapes is decoded first, so the raw definition spelling
-/// `foo\func` and a call site's canonical `foo\f unc` agree (issue_553) —
-/// dart decodes escapes into the identifier text at parse time.
+/// Dart Sass 1.109.0 (2026-12-24) compares identifier spellings. The
+/// parser canonicalizes source escapes once. Strings passed to meta functions
+/// and rest-map keys retain their own spelling, even when they contain escapes.
 fn normalize_arg_name(name: &str) -> Cow<'_, str> {
-    if name.contains('\\') {
-        return Cow::Owned(decode_ident_escapes(name).replace('_', "-"));
-    }
-    // The common case is a name with no underscore: borrow it untouched
-    // (this runs 4-6x per function call, so the no-alloc path matters).
-    if name.contains('_') {
-        Cow::Owned(name.replace('_', "-"))
-    } else {
-        Cow::Borrowed(name)
-    }
-}
-
-/// Decode CSS escapes (`\66 ` / `\func` / `\\`) to their code points: up to
-/// six hex digits terminated by one optional whitespace, or a literal next
-/// character. NUL decodes to U+FFFD like CSS.
-fn decode_ident_escapes(s: &str) -> String {
-    let mut out = String::with_capacity(s.len());
-    let mut it = s.chars().peekable();
-    while let Some(c) = it.next() {
-        if c != '\\' {
-            out.push(c);
-            continue;
-        }
-        let mut hex = String::new();
-        while hex.len() < 6 && it.peek().is_some_and(|h| h.is_ascii_hexdigit()) {
-            hex.push(it.next().unwrap());
-        }
-        if hex.is_empty() {
-            match it.next() {
-                Some(l) => out.push(l),
-                None => out.push('\\'),
-            }
-        } else {
-            let cp = u32::from_str_radix(&hex, 16).unwrap_or(0xFFFD);
-            out.push(match char::from_u32(cp) {
-                Some('\0') | None => '\u{FFFD}',
-                Some(ch) => ch,
-            });
-            if matches!(it.peek(), Some(' ' | '\t' | '\n')) {
-                it.next();
-            }
-        }
-    }
-    out
+    normalize_var_name(name)
 }
 
 /// Whether `name` is a global CSS-calculation function that dart-sass parses
@@ -5799,7 +5903,7 @@ impl crate::ast::CallFacts {
             eval_global: crate::builtins::EVAL_GLOBAL_NAMES.contains(&c),
             global_replacement: crate::builtins::global_builtin_replacement(c),
             feature_exists: c == "feature-exists",
-            color_deprecates: crate::builtins::color_function_deprecates(c),
+            color_deprecates: c == "alpha" || crate::builtins::color_function_deprecates(c),
             dispatch: crate::builtins::Dispatch::of(c),
             canonical: canonical.map(String::into_boxed_str),
         }
@@ -5826,25 +5930,6 @@ fn is_pure_calc_math_function(name: &str) -> bool {
         "mod", "rem",
     ];
     NAMES.iter().any(|n| name.eq_ignore_ascii_case(n))
-}
-
-/// Whether a calc node carries an opaque operand — a `var()`, interpolation, or
-/// unknown identifier preserved verbatim — anywhere in its tree. Such a node
-/// cannot reduce to a single number, so a math calculation containing it stays
-/// preserved (`sin(2px + var(--c))`).
-fn calc_node_has_opaque(node: &CalcNode) -> bool {
-    // A tree built at run time can be deeper than the stack (#312).
-    if crate::stack::trip() {
-        return true;
-    }
-    match node {
-        CalcNode::Number(_) => false,
-        CalcNode::Str(_) => true,
-        CalcNode::Op { left, right, .. } => calc_node_has_opaque(left) || calc_node_has_opaque(right),
-        // A nested calculation function is already preserved, so a calc holding
-        // it cannot reduce to a single number.
-        CalcNode::Func { .. } => true,
-    }
 }
 
 /// Serialize an unquoted string as dart-sass `_visitUnquotedString` does: each
@@ -5876,7 +5961,7 @@ fn unquoted_string_css(s: &str) -> String {
 /// Whether `name` is a CSS math function that dart-sass parses as a calculation
 /// (and so keeps unsimplified inside a `@supports` declaration). Matched
 /// case-insensitively, mirroring dart-sass's calculation-function set.
-fn is_supports_calc_function(name: &str) -> bool {
+pub(crate) fn is_supports_calc_function(name: &str) -> bool {
     let lower = name.to_ascii_lowercase();
     matches!(
         lower.as_str(),
@@ -6314,6 +6399,7 @@ fn at_body_to_items(nodes: Vec<OutNode>) -> Vec<OutItem> {
     let mut items = Vec::new();
     for n in nodes {
         match n {
+            OutNode::InvalidCss(e) => items.push(OutItem::InvalidCss(e)),
             OutNode::AtDecl {
                 prop,
                 value,
@@ -6360,6 +6446,7 @@ fn at_body_to_items(nodes: Vec<OutNode>) -> Vec<OutItem> {
             // no rule-block item.
             OutNode::Raw(..)
             | OutNode::Blank
+            | OutNode::ModuleDep(_)
             | OutNode::GroupEnd
             | OutNode::MediaHoist
             | OutNode::AtRootHoist { .. }
@@ -7269,7 +7356,9 @@ fn first_media_error(
     type Key<'k> = (&'k str, &'k crate::selector::Complex, &'k crate::selector::Simple);
     let mut index: HashMap<Key<'_>, usize> = HashMap::default();
     let mut groups: Vec<MediaGroup<'_>> = Vec::new();
-    for (j, (pe, ext)) in extends.iter().zip(extensions).enumerate() {
+    for ext in extensions {
+        let j = ext.reg_idx;
+        let pe = &extends[j];
         if !in_media.contains(&pe.target) {
             continue;
         }
@@ -7760,9 +7849,14 @@ fn rewrite_with_scopes(
 }
 
 fn rewrite_nodes(nodes: &mut Vec<OutNode>, plan: &crate::selector::ExtendPlan, scope: &str) {
-    let mut i = 0;
-    while i < nodes.len() {
-        let drop = match &mut nodes[i] {
+    // One pass: `nodes[..kept]` is the result so far and `nodes[next..]` is
+    // still to visit. What lies between was dropped and is truncated at the
+    // end, because removing each node on its own moves the rest of the list
+    // every time (a module without CSS is one dropped scope).
+    let mut kept = 0;
+    let mut next = 0;
+    while next < nodes.len() {
+        let drop = match &mut nodes[next] {
             // Already rewritten (with its own scope) by rewrite_with_scopes;
             // drop the wrapper when nothing visible remains inside (so its
             // group separator doesn't leave a stray blank line). Post-eval,
@@ -7822,7 +7916,7 @@ fn rewrite_nodes(nodes: &mut Vec<OutNode>, plan: &crate::selector::ExtendPlan, s
             _ => false,
         };
         if drop {
-            nodes.remove(i);
+            next += 1;
             // A dropped rule takes its OWN group separator with it — the Blank
             // that follows it (pushed when the next group arrived because this
             // rule had ended a group) — never the Blank before it, which
@@ -7834,27 +7928,33 @@ fn rewrite_nodes(nodes: &mut Vec<OutNode>, plan: &crate::selector::ExtendPlan, s
             // nothing following, is the preceding Blank the dangling one.
             // Inert eval-time markers may trail the dropped rule; look past
             // them for what actually follows.
-            match nodes[i..].iter().position(|n| !n.is_inert_marker()) {
-                Some(k) if matches!(nodes[i + k], OutNode::Blank) => {
-                    nodes.remove(i + k);
+            match nodes[next..].iter().position(|n| !n.is_inert_marker()) {
+                Some(k) if matches!(nodes[next + k], OutNode::Blank) => {
+                    // Close the gap over the markers before it.
+                    nodes[next..=next + k].rotate_right(1);
+                    next += 1;
                 }
                 Some(_) => {}
                 None => {
                     // The preceding node may be an earlier dropped rule's
                     // `GroupEnd`; look back past inert markers too.
-                    if let Some(j) = nodes[..i].iter().rposition(|n| !n.is_inert_marker()) {
+                    if let Some(j) = nodes[..kept].iter().rposition(|n| !n.is_inert_marker()) {
                         if matches!(nodes[j], OutNode::Blank) {
-                            // Removing a PRECEDING node shifts `i` back with it.
-                            nodes.remove(j);
-                            i -= 1;
+                            nodes[j..kept].rotate_left(1);
+                            kept -= 1;
                         }
                     }
                 }
             }
         } else {
-            i += 1;
+            if kept != next {
+                nodes.swap(kept, next);
+            }
+            kept += 1;
+            next += 1;
         }
     }
+    nodes.truncate(kept);
 }
 
 /// True for `@keyframes` and its vendor-prefixed spellings, whose block
@@ -7882,7 +7982,7 @@ fn default_namespace(url: &str, pos: Pos) -> Result<String, Error> {
             pos,
         ));
     }
-    Ok(stem.to_string())
+    Ok(crate::parser::source_name(stem).into_owned())
 }
 
 /// The default namespace of a loaded module, from its canonical key, as
@@ -7970,17 +8070,13 @@ fn forward_var_visibility(
 fn normalize_var_name(name: &str) -> Cow<'_, str> {
     // `-`/`_` are interchangeable; borrow when there is nothing to replace
     // (the overwhelmingly common case).
-    if name.contains('_') {
-        Cow::Owned(name.replace('_', "-"))
-    } else {
-        Cow::Borrowed(name)
-    }
+    crate::parser::fold_underscores(name)
 }
 
 /// Whether a member name is private (dart-sass: a leading `-` or `_`), so it is
 /// not accessible across module boundaries.
 fn is_private_member(name: &str) -> bool {
-    name.starts_with('-') || name.starts_with('_')
+    crate::parser::is_private_name(name)
 }
 
 /// Whether `module` exposes `name` as a built-in mixin, from the same table
@@ -10691,18 +10787,15 @@ mod tests {
         assert_eq!(css.trim_end(), expected);
     }
 
-    /// A module first loaded while a `meta.load-css` copy is evaluated keeps
-    /// the dependencies it loaded embedded in its CSS, for a later `@use` to
-    /// claim them. A repeat edge there must not embed one twice: down a chain
-    /// whose every level uses its predecessor twice, each repeat would clone
-    /// the whole tree below it, doubling the CSS held per level while the
-    /// output stayed the same. Each level also uses the one below its
-    /// predecessor, which that predecessor already embeds: the record of what
-    /// a module embeds is transitive. Counted where it is held, in the cache.
+    /// A module's cached CSS names the modules it loads and holds none of
+    /// theirs, also when it was first loaded in a `meta.load-css` copy. Any
+    /// form that stores a dependency's CSS in its loader doubles the memory
+    /// held per level of a graph whose branches share what is below them,
+    /// while the output stays the same (#306).
     #[test]
-    fn a_repeat_edge_outside_the_main_tree_embeds_its_tree_once() {
+    fn a_cached_module_holds_none_of_its_dependencies_css() {
         const LEVELS: usize = 12;
-        let dir = std::env::temp_dir().join(format!("sasso_repeat_edge_copy_{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sasso_module_css_once_{}", std::process::id()));
         std::fs::create_dir_all(&dir).expect("mkdir");
         std::fs::write(dir.join("_l0.scss"), ".l0 {a: 0}\n").unwrap();
         for k in 1..=LEVELS {
@@ -10719,7 +10812,7 @@ mod tests {
         }
         let imp = crate::FsImporter::new(vec![dir.clone()]);
         let source = format!("@use \"sass:meta\";\n@include meta.load-css(\"l{LEVELS}\");\n");
-        let sheet = crate::parser::parse(&source).expect("parse");
+        let sheet = crate::parser::parse(&source, false).expect("parse");
         let mut ev = Evaluator::new(EvalOptions {
             style: OutputStyle::Expanded,
             importer: Some(&imp),
@@ -10734,29 +10827,27 @@ mod tests {
             quiet_deps: None,
             silenced_deprecations: &[],
             plain_css: false,
+            dart_sass_2: false,
             source_map: false,
         });
         let mut out = Vec::new();
         ev.eval_sheet(&sheet, &mut out).expect("compile");
         let _ = std::fs::remove_dir_all(&dir);
 
-        fn scopes(nodes: &[OutNode]) -> usize {
-            nodes
-                .iter()
-                .map(|n| match n {
-                    OutNode::ModuleScope { nodes, .. } => 1 + scopes(nodes),
-                    _ => 0,
-                })
-                .sum()
-        }
         let cache = ev.module_cache.borrow();
-        let top = cache
-            .iter()
-            .find(|(k, _)| k.ends_with(&format!("_l{LEVELS}.scss")))
-            .map(|(_, m)| m)
-            .expect("the chain's top module is cached");
-        // Each level embeds its predecessor once; once per edge held more
-        // than 2^LEVELS scopes.
-        assert_eq!(scopes(&top.css), LEVELS);
+        assert_eq!(cache.len(), LEVELS + 1);
+        for (key, module) in cache.iter() {
+            let rules = module
+                .css
+                .iter()
+                .filter(|n| matches!(n, OutNode::Rule { .. }))
+                .count();
+            let scopes = module
+                .css
+                .iter()
+                .filter(|n| matches!(n, OutNode::ModuleScope { .. }))
+                .count();
+            assert_eq!((rules, scopes), (1, 0), "{key}");
+        }
     }
 }

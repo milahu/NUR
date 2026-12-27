@@ -11,6 +11,75 @@ Conformance is tracked separately as a ratchet against the official
 
 ## [Unreleased]
 
+### Added
+
+- `meta.load()` returns a live module reference. `@include meta.css()` emits a
+  module's CSS at the include site and checks its extensions there. Unused
+  references leave emitted selectors unchanged. CSS value errors follow
+  declarations through placeholder removal. Each explicit CSS include gets
+  its own copy even inside a legacy import.
+- The Rust and JS deprecation registries accept `deprecation-version`,
+  `color-opacity` and `meta-escape`. Alpha channel calls now report
+  `color-opacity` where Dart Sass 1.109.0 does.
+- An experimental CLI flag, `--experimental-dart-sass-2`, reads `/` as a list
+  separator the way Dart Sass 2.x does. It is incomplete, may change or go
+  away, and leaves the default 1.x behavior alone. `docs/dart-sass-2.md`
+  lists what it covers.
+
+### Changed
+
+- Target Dart Sass 1.109.0 and sass-spec `bcf90e2b`. The expanded suite
+  passes all 14,505 attempted cases and compressed passes 14,503.
+  Identifier escapes, keyword arguments, number units, selector escapes
+  and generic at-rule names follow the updated spelling rules. Attribute
+  names preserve namespace separators and escape private-use characters once.
+  Every spelling of a variable, parameter, function, mixin or namespace name
+  finds the same member (`$\-foo` is `$-foo`), and an escaped leading hyphen
+  no longer makes a module member public.
+- Color conversions and interpolation preserve missing channel groups.
+  Out-of-gamut HWB grays now serialize with `0%` saturation.
+
+### Fixed
+
+- `rgb()`, `hsl()` and `hwb()` reject a slash-separated channels list that
+  does not have exactly two elements, as Dart Sass 1.109.0 does.
+  `rgb(list.slash(1, 2, 3))` used to compile to `rgb(1, 2, 3)`.
+- `min()`, `max()`, `round()`, `pow()` and the other calculation functions
+  evaluate each argument once. `min(next-id(), 99)` used to call `next-id()`
+  twice and use the second result. An argument that `min()`, `max()` or `round()`
+  cannot use is now reported with Dart Sass's message instead of being
+  evaluated again.
+- `sqrt(1px + 1vw)` and the other math calculations keep a sum they cannot
+  fold instead of failing. A math call left in the CSS, such as
+  `sqrt(var(--x))`, is a calculation to `meta.type-of()` and has its argument
+  count and units checked. A user-defined `calc()` now also applies inside
+  `min()`, `round()`, `pow()` and the rest.
+- `min()` and `max()` calls left in the CSS report numbers that cannot be
+  compared: `min(1px, var(--x), 1s)`.
+- `abs()` keeps an argument it cannot reduce to a number, such as
+  `abs(1px + 1vw)` or `abs(foo)`, instead of failing.
+- A function named `calc` that comes from a `@use "…" as *` module or
+  `Options::with_function` replaces the calculation, as a local `@function`
+  does. The name is case-sensitive: `calc` no longer replaces `CALC(1 + 2)`.
+  It may take any arguments, such as `calc(1, 2)` or `calc($x: 1)`.
+  Plain CSS never calls a function that replaces a calculation.
+- After `@use "sass:math" as *`, a call such as `clamp(1, 1 + var(--x), 9)` is
+  the module's function, with its errors, instead of the CSS calculation. A
+  function registered with `Options::with_function` likewise replaces a
+  calculation of its name for every argument, as documented.
+- CSS no longer goes missing when one module is reached through several of
+  `@use`, `@import` and `meta.load-css`. An `@import` copy was dropped when the
+  module was already emitted, and an imported file that loads modules emitted
+  only the first `meta.load-css` of each module. A module's CSS is now stored
+  once and placed by walking the module graph, as dart-sass does, which also
+  removes an extra blank line (#306).
+- Memory no longer doubles with each level of modules that share dependencies
+  under `meta.load-css` or `@import`. The 18-level example of #306 peaked at
+  941 MB and now takes 13 MB (x86-64 Linux, 2026-12-26).
+- A comment before a `@use` or `@forward` of an already loaded module stays
+  with the loading file's own CSS, after every module it loads, as in
+  dart-sass.
+
 ## [0.23.4] - 2026-12-24
 
 ### Changed
