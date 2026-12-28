@@ -193,16 +193,16 @@
   };
   piliplus = {
     pname = "piliplus";
-    version = "2.2.2-pre";
+    version = "2.2.2-pre2";
     src = fetchFromGitHub {
       owner = "bggRGjQaUbCoE";
       repo = "PiliPlus";
-      rev = "2.2.2-pre";
+      rev = "2.2.2-pre2";
       fetchSubmodules = false;
-      sha256 = "sha256-n3c9PJQEJf3dpajpLRM/j6cN3Ipg87EiB0YEVFO0HWI=";
+      sha256 = "sha256-RVZUZWyRQ5f6lrWVF26Kz2/qqplZUu+disfCmwHk8Fg=";
     };
     extract = {
-      "pubspec.lock" = ./. + "/sha256-n3c9PJQEJf3dpajpLRM_j6cN3Ipg87EiB0YEVFO0HWI=/pubspec.lock";
+      "pubspec.lock" = ./. + "/sha256-RVZUZWyRQ5f6lrWVF26Kz2_qqplZUu+disfCmwHk8Fg=/pubspec.lock";
     };
   };
   pipewire-bluez5-lhdc-git = {
@@ -250,21 +250,21 @@
   };
   reboot-to-windows = {
     pname = "reboot-to-windows";
-    version = "b7848938898f30d7d0455c8dcfdadd389e24ed1e";
+    version = "1da6c46ca0a84dffae1d32a96fe880d2932cde4f";
     src = fetchFromGitHub {
       owner = "ccicnce113424";
       repo = "reboot-to-windows";
-      rev = "b7848938898f30d7d0455c8dcfdadd389e24ed1e";
+      rev = "1da6c46ca0a84dffae1d32a96fe880d2932cde4f";
       fetchSubmodules = false;
-      sha256 = "sha256-STPOZeO+SABKp1/B9rOBTvIB5sH+daip8GYGcrZBrlA=";
+      sha256 = "sha256-YzJm0g1QD9OdzdPhoeTVpZyrEe2J2DImXyCM1QYFpI4=";
     };
     cargoLock."Cargo.lock" = {
-      lockFile = ./. + "/sha256-STPOZeO+SABKp1_B9rOBTvIB5sH+daip8GYGcrZBrlA=/Cargo.lock";
+      lockFile = ./. + "/sha256-YzJm0g1QD9OdzdPhoeTVpZyrEe2J2DImXyCM1QYFpI4=/Cargo.lock";
       outputHashes = {
         
       };
     };
-    date = "2026-12-26";
+    date = "2026-12-27";
   };
   splayer-kde-bar-lyc = {
     pname = "splayer-kde-bar-lyc";
@@ -298,39 +298,17 @@
     };
     date = "2026-12-25";
   };
-  svt-av1-essential = {
-    pname = "svt-av1-essential";
-    version = "v4.3.1-fgs_hotfix-Essential";
-    src = fetchFromGitHub {
-      owner = "nekotrix";
-      repo = "SVT-AV1-Essential";
-      rev = "v4.3.1-fgs_hotfix-Essential";
-      fetchSubmodules = false;
-      sha256 = "sha256-INiyAFBtPIcrE8uIIlYNkgc51WEUw7RrB2otlBWNhME=";
-    };
-  };
-  svt-av1-hdr = {
-    pname = "svt-av1-hdr";
-    version = "v4.3.2";
-    src = fetchFromGitHub {
-      owner = "juliobbv-p";
-      repo = "svt-av1-hdr";
-      rev = "v4.3.2";
-      fetchSubmodules = false;
-      sha256 = "sha256-0lGlUFHb8k1KAr8V9jIipn6m63o5x5DSoa2CmCTfEYo=";
-    };
-  };
   uosc-danmaku-git = {
     pname = "uosc-danmaku-git";
-    version = "b1d98d3de600c9e1ecbad5c50d9b4aaa82afa203";
+    version = "74cf7a93bd842fbb19032330ac77ff77dfe7a329";
     src = fetchFromGitHub {
       owner = "Tony15246";
       repo = "uosc_danmaku";
-      rev = "b1d98d3de600c9e1ecbad5c50d9b4aaa82afa203";
+      rev = "74cf7a93bd842fbb19032330ac77ff77dfe7a329";
       fetchSubmodules = false;
-      sha256 = "sha256-67kYXXt++u0RaoLC5PHRMmcRuxnZonB4Dxqcc4rQe+o=";
+      sha256 = "sha256-m6CME3ofTkasdmCgKxnwWrvKEec7BrarcGeMZBrfbqc=";
     };
-    date = "2026-12-24";
+    date = "2026-12-27";
   };
   waywallen-bin = {
     pname = "waywallen-bin";
