@@ -1,19 +1,19 @@
 {
 "name":"shadowrz",
-"fetch_time":0.543,
-"eval_time":0.52,
+"fetch_time":0.42,
+"eval_time":0.64,
 "source":{
 "url":"https://github.com/ShadowRZ/nur-packages",
-"rev":"c978eddbdd4e07e0ba3db82182488490b975682e",
-"sha256":"1zx35dmjn15zkgi2i75336fm5b3hq15zgd691k29na4cxvg8i449",
+"rev":"51f05fe9987a0407bda4a470ae0b4926eee49cae",
+"sha256":"0s52n046d91wzh17i266mcsrj9bcxy2cpgkyjibfw4bg57l009kd",
 "date":null
 },
-"source_storepath":"/nix/store/nby9anbgfb7szks8g4k3sy32l9lqmb1i-source",
-"nixpkgs_storepath":"/nix/store/7n0b3f9vrs5f2bacyn6rmr4gxzrp08fc-source",
-"nur_combined_rev":"6ba231f3b444634d6d0882b9d3b1682be8204646",
+"source_storepath":"/nix/store/a971vxyalxand61l2kz5bfqphvd8cdfj-source",
+"nixpkgs_storepath":"/nix/store/1byxdfk3i53id4677wbz7482k2xv0wsn-source",
+"nur_combined_rev":"65b17c754b56a1315a4a77edb58426ee0091cc98",
 "packages":{
 "canokey-manager":{
-"drvPath":"/nix/store/02a6q6r31c9dyl44acpn09kc5bnqcsiw-canokey-manager-0.2.3.drv",
+"drvPath":"/nix/store/6fcfadgiqx0cijq0xxckfhmzhfjv9rr5-canokey-manager-0.2.3.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -92,7 +92,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/nby9anbgfb7szks8g4k3sy32l9lqmb1i-source/pkgs/canokey-manager/package.nix",
+"file":"/nix/store/a971vxyalxand61l2kz5bfqphvd8cdfj-source/pkgs/canokey-manager/package.nix",
 "line":57
 },
 "name":"canokey-manager-0.2.3",
@@ -154,7 +154,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/canokey-manager/package.nix:52",
 "problems":{},
@@ -171,7 +172,7 @@
 "version":"0.2.3"
 },
 "hanekokoro-mono":{
-"drvPath":"/nix/store/m7dpivjklnpmbrgrbywccyv37z1fszkd-hanekokoro-mono-0.2.4.drv",
+"drvPath":"/nix/store/74m4gv96m8lq7q5lc9kis1ifk78xmj4i-hanekokoro-mono-0.2.4.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -325,7 +326,7 @@
 "version":"0.2.4"
 },
 "hanekokoro-mono-e":{
-"drvPath":"/nix/store/zxa7bqz4lcda04kifdh3sfcwx741w94j-hanekokoro-mono-e-0.2.4.drv",
+"drvPath":"/nix/store/c1rpj464df02xs6b5rvhgiqhkrfx0rnf-hanekokoro-mono-e-0.2.4.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -479,7 +480,7 @@
 "version":"0.2.4"
 },
 "hanekokoro-mono-k":{
-"drvPath":"/nix/store/k6473a68vc0zdcm85il01pxfx79vijj5-hanekokoro-mono-k-0.2.4.drv",
+"drvPath":"/nix/store/vhb6kvvjh9dd6wjdwrn3wm903xnrp753-hanekokoro-mono-k-0.2.4.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -633,7 +634,7 @@
 "version":"0.2.4"
 },
 "hanekokoro-sans":{
-"drvPath":"/nix/store/9y7d2kk05sf2y9ykp9544z59i9r8bw58-hanekokoro-sans-0.2.4.drv",
+"drvPath":"/nix/store/k68il1xz0mmahm7wc6mpmkl3wn5jlzw0-hanekokoro-sans-0.2.4.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -787,7 +788,7 @@
 "version":"0.2.4"
 },
 "kose-font":{
-"drvPath":"/nix/store/ni019magsb88h5zzr346shchz9q7p5l0-kose-font-20210514.drv",
+"drvPath":"/nix/store/hapii9wlxjphpp2kckcxr00q5bmx4nxw-kose-font-20210514.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -941,7 +942,7 @@
 "version":"20210514"
 },
 "maoken-assorted-sans":{
-"drvPath":"/nix/store/53rfwl2y8w32qxb3ayk466yk4qsydrb6-maoken-assorted-sans-1.70.drv",
+"drvPath":"/nix/store/d9y6mm90zw8p0jyh1va8azvvh012h4g6-maoken-assorted-sans-1.70.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1095,7 +1096,7 @@
 "version":"1.70"
 },
 "oct-git":{
-"drvPath":"/nix/store/3qqmcnwva2wd0adgsldkdajlrd6kwbi8-oct-git-0.1.12.drv",
+"drvPath":"/nix/store/sgdckqzanfm5lza4gj5a9nmmvxqprcyy-oct-git-0.1.12.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -1204,7 +1205,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/nby9anbgfb7szks8g4k3sy32l9lqmb1i-source/pkgs/oct-git/package.nix",
+"file":"/nix/store/a971vxyalxand61l2kz5bfqphvd8cdfj-source/pkgs/oct-git/package.nix",
 "line":59
 },
 "name":"oct-git-0.1.12",
@@ -1266,7 +1267,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/oct-git/package.nix:51",
 "problems":{},
@@ -1283,7 +1285,7 @@
 "version":"0.1.12"
 },
 "resource-han-rounded":{
-"drvPath":"/nix/store/08i8962f53l3pfv601nmqpf2km7s23bl-resource-han-rounded-0.990.drv",
+"drvPath":"/nix/store/4djl8ymri87f5k2pfc8bi7rr6x9za5ps-resource-han-rounded-0.990.drv",
 "meta":{
 "available":true,
 "broken":false,

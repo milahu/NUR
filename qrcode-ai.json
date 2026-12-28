@@ -1,19 +1,19 @@
 {
 "name":"qrcode-ai",
-"fetch_time":0.452,
-"eval_time":0.672,
+"fetch_time":0.403,
+"eval_time":0.665,
 "source":{
 "url":"https://github.com/qrcode-ai-com/nix-packages",
-"rev":"59d31d0f847e6cf2fc5ca4dfc059847a901c47dd",
-"sha256":"0i82qj7614yaa0rfnbnidjzfdpwmzh3ds8d9s0cjmm0l5gg0vkh7",
+"rev":"140e012afffb7fdf32ad1d8d6b227274e1c416e2",
+"sha256":"0p7a4c1dzv919nsx59rxzhkz87z7y2b7v70yqakcs0zymqy1ikar",
 "date":null
 },
-"source_storepath":"/nix/store/dz1rikw7gbly8zv1lh240prwylxkvj5a-source",
+"source_storepath":"/nix/store/s60xccq251wqpjv8ksh98wvyidwd4qjs-source",
 "nixpkgs_storepath":"/nix/store/1byxdfk3i53id4677wbz7482k2xv0wsn-source",
-"nur_combined_rev":"70381639e826a505080981139fcf3d83f6b71dc7",
+"nur_combined_rev":"1572158a2389374937480229266f56645e01e9d6",
 "packages":{
 "qrcode-barcode-scanner":{
-"drvPath":"/nix/store/ddp5yhiggzzbkm4qdsppfjlchsqxknpw-qrcode-barcode-scanner-0.15.0.drv",
+"drvPath":"/nix/store/rcmxw76pjzx0y8rzx8npf83ah56hrk8j-qrcode-barcode-scanner-0.16.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -28,7 +28,7 @@
 }
 ],
 "broken":false,
-"changelog":"https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.15.0",
+"changelog":"https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.16.0",
 "description":"Read QR codes, Data Matrix and barcodes from images on the command line",
 "downloadPage":"https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases",
 "homepage":"https://qrcode-ai.com/en-US/qr-code-scanner/cli",
@@ -97,7 +97,7 @@
 "longDescription":"qrscan reads every QR code and barcode in an image file and prints a JSON report. It works\noffline: no account, no upload and no network access. It reads QR Code, Micro QR, rMQR,\nData Matrix, Aztec, PDF417, MaxiCode, EAN, UPC, Code 128, Code 39 and other linear barcodes.\n",
 "mainProgram":"qrscan",
 "maintainers":[],
-"name":"qrcode-barcode-scanner-0.15.0",
+"name":"qrcode-barcode-scanner-0.16.0",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -117,14 +117,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"qrcode-barcode-scanner-0.15.0",
+"name":"qrcode-barcode-scanner-0.16.0",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"qrcode-barcode-scanner",
 "system":"x86_64-linux",
-"version":"0.15.0"
+"version":"0.16.0"
 }
 }
 }
