@@ -2,22 +2,22 @@
 
 stdenv.mkDerivation {
   pname = "access-grub";
-  version = "1.0";
+  version = "1.1";
 
   src = fetchFromGitHub {
     owner = "Boo15mario";
     repo = "access-grub";
-    rev = "main";
-    sha256 = "1y6yvkvvak6s22iiyqrbyg60z8r2xh7nqnq83qhfas7y0x7k7ank";
+    rev = "205824d08036a1f9c482c2c2618600893b706af6";
+    hash = "sha256-SoFg9fclX5pTA2hY/s/TS116J0qa4oJIcATgJ1sWIBg=";
   };
 
   installPhase = ''
     mkdir -p $out
-    cp -r ./red-white-grub/* $out/
-  '' ;
+    cp -r ./access-os-grub/* $out/
+  '';
 
   meta = with lib; {
-    description = "A red and white high-contrast GRUB theme for accessibility.";
+    description = "Dark ocean access-OS GRUB theme with bundled fonts and branding.";
     license = licenses.mit;
     platforms = platforms.all;
   };
