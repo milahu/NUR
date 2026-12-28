@@ -1,0 +1,131 @@
+error:
+… while evaluating attribute 'paths' of derivation 'core-vim-plugins'
+  at <nixpkgs> + /pkgs/build-support/trivial-builders/default.nix:615:9:
+   614|         passAsFile = defaultPassAsFile;
+   615|         paths = mapPaths (path: "${path}${stripPrefix}") paths;
+      |         ^
+   616|         buildCommand = ''
+
+… while calling anonymous lambda
+  at <nixpkgs> + /pkgs/build-support/trivial-builders/default.nix:576:13:
+   575|           map (
+   576|             path:
+      |             ^
+   577|             if path == null then
+
+… from call site
+  at <nixpkgs> + /pkgs/build-support/trivial-builders/default.nix:582:15:
+   581|             else
+   582|               f path
+      |               ^
+   583|           );
+
+… while calling anonymous lambda
+  at <nixpkgs> + /pkgs/build-support/trivial-builders/default.nix:615:27:
+   614|         passAsFile = defaultPassAsFile;
+   615|         paths = mapPaths (path: "${path}${stripPrefix}") paths;
+      |                           ^
+   616|         buildCommand = ''
+
+… while calling the 'derivationStrict' builtin
+  at «nix-internal»/derivation-internal.nix:37:12:
+    36|
+    37|   strict = derivationStrict drvAttrs;
+      |            ^
+    38|
+
+… while evaluating derivation 'vimplugin-lazy.nvim-11.17.5'
+  whose name attribute is located at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:651:11
+
+… while evaluating attribute 'nativeBuildInputs' of derivation 'vimplugin-lazy.nvim-11.17.5'
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:719:11:
+   718|           depsBuildBuild = buildBuildOutputs;
+   719|           nativeBuildInputs = buildHostOutputs;
+      |           ^
+   720|           depsBuildTarget = buildTargetOutputs;
+
+… while calling the 'map' builtin
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:563:13:
+   562|           else
+   563|             map (drv: getDev drv.__spliced.buildHost or drv) (
+      |             ^
+   564|               checkDependencyList "nativeBuildInputs" nativeBuildInputs'
+
+… from call site
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:564:15:
+   563|             map (drv: getDev drv.__spliced.buildHost or drv) (
+   564|               checkDependencyList "nativeBuildInputs" nativeBuildInputs'
+      |               ^
+   565|             );
+
+… while calling 'checkDependencyList''
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:490:26:
+   489|       checkDependencyList' =
+   490|         positions: name: deps:
+      |                          ^
+   491|         if all isSingularDependency deps then
+
+… while evaluating a branch condition
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:491:9:
+   490|         positions: name: deps:
+   491|         if all isSingularDependency deps then
+      |         ^
+   492|           deps
+
+… while calling the 'all' builtin
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:491:12:
+   490|         positions: name: deps:
+   491|         if all isSingularDependency deps then
+      |            ^
+   492|           deps
+
+… while calling 'isSingularDependency'
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:136:26:
+   135|
+   136|   isSingularDependency = dep: dep == null || isDerivation dep || isString dep || isPath dep;
+      |                          ^
+   137|
+
+… in the left operand of the OR (||) operator
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:136:79:
+   135|
+   136|   isSingularDependency = dep: dep == null || isDerivation dep || isString dep || isPath dep;
+      |                                                                               ^
+   137|
+
+… in the left operand of the OR (||) operator
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:136:63:
+   135|
+   136|   isSingularDependency = dep: dep == null || isDerivation dep || isString dep || isPath dep;
+      |                                                               ^
+   137|
+
+… in the left operand of the OR (||) operator
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:136:43:
+   135|
+   136|   isSingularDependency = dep: dep == null || isDerivation dep || isString dep || isPath dep;
+      |                                           ^
+   137|
+
+… from call site
+  at ./pkgs/evi/plugins/utils/vim-utils.nix:441:19:
+   440|
+   441|   eviGenDocHook = callPackage (
+      |                   ^
+   442|     { evi }:
+
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/customisation.nix:312:19:
+   311|     in
+   312|     autoArgs: fn: args:
+      |                   ^
+   313|     let
+
+… while calling the 'abort' builtin
+  at <nixpkgs> + /lib/customisation.nix:334:7:
+   333|       # which is especially relevant with allowAliases = false
+   334|       abort (makeErrorMessage autoArgs fn args fargs unpassedArgs);
+      |       ^
+   335|
+
+error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "evi" at ./pkgs/evi/plugins/utils/vim-utils.nix:442, did you mean "bvi", "eli" or "eva"?'
