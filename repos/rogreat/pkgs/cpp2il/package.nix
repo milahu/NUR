@@ -1,19 +1,19 @@
 {
+  lib,
+  fetchFromGitHub,
   buildDotnetModule,
   dotnetCorePackages,
-  fetchFromGitHub,
-  lib,
 }:
 
 buildDotnetModule (finalAttrs: {
   pname = "cpp2il";
-  version = "2022.1.0-pre-release.21-unstable-2026-11-28";
+  version = "2022.1.0-pre-release.21-unstable-2026-12-24";
 
   src = fetchFromGitHub {
     owner = "SamboyCoding";
     repo = "Cpp2IL";
-    rev = "e57e5d5f1ccf7e59ee8e6ef90c4d267a2ab84d5b";
-    hash = "sha256-wZr8YSsaeyB9TgMAvuh1imhP0F4mucaJaFZ7nbSudgg=";
+    rev = "5dceb929917288f7a956618968da4a9a95e9978f";
+    hash = "sha256-9aZl4BCYA9hX4LVUrhHVy0w7SydBLSoV8JeruR9neHg=";
   };
 
   dotnet-sdk =
@@ -30,17 +30,19 @@ buildDotnetModule (finalAttrs: {
         ;
     };
 
-  projectFile = "Cpp2IL/Cpp2IL.csproj";
-  nugetDeps = ./deps.json;
-
   dotnetInstallFlags = [ "--framework=net10.0" ];
+
   executables = [ "Cpp2IL" ];
 
+  nugetDeps = ./deps.json;
+
+  projectFile = "Cpp2IL/Cpp2IL.csproj";
+
   meta = {
-    homepage = "https://github.com/SamboyCoding/Cpp2IL";
     description = "Work-in-progress tool to reverse unity's IL2CPP toolchain";
-    mainProgram = "Cpp2IL";
+    homepage = "https://github.com/SamboyCoding/Cpp2IL";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ RoGreat ];
+    mainProgram = "Cpp2IL";
   };
 })

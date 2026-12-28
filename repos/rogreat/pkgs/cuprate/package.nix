@@ -1,7 +1,7 @@
 {
-  cmake,
-  fetchFromGitHub,
   lib,
+  fetchFromGitHub,
+  cmake,
   monero-cli,
   openssl,
   pkg-config,
@@ -11,12 +11,12 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cuprate";
-  version = "cuprated-0.0.9";
+  version = "0.0.9";
 
   src = fetchFromGitHub {
     owner = "Cuprate";
     repo = "cuprate";
-    tag = finalAttrs.version;
+    tag = "cuprated-${finalAttrs.version}";
     hash = "sha256-j7swVsxOk52tRrxEBMJLPJgt/btWBXY+xJ5LSYxDHgY=";
     leaveDotGit = true;
     postFetch = ''
@@ -25,12 +25,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
       rm -rf .git
     '';
   };
-
-  cargoHash = "sha256-NDZb/DLNP35EKqsoLz/AallYyeHcm9M+DtNxZzq+PFQ=";
-
-  checkFlags = [
-    "--skip=rpc::client::tests::localhost" # Failed
-  ];
 
   postPatch = ''
     export GITHUB_SHA="$(cat COMMIT)"
@@ -46,21 +40,25 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sqlite
   ];
 
+  cargoHash = "sha256-NDZb/DLNP35EKqsoLz/AallYyeHcm9M+DtNxZzq+PFQ=";
+
+  # https://nixos.org/manual/nixpkgs/stable/#using-community-maintained-rust-toolchains
+  env.RUSTC_BOOTSTRAP = 1;
+
+  checkFlags = [
+    "--skip=rpc::client::tests::localhost" # Failed
+  ];
+
   preCheck = ''
     ln -s ${monero-cli}/bin/monerod monerod
   '';
-
-  env = {
-    # https://doc.rust-lang.org/beta/unstable-book/compiler-environment-variables/RUSTC_BOOTSTRAP.html
-    RUSTC_BOOTSTRAP = 1;
-  };
 
   meta = {
     description = "Modular Monero node written in Rust";
     homepage = "https://cuprate.org";
     license = lib.licenses.agpl3Plus;
     maintainers = with lib.maintainers; [ RoGreat ];
-    mainProgram = "cuprated";
     platforms = lib.platforms.linux;
+    mainProgram = "cuprated";
   };
 })
