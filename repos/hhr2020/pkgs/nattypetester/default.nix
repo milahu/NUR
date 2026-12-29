@@ -8,9 +8,10 @@
   copyDesktopItems,
   makeDesktopItem,
   autoPatchelfHook,
+  versionCheckHook,
   clang,
   lld,
-  icoutils,
+  iconConvTools,
   fontconfig,
   glew,
   libGL,
@@ -26,42 +27,65 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "nattypetester";
-  version = "10.0.10";
+  version = "11.0.0";
 
   src = fetchFromGitHub {
     owner = "HMBSbige";
     repo = "NatTypeTester";
     tag = finalAttrs.version;
-    hash = "sha256-a7KQI0lojoKWQN6F4rD4yFHmURf19ifWhAkr0Yn2TFE=";
+    hash = "sha256-w5d40Fz+u97hHRILBt0MmZFc338lcJolEd1o6f8uARE=";
   };
 
-  projectFile = "src/NatTypeTester.Desktop/NatTypeTester.Desktop.csproj";
+  projectFile = [
+    "src/NatTypeTester.Desktop/NatTypeTester.Desktop.csproj"
+    "src/NatTypeTester.Console/NatTypeTester.Console.csproj"
+  ];
 
   nugetDeps = ./deps.json;
 
-  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  # Both apps target .NET 11, while src/Stun.props still targets .NET 10.
+  dotnet-sdk =
+    with dotnetCorePackages;
+    combinePackages [
+      sdk_11_0
+      sdk_10_0
+    ];
 
   dotnetFlags = [
     "-p:MinVerVersionOverride=${finalAttrs.version}"
+    # PublishSingleFile installs apphosts that expect missing DLLs instead of the NativeAOT binaries.
+    "-p:PublishSingleFile=false"
   ];
 
   selfContainedBuild = true;
+  dotnet-runtime = null;
 
-  executables = [ "NatTypeTester" ];
+  executables = [
+    "NatTypeTester"
+    "NatTypeTester.Console"
+  ];
 
   nativeBuildInputs = [
     autoPatchelfHook
     clang
     lld
     copyDesktopItems
-    icoutils
+    iconConvTools
   ];
 
   buildInputs = [
     (lib.getLib stdenv.cc.cc)
     fontconfig
     zlib
-  ];
+  ]
+  # NativeAOT can link against a newer libunwind ABI than nixpkgs defaults to.
+  ++ lib.filter (
+    dep:
+    builtins.elem (lib.getName dep) [
+      "libunwind"
+      "zstd"
+    ]
+  ) dotnetCorePackages.dotnet_11.vmr.buildInputs;
 
   runtimeDeps = [
     fontconfig
@@ -77,20 +101,8 @@ buildDotnetModule (finalAttrs: {
     zlib
   ];
 
-  # NuGet's signing certificate for the pinned ReactiveUI/Splat packages was
-  # revoked. Nix still verifies every downloaded nupkg against deps.json.
-  env.DOTNET_NUGET_SIGNATURE_VERIFICATION = "false";
-
   postInstall = ''
-    for entry in 16:5 24:10 32:15 48:20 64:25 256:30; do
-      size=''${entry%%:*}
-      index=''${entry##*:}
-      iconDir="$out/share/icons/hicolor/''${size}x''${size}/apps"
-      mkdir -p "$iconDir"
-      icotool --icon --extract --index "$index" \
-        --output "$iconDir/nattypetester.png" \
-        src/NatTypeTester.Views/Assets/icon.ico
-    done
+    icoFileToHiColorTheme src/NatTypeTester.Views/Assets/icon.ico nattypetester "$out"
   '';
 
   desktopItems = [
@@ -105,6 +117,10 @@ buildDotnetModule (finalAttrs: {
       terminal = false;
     })
   ];
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgram = "${placeholder "out"}/bin/NatTypeTester.Console";
 
   passthru.updateScript = nix-update-script { };
 
