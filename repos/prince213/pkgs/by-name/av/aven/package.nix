@@ -22,7 +22,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "aven";
-  version = "0.1.58";
+  version = "0.1.61";
 
   __structuredAttrs = true;
 
@@ -30,10 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "raine";
     repo = "aven";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8Us1Kdg+BTiZqH+qRTxFMm6KMTlDVQUncjDE+TIzxMM=";
+    hash = "sha256-J79N1ldDyViYkcHmx99STc2lbmegCu0EUo7J1vnhBso=";
   };
 
-  cargoHash = "sha256-aZ950NF7GbxsZ4+J3c4GN+i/5tsdPTWvAuGnpmlSYdw=";
+  cargoHash = "sha256-FvsWRQOeOGmLYMl+MDck/0nqkUW8x54/7GTq4ws1NNc=";
 
   nativeBuildInputs = [
     installShellFiles

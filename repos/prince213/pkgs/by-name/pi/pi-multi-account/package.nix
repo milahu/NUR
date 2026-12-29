@@ -6,7 +6,7 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "pi-multi-account";
-  version = "1.29.0";
+  version = "1.30.1";
 
   __structuredAttrs = true;
 
@@ -14,11 +14,11 @@ buildNpmPackage (finalAttrs: {
     owner = "Sarrius";
     repo = "pi-multi-account";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/h0sCwBpzgdJ1h5dOIARod6dSMszcvzJqRM0ktfsHq8=";
+    hash = "sha256-5UgE+b3AuEeWoxl8PYoCXL01YkLI/jShcLEownIEfZw=";
   };
 
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-l5JnIRSl5u5hEFIWTtSS+OIThOBN7au3SLEU4vARGOY=";
+  npmDepsHash = "sha256-0nOOwSZe7m4Ovq4cndMkvG6K6Ol8yMhp577mxEpclbs=";
 
   npmInstallFlags = [ "--omit=dev" ];
 
