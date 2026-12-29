@@ -1,19 +1,19 @@
 {
 "name":"lithon0lne",
-"fetch_time":1.136,
-"eval_time":2.226,
+"fetch_time":1.117,
+"eval_time":1.42,
 "source":{
 "url":"https://codeberg.org/lithon0lne/nix-packages",
-"rev":"a7d91a9e4b6b8aef2834161bf79a0d8ca8289b24",
-"sha256":"0513w4v0mm64whwi12229dxxfpalza5zyvsvz4dmsyy73j98ywzz",
+"rev":"a6ccfa78766b0558e0ab686c1605ce1b921e015d",
+"sha256":"1g0lkkcqx37q9mbn5jsjqzjpkif8j272bhs5ff2spyhmxizvr1gv",
 "date":null
 },
-"source_storepath":"/nix/store/j65s5fbs9w8jb95z3xr0qcl13d8cbdai-nix-packages",
-"nixpkgs_storepath":"/nix/store/bqfdwipzk3c80vmnxk1mr8q861gim7ds-source",
-"nur_combined_rev":"660782c3118d2c4567606eb46035f4ffc196ea77",
+"source_storepath":"/nix/store/3cz7hmd02q9c3idgq21zaj8qwxlprmda-nix-packages",
+"nixpkgs_storepath":"/nix/store/1byxdfk3i53id4677wbz7482k2xv0wsn-source",
+"nur_combined_rev":"90462f7b034da03242643cb0f020706f31951a48",
 "packages":{
 "aim":{
-"drvPath":"/nix/store/47vakd22qhdg4wmyylcghgg7vdwsf472-aim-1.9.0.drv",
+"drvPath":"/nix/store/gng0pirl34rfym54v6f7zlz24pb4vzm3-aim-1.9.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -130,7 +130,7 @@
 "version":"8.10.5"
 },
 "bilibili-tui":{
-"drvPath":"/nix/store/75npz8bnydad2wsb0hnnm59lhqagpm87-bilibili-tui-1.1.0.drv",
+"drvPath":"/nix/store/zgj9g2sj4lfrwf3s1dq6n6cccdsl2nza-bilibili-tui-1.1.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -232,7 +232,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/bilibili-tui/default.nix:45",
 "problems":{
@@ -274,7 +275,7 @@
 "version":"22.3.27"
 },
 "fluent-cursors-theme":{
-"drvPath":"/nix/store/gwjal0aynfxxs5nixp04aq5jhbvq3dnl-fluent-cursors-theme-2026-07-27.drv",
+"drvPath":"/nix/store/6403g97brkgss2msxb051k9hqlwbbdnv-fluent-cursors-theme-2026-07-27.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -403,6 +404,7 @@
 "wasm64-wasip1",
 "wasm32-wasip1",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows",
 "aarch64-uefi",
@@ -428,7 +430,7 @@
 "version":"2026-07-27"
 },
 "fluent-kvantum-theme":{
-"drvPath":"/nix/store/3mlhival2dprnva5k9rzaiimccgi5v64-fluent-kvantum-theme-2021-11-04.drv",
+"drvPath":"/nix/store/ba33dxkqdvgk14d1is7hdp3sg7y8qrq9-fluent-kvantum-theme-2021-11-04.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -548,7 +550,7 @@
 "version":"2021-11-04"
 },
 "fluent-plasma-theme":{
-"drvPath":"/nix/store/1df0y3xilb1ylm6i19631fmclz2s5ybj-fluent-plasma-theme-2021-11-04.drv",
+"drvPath":"/nix/store/2pclla4z02yx7a8vm17jv6w2bwbiyysm-fluent-plasma-theme-2021-11-04.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -668,7 +670,7 @@
 "version":"2021-11-04"
 },
 "fluent-sddm-theme":{
-"drvPath":"/nix/store/f8fic828csjmxm5v381lnnrgws6387y7-fluent-sddm-theme-2021-11-04.drv",
+"drvPath":"/nix/store/cnw194b7zaqaz8bb0rfr4jx4hj16y4ic-fluent-sddm-theme-2021-11-04.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -725,7 +727,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/j65s5fbs9w8jb95z3xr0qcl13d8cbdai-nix-packages/pkgs/fluent-sddm-theme/default.nix",
+"file":"/nix/store/3cz7hmd02q9c3idgq21zaj8qwxlprmda-nix-packages/pkgs/fluent-sddm-theme/default.nix",
 "line":40
 },
 "name":"fluent-sddm-theme-2021-11-04",
@@ -812,7 +814,7 @@
 "version":"2.24.5"
 },
 "ncm-api":{
-"drvPath":"/nix/store/ll69a9g6jhc2jflahxf53jw6q0ps6y2g-ncm-api-4.41.1.drv",
+"drvPath":"/nix/store/8p1kbni8xpz814xsv8244bny2z6444z3-ncm-api-4.41.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -892,6 +894,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows"
 ],
@@ -915,7 +918,7 @@
 "version":"4.41.1"
 },
 "qodercli":{
-"drvPath":"/nix/store/rj22kcya617yjdlzgcaw6l6icfnjpkhf-qodercli-1.1.102.drv",
+"drvPath":"/nix/store/ldfgxan03cj3jyvk1hyaqd5hi7hln6qh-qodercli-1.1.102.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -994,6 +997,7 @@
 "s390x-linux",
 "aarch64-darwin",
 "aarch64-windows",
+"arm64ec-windows",
 "x86_64-windows",
 "i686-windows"
 ],
@@ -1017,7 +1021,7 @@
 "version":"1.1.102"
 },
 "update":{
-"drvPath":"/nix/store/15v23sd39vq6nsrpmfakfcw0r1jlx3pc-update.drv",
+"drvPath":"/nix/store/wgk3cnl2nncqgp86x4275ar6h21hv6g4-update.drv",
 "meta":{
 "available":true,
 "broken":false,

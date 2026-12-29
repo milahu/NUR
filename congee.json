@@ -1,19 +1,19 @@
 {
 "name":"congee",
-"fetch_time":0.562,
-"eval_time":1.765,
+"fetch_time":0.454,
+"eval_time":1.3,
 "source":{
 "url":"https://github.com/congee/nur",
-"rev":"c483cdd49590a2a687745d3002f4456f57653e1b",
-"sha256":"1h3nqsia7i3frv6frikcfwx1c083ij9gkb6ma8i1dng0fbvvhsv9",
+"rev":"a2d9bae0c383f7da33e4e51c7378047a75120524",
+"sha256":"0556qqh686n12d5s76a9p3n0msvgnazxidydajw5hdrpz5b5rlp3",
 "date":null
 },
-"source_storepath":"/nix/store/4dkpgzlrf9q4s96acw6h5g6i2i4p8f1s-source",
-"nixpkgs_storepath":"/nix/store/7n0b3f9vrs5f2bacyn6rmr4gxzrp08fc-source",
-"nur_combined_rev":"c040566a3d5c774f5e06f4ea40039eccdc3fa12c",
+"source_storepath":"/nix/store/qv0xc667gjyccnlbf3g35ndnwbvlh07q-source",
+"nixpkgs_storepath":"/nix/store/1byxdfk3i53id4677wbz7482k2xv0wsn-source",
+"nur_combined_rev":"825d0c98a81dff0a63931109b9a5972b738e4d2a",
 "packages":{
 "astrometry-net":{
-"drvPath":"/nix/store/rgqpa6i9i4n8fb8gqwsy7vczp0plii2w-astrometry-net-0.99.drv",
+"drvPath":"/nix/store/329yv6yv3f6k0z60h03b0rj6kzc9b09s-astrometry-net-0.99.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -72,7 +72,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/4dkpgzlrf9q4s96acw6h5g6i2i4p8f1s-source/pkgs/astrometry-net/default.nix",
+"file":"/nix/store/qv0xc667gjyccnlbf3g35ndnwbvlh07q-source/pkgs/astrometry-net/default.nix",
 "line":156
 },
 "name":"astrometry-net-0.99",
@@ -150,7 +150,7 @@
 "version":"0.99"
 },
 "ccometixline":{
-"drvPath":"/nix/store/w0rzgh693flc7nxd3abm2217xxprd00p-ccometixline-2.0.1.drv",
+"drvPath":"/nix/store/4bv8dpqrkpnmhppp6jgjwvrh68xfh3rk-ccometixline-2.0.1.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -253,7 +253,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/ccometixline/default.nix:34",
 "problems":{
@@ -275,7 +276,7 @@
 "version":"2.0.1"
 },
 "engram":{
-"drvPath":"/nix/store/qg184bkr7bbry2457zzn14dbdmrw3smx-engram-3.9.0.drv",
+"drvPath":"/nix/store/3y9k7f2x5drr8ys5hb3h3zlyiman3v43-engram-3.9.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -334,7 +335,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/4dkpgzlrf9q4s96acw6h5g6i2i4p8f1s-source/pkgs/engram/default.nix",
+"file":"/nix/store/qv0xc667gjyccnlbf3g35ndnwbvlh07q-source/pkgs/engram/default.nix",
 "line":41
 },
 "name":"engram-3.9.0",
@@ -397,7 +398,7 @@
 "version":"3.9.0"
 },
 "gh-image":{
-"drvPath":"/nix/store/7szpidzmqxm69xg335134jzi1v50ycxb-gh-image-1.4.1.drv",
+"drvPath":"/nix/store/5bxm1gxapfb396iv8y0crmy5s4nfk66v-gh-image-1.4.1.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -456,7 +457,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/4dkpgzlrf9q4s96acw6h5g6i2i4p8f1s-source/pkgs/gh-image/default.nix",
+"file":"/nix/store/qv0xc667gjyccnlbf3g35ndnwbvlh07q-source/pkgs/gh-image/default.nix",
 "line":45
 },
 "name":"gh-image-1.4.1",
@@ -529,7 +530,7 @@
 "version":"0.1.6+1"
 },
 "qingjian":{
-"drvPath":"/nix/store/24llcnr0xg64lg75xmn55rqk63g7kqbj-qingjian-0.4.1.drv",
+"drvPath":"/nix/store/q46m34cy0zmkm3hkwc5s454js9mpxk14-qingjian-0.4.1.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -662,7 +663,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/4dkpgzlrf9q4s96acw6h5g6i2i4p8f1s-source/pkgs/qingjian/default.nix",
+"file":"/nix/store/qv0xc667gjyccnlbf3g35ndnwbvlh07q-source/pkgs/qingjian/default.nix",
 "line":265
 },
 "name":"qingjian-0.4.1",
@@ -709,7 +710,7 @@
 "version":"1.2.4"
 },
 "rsql":{
-"drvPath":"/nix/store/0v9lb4azdcm0qam8zg3fb2301bnhy3nm-rsql-0.21.0.drv",
+"drvPath":"/nix/store/whxw71k6dp1zjvz8q3cx7xly557mfxwr-rsql-0.21.0.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -791,7 +792,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/4dkpgzlrf9q4s96acw6h5g6i2i4p8f1s-source/pkgs/rsql/default.nix",
+"file":"/nix/store/qv0xc667gjyccnlbf3g35ndnwbvlh07q-source/pkgs/rsql/default.nix",
 "line":72
 },
 "name":"rsql-0.21.0",
@@ -845,7 +846,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/rsql/default.nix:68",
 "problems":{},
@@ -862,7 +864,7 @@
 "version":"0.21.0"
 },
 "sentry":{
-"drvPath":"/nix/store/d12q52qr4362v420cizpwrz0xh3vs24q-sentry-0.45.0.drv",
+"drvPath":"/nix/store/sca6kj74z2pkgmnvw35h7makcq23cv4s-sentry-0.45.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -921,7 +923,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/4dkpgzlrf9q4s96acw6h5g6i2i4p8f1s-source/pkgs/sentry/default.nix",
+"file":"/nix/store/qv0xc667gjyccnlbf3g35ndnwbvlh07q-source/pkgs/sentry/default.nix",
 "line":118
 },
 "name":"sentry-0.45.0",
@@ -962,7 +964,7 @@
 "version":"1.4.6"
 },
 "some-sass-language-server":{
-"drvPath":"/nix/store/5z8d71awbw8c9yicdq7c5lx2amygiagm-some-sass-language-server-2.3.10.drv",
+"drvPath":"/nix/store/181wvc1af136dpr2j8iqvfriix25y2dg-some-sass-language-server-2.3.10.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -1021,7 +1023,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/4dkpgzlrf9q4s96acw6h5g6i2i4p8f1s-source/pkgs/some-sass-language-server/default.nix",
+"file":"/nix/store/qv0xc667gjyccnlbf3g35ndnwbvlh07q-source/pkgs/some-sass-language-server/default.nix",
 "line":38
 },
 "name":"some-sass-language-server-2.3.10",
