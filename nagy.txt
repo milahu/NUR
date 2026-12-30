@@ -209,39 +209,39 @@ error:
    873|             final:
 
 … while calling 'mkDerivation'
-  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:225:18:
-   224|   */
-   225|   mkDerivation = fnOrAttrs: makeDerivationExtensible (toFunction fnOrAttrs);
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:271:18:
+   270|   */
+   271|   mkDerivation = fnOrAttrs: makeDerivationExtensible (toFunction fnOrAttrs);
       |                  ^
-   226|
+   272|
 
 … from call site
-  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:225:29:
-   224|   */
-   225|   mkDerivation = fnOrAttrs: makeDerivationExtensible (toFunction fnOrAttrs);
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:271:29:
+   270|   */
+   271|   mkDerivation = fnOrAttrs: makeDerivationExtensible (toFunction fnOrAttrs);
       |                             ^
-   226|
+   272|
 
 … while calling 'makeDerivationExtensible'
-  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:229:5:
-   228|   makeDerivationExtensible =
-   229|     rattrs:
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:275:5:
+   274|   makeDerivationExtensible =
+   275|     rattrs:
       |     ^
-   230|     let
+   276|     let
 
 … from call site
-  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:308:22:
-   307|
-   308|       finalPackage = mkDerivationSimple overrideAttrs args;
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:354:22:
+   353|
+   354|       finalPackage = mkDerivationSimple overrideAttrs args;
       |                      ^
-   309|
+   355|
 
 … from call site
-  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:236:14:
-   235|       # An infinite recursion here can be caused by having the attribute names of expression `e` in `.overrideAttrs(finalAttrs: previousAttrs: e)` depend on `finalAttrs`. Only the attribute values of `e` can depend on `finalAttrs`.
-   236|       args = rattrs (args // { inherit finalPackage overrideAttrs; });
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:282:14:
+   281|       # An infinite recursion here can be caused by having the attribute names of expression `e` in `.overrideAttrs(finalAttrs: previousAttrs: e)` depend on `finalAttrs`. Only the attribute values of `e` can depend on `finalAttrs`.
+   282|       args = rattrs (args // { inherit finalPackage overrideAttrs; });
       |              ^
-   237|       #              ^^^^
+   283|       #              ^^^^
 
 … while calling anonymous lambda
   at <nixpkgs> + /lib/customisation.nix:873:13:
@@ -546,8 +546,8 @@ error:
 
 … while calling the 'getFlake' builtin
   at ./pkgs/emacs-packages/brush.nix:11:14:
-    10|   # updated 2026-12-27
-    11|   upstream = builtins.getFlake "github:nagy/emacs-brush/36cc55a82d1abf6396bb1ff320d72794ab7dd3fa";
+    10|   # updated 2026-12-28
+    11|   upstream = builtins.getFlake "github:nagy/emacs-brush/e4e2ddefa877f07b9b7bb22f269516c942ad3a37";
       |              ^
     12| in
 
@@ -580,14 +580,14 @@ error:
     73|
 
 … while calling 'outputs'
-  at /nix/store/lnrny2a1chdmpmf7gr8l382rcars1fac-source/flake.nix:23:5:
+  at /nix/store/7386kag8imsjdhyp4hnfy3p4d83n55jq-source/flake.nix:23:5:
     22|   outputs =
     23|     inputs@{
       |     ^
     24|       flake-parts,
 
 … from call site
-  at /nix/store/lnrny2a1chdmpmf7gr8l382rcars1fac-source/flake.nix:31:5:
+  at /nix/store/7386kag8imsjdhyp4hnfy3p4d83n55jq-source/flake.nix:31:5:
     30|     }:
     31|     flake-parts.lib.mkFlake { inherit inputs; } {
       |     ^

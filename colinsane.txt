@@ -1,17 +1,55 @@
 error:
-… while evaluating attribute 'patchPhase' of derivation 'edb-context-viewer-0.21.6'
-  at ./pkgs/by-name/mkPiExtension/package.nix:83:7:
-    82|       npmDeps = args.npmDeps or npmDeps;
-    83|       patchPhase = ''
-      |       ^
-    84|         runHook prePatch
+… while evaluating attribute 'npmDeps' of derivation 'edb-context-viewer-0.21.6'
+  at <nixpkgs> + /pkgs/build-support/node/build-npm-package/default.nix:90:15:
+    89|     {
+    90|       inherit npmDeps npmBuildScript;
+      |               ^
+    91|
+
+… while calling the 'derivationStrict' builtin
+  at «nix-internal»/derivation-internal.nix:37:12:
+    36|
+    37|   strict = derivationStrict drvAttrs;
+      |            ^
+    38|
+
+… while evaluating derivation 'npm-deps'
+  whose name attribute is located at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:622:11
+
+… while evaluating attribute 'postPatch' of derivation 'npm-deps'
+  at ./pkgs/by-name/mkPiExtension/package.nix:44:9:
+    43|         # integrity fields are redundant with `fetchNpmDeps` own `hash` value anyway.
+    44|         postPatch = ''
+      |         ^
+    45|           echo '{}' > extra-integrities.json
+
+… while evaluating the attribute 'postPatch'
+  at ./pkgs/by-name/edb-context-viewer/package.nix:22:3:
+    21|
+    22|   postPatch = ''
+      |   ^
+    23|     # build/install only the toplevel package we're interested in, not `*`
 
 … from call site
-  at ./pkgs/by-name/mkPiExtension/package.nix:87:17:
-    86|           ${lib.getExe buildPackages.jq} --slurp '.[0] * .[1]' package-lock.json "$npmDeps/extra-integrities.json" \
-    87|             | ${lib.getExe' buildPackages.sponge "sponge"} package-lock.json
-      |                 ^
-    88|         fi
+  at ./pkgs/by-name/edb-context-viewer/package.nix:34:11:
+    33|       packages/edb-context-viewer/package.json \
+    34|       | ${lib.getExe buildPackages.sponge} packages/edb-context-viewer/package.json
+      |           ^
+    35|   '';
+
+… while calling 'getExe'
+  at <nixpkgs> + /lib/meta.nix:526:5:
+   525|   getExe =
+   526|     x:
+      |     ^
+   527|     getExe' x (
+
+… from call site
+  at <nixpkgs> + /lib/meta.nix:527:5:
+   526|     x:
+   527|     getExe' x (
+      |     ^
+   528|       x.meta.mainProgram or (throw "getExe: Package ${
 
 … while calling 'getExe''
   at <nixpkgs> + /lib/meta.nix:566:8:
@@ -49,9 +87,9 @@ error:
   1415|
 
 error: attribute 'sponge' missing
-at ./pkgs/by-name/mkPiExtension/package.nix:87:29:
-    86|           ${lib.getExe buildPackages.jq} --slurp '.[0] * .[1]' package-lock.json "$npmDeps/extra-integrities.json" \
-    87|             | ${lib.getExe' buildPackages.sponge "sponge"} package-lock.json
-      |                             ^
-    88|         fi
+at ./pkgs/by-name/edb-context-viewer/package.nix:34:22:
+    33|       packages/edb-context-viewer/package.json \
+    34|       | ${lib.getExe buildPackages.sponge} packages/edb-context-viewer/package.json
+      |                      ^
+    35|   '';
 Did you mean one of sone, sping or stone?
