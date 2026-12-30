@@ -48,6 +48,7 @@ in
   appimages = import ./appimages.nix { inherit helpers lib; };
   apps = import ./apps.nix { inherit helpers; };
   bundlers = import ./bundlers.nix { inherit helpers; };
+  checkPackages = import ./checkPackages.nix { inherit helpers; };
   checks = import ./checks.nix { inherit helpers; };
   devShells = import ./devShells.nix { inherit helpers; };
   formatter = import ./formatter.nix { inherit helpers; };
@@ -55,5 +56,6 @@ in
   libs = import ./libs.nix { inherit helpers; };
   nixpkgs = import ./nixpkgs.nix { inherit helpers; };
   packages = import ./packages.nix { inherit helpers lib; };
+  releases = import ./releases.nix { inherit helpers; };
   schemas = import ./schemas.nix { inherit helpers; };
 }
