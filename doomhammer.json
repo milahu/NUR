@@ -1,19 +1,19 @@
 {
 "name":"doomhammer",
-"fetch_time":0.918,
-"eval_time":1.052,
+"fetch_time":0.631,
+"eval_time":1.181,
 "source":{
 "url":"https://github.com/doomhammer/nur-packages",
-"rev":"ac68803543e6f14d329762126294c937b6fba2f4",
-"sha256":"1w6av79ym98iivsh0hxcmcqgcpqyrcvks4xlb2pwr7n3w71h3hmx",
+"rev":"c412a3b5b528e3ca1e7576438c741804d71cb95f",
+"sha256":"0d7dwimq11f3fzbx738yddxsrs3qwsycvzl7d4h24z8sj9wgln9c",
 "date":null
 },
-"source_storepath":"/nix/store/g72p30q636wwd7ayh2s0m6aihqfzflv0-source",
-"nixpkgs_storepath":"/nix/store/7n0b3f9vrs5f2bacyn6rmr4gxzrp08fc-source",
-"nur_combined_rev":"2a7d6a5bc9c9b42d7c96be58e5186d1432ab14fe",
+"source_storepath":"/nix/store/d15bkn3yz3brssp9q03990fii3kxpv6g-source",
+"nixpkgs_storepath":"/nix/store/i2k3hlbw09d3jsfqi2prjxjix7vvpx57-source",
+"nur_combined_rev":"6c0d75a96424c301b4014b323c4110fc1f0766df",
 "packages":{
 "discovery-rs":{
-"drvPath":"/nix/store/0b014whln22kg4arj455nr2dyla1z8gw-discovery-rs-v0.1.3.drv",
+"drvPath":"/nix/store/w9ywi9nfvjwsy88k3mwls7kyj8yqrq3g-discovery-rs-v0.1.3.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -114,7 +114,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/discovery-rs/default.nix:18",
 "problems":{
@@ -136,7 +137,7 @@
 "version":""
 },
 "gitpane":{
-"drvPath":"/nix/store/x5lxg9rba9x4an55m8qdfjlddq3rj4qr-gitpane-v0.18.13.drv",
+"drvPath":"/nix/store/qpa14a329hhhfsyivz7fdszg8gpmi4i2-gitpane-v0.18.13.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -237,7 +238,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/gitpane/default.nix:41",
 "problems":{
@@ -269,7 +271,7 @@
 "version":"1.1.1"
 },
 "matui":{
-"drvPath":"/nix/store/qdbmlddhfhdkwaz7m41qh3j3vrwsi5r9-matui-v1.0.2.drv",
+"drvPath":"/nix/store/kph9c5v2wpfyyxij86bqgrymlxhdinah-matui-v1.0.2.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -370,7 +372,8 @@
 "riscv64-netbsd",
 "riscv32-none",
 "x86_64-redox",
-"wasm32-wasip1"
+"wasm32-wasip1",
+"x86_64-uefi"
 ],
 "position":"./pkgs/matui/default.nix:32",
 "problems":{
@@ -412,7 +415,7 @@
 "version":"0-unstable-2026-10-30"
 },
 "powershell-beautifier":{
-"drvPath":"/nix/store/r4izwchy7j3v68kbcjrv6jfvfwc5n958-powershell-beautifier.drv",
+"drvPath":"/nix/store/9hb09r2xd38i1vgkym8kmmzh90bahwnm-powershell-beautifier.drv",
 "meta":{
 "description":"A whitespace reformatter and code cleaner for Windows PowerShell and PowerShell Core",
 "homepage":"https://github.com/DTW-DanWard/PowerShell-Beautifier",
