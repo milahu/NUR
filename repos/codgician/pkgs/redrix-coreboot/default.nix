@@ -36,14 +36,14 @@ let
 in
 gcc14Stdenv.mkDerivation (finalAttrs: {
   pname = "redrix-coreboot";
-  version = "26.12-unstable.62-g53987e624aeb";
+  version = "26.12-unstable.92-gdb7f5f58a6ed";
 
   src = fetchFromGitHub {
     owner = "MrChromebox";
     repo = "coreboot";
-    rev = "53987e624aeb5273092da57b0b8956b7ecf5ed70";
+    rev = "db7f5f58a6ed8078993e45dd8b9d025a1d0b6720";
     fetchSubmodules = true;
-    hash = "sha256-zY2BUrJydlRiP0ehLa5lm0lGJaws7fR97R6FqRte9tQ=";
+    hash = "sha256-JoJBKI+qP/90I2oFJ5cXDb+49zyyMff9v9/E2sKh3v4=";
   };
 
   nativeBuildInputs = [
@@ -80,9 +80,11 @@ gcc14Stdenv.mkDerivation (finalAttrs: {
     chmod -R u+w "$sourceRoot"
   '';
 
-  # Upstream unconditionally fetches/checks out EDK2 even when it is already
-  # present. Nix supplies the complete pinned source before the build instead.
-  patches = [ ./edk2-offline.patch ];
+  patches = [
+    # Upstream unconditionally fetches/checks out EDK2 even when it is already
+    # present. Nix supplies the complete pinned source before the build instead.
+    ./edk2-offline.patch
+  ];
 
   postPatch = ''
     patchShebangs util 3rdparty/vboot payloads/external/edk2

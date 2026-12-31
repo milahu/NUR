@@ -1,0 +1,208 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: codgician <15964984+codgician@users.noreply.github.com>
+Date: Wed, 30 Dec 2026 21:38:33 +0800
+Subject: [PATCH] panvk: Tell a fragment shader with each draw what to clip
+
+A fragment shader that is compiled without its vertex shader, for a
+pipeline library, does not know the clip and cull distances. It tested all
+eight components that could hold one, and relied on those that the vertex
+shader does not write to read as 0. On a Mali-G720, LD_VAR returns garbage
+for the second and third component of a vec4 then. So with one, two, five or
+six distances, fragments vanished at random. Cull distances did nothing.
+
+DXVK's vertex shaders for Direct3D 9 always write six distances: such
+programs lost large parts of their pictures while they drew with linked
+pipelines.
+
+Each draw now passes the limit that each distance must not be below, minus
+infinity for one that is not there. Cull distances travel as -1 or 0 instead
+of 1 or 0, so that both kinds take the same test.
+---
+ src/panfrost/vulkan/panvk_cmd_draw.h     | 17 +++++++++++
+ src/panfrost/vulkan/panvk_nir_lower_gs.c |  4 +--
+ src/panfrost/vulkan/panvk_shader.h       | 10 +++++++
+ src/panfrost/vulkan/panvk_vX_cmd_draw.c  | 11 +++++++
+ src/panfrost/vulkan/panvk_vX_shader.c    | 38 ++++++++++++------------
+ 5 files changed, 59 insertions(+), 21 deletions(-)
+
+diff --git a/src/panfrost/vulkan/panvk_cmd_draw.h b/src/panfrost/vulkan/panvk_cmd_draw.h
+index 83b167f..82c6ebe 100644
+--- a/src/panfrost/vulkan/panvk_cmd_draw.h
++++ b/src/panfrost/vulkan/panvk_cmd_draw.h
+@@ -486,6 +486,23 @@ panvk_select_tiler_hierarchy_mask(const struct panvk_physical_device *phys_dev,
+    return hierarchy_mask;
+ }
+ 
++/* The shader whose clip and cull distances a fragment shader tests that was compiled without it,
++ * NULL for any other fragment shader. On v9+ those of a geometry or tess eval shader do not reach
++ * it yet, and the vertex shader in front of it counts none. */
++static inline const struct panvk_shader_variant *
++panvk_clip_source(const struct panvk_cmd_graphics_state *state)
++{
++   const struct panvk_shader_variant *fs =
++      panvk_shader_only_variant(state->fs.shader);
++   if (!fs || !shader_uses_sysval(fs, graphics, fs.clip_limits))
++      return NULL;
++
++   const struct panvk_shader *gs =
++      state->gs.app_shader ? state->gs.app_shader : state->tess.tes;
++   return PAN_ARCH < 9 && gs ? panvk_shader_only_variant(gs)
++                             : panvk_shader_hw_variant(state->vs.shader);
++}
++
+ static inline bool
+ fs_required(const struct panvk_cmd_graphics_state *state,
+             const struct vk_dynamic_graphics_state *dyn_state)
+diff --git a/src/panfrost/vulkan/panvk_nir_lower_gs.c b/src/panfrost/vulkan/panvk_nir_lower_gs.c
+index f2825d2..b9b89f4 100644
+--- a/src/panfrost/vulkan/panvk_nir_lower_gs.c
++++ b/src/panfrost/vulkan/panvk_nir_lower_gs.c
+@@ -691,7 +691,7 @@ lower_emit_vertex(nir_builder *b, nir_intrinsic_instr *intr, struct lower_gs_sta
+ 
+          /* gl_ClipDistance and gl_CullDistance (compact float arrays): element i goes to
+           * component i % 4 of VARYING_SLOT_CLIP_DIST0 + i / 4, clip distances first, each cull
+-          * distance as an indicator (1 when negative), as panvk_nir_lower_cull_vs stores them
++          * distance as an indicator (-1 when negative), as panvk_nir_lower_cull_vs stores them
+           * from a vertex shader. Combined arrays put gl_CullDistance right after the clip
+           * distances, in CLIP_DIST1 when there are four or more of them. */
+          const bool is_clip = loc == VARYING_SLOT_CLIP_DIST0 || loc == VARYING_SLOT_CLIP_DIST1;
+@@ -708,7 +708,7 @@ lower_emit_vertex(nir_builder *b, nir_intrinsic_instr *intr, struct lower_gs_sta
+                if (v->bit_size != 32)
+                   continue;
+                if (i >= opts->clip_count)
+-                  v = nir_b2f32(b, nir_flt_imm(b, v, 0.0));               nir_def *offset = load_slot_offset(b, st->out_offsets, VARYING_SLOT_CLIP_DIST0 + i / 4);
++                  v = nir_fneg(b, nir_b2f32(b, nir_flt_imm(b, v, 0.0)));               nir_def *offset = load_slot_offset(b, st->out_offsets, VARYING_SLOT_CLIP_DIST0 + i / 4);
+                nir_push_if(b, nir_ine_imm(b, offset, PANVK_GS_SLOT_UNUSED));
+                nir_def *byte = nir_iadd(b, nir_imul(b, slot, st->out_general_stride),
+                                         nir_iadd_imm(b, offset, (i % 4) * 4));
+diff --git a/src/panfrost/vulkan/panvk_shader.h b/src/panfrost/vulkan/panvk_shader.h
+index f27068b..4b88ec0 100644
+--- a/src/panfrost/vulkan/panvk_shader.h
++++ b/src/panfrost/vulkan/panvk_shader.h
+@@ -179,6 +179,8 @@ struct panvk_graphics_sysvals {
+       /* PANVK_GS_MAX_VIEWPORTS x {min x, min y, max x, max y} in pixels, max exclusive: the
+        * scissor of each viewport a geometry shader can name. 0 when none does. */
+       aligned_u64 viewport_rects;
++      /* panvk_clip_limit(), for a fragment shader compiled without the shader before it. */
++      float clip_limits[8];
+    } fs;
+ 
+    struct panvk_input_attachment_info iam[INPUT_ATTACHMENT_MAP_SIZE];
+@@ -627,6 +629,14 @@ panvk_shader_hw_variant(const struct panvk_shader *shader)
+    return &shader->variants[0];
+ }
+ 
++/* A fragment goes where one of its clip or cull distances, i counting through both, is below this
++ * (panvk_nir_lower_cull_vs). Nothing is below the limit of one that is not there. */
++static inline float
++panvk_clip_limit(unsigned i, unsigned clip_count, unsigned cull_count)
++{
++   return i < clip_count ? 0.0f : i < clip_count + cull_count ? -0.9999f : -INFINITY;
++}
++
+ static inline uint64_t
+ panvk_shader_variant_get_dev_addr(const struct panvk_shader_variant *shader)
+ {
+diff --git a/src/panfrost/vulkan/panvk_vX_cmd_draw.c b/src/panfrost/vulkan/panvk_vX_cmd_draw.c
+index 04493db..9dc1b4a 100644
+--- a/src/panfrost/vulkan/panvk_vX_cmd_draw.c
++++ b/src/panfrost/vulkan/panvk_vX_cmd_draw.c
+@@ -948,6 +948,17 @@ panvk_per_arch(cmd_prepare_draw_sysvals)(struct panvk_cmd_buffer *cmdbuf,
+    set_gfx_sysval(cmdbuf, dirty_sysvals, vs.first_vertex, info->vertex.base);
+    set_gfx_sysval(cmdbuf, dirty_sysvals, vs.base_instance, info->instance.base);
+ 
++   if (gfx_state_dirty(cmdbuf, VS) || gfx_state_dirty(cmdbuf, GS) ||
++       gfx_state_dirty(cmdbuf, FS)) {
++      const struct panvk_shader_variant *prev =
++         panvk_clip_source(&cmdbuf->state.gfx);
++
++      for (unsigned i = 0; prev && i < 8; i++) {
++         set_gfx_sysval(cmdbuf, dirty_sysvals, fs.clip_limits[i],
++                        panvk_clip_limit(i, prev->gs.vs_clip_count, prev->gs.vs_cull_count));
++      }
++   }
++
+ #if PAN_ARCH < 9
+    set_gfx_sysval(cmdbuf, dirty_sysvals, vs.raw_vertex_offset,
+                   info->vertex.raw_offset);
+diff --git a/src/panfrost/vulkan/panvk_vX_shader.c b/src/panfrost/vulkan/panvk_vX_shader.c
+index f9108f1..87226fd 100644
+--- a/src/panfrost/vulkan/panvk_vX_shader.c
++++ b/src/panfrost/vulkan/panvk_vX_shader.c
+@@ -2106,14 +2106,14 @@ static const struct vk_shader_ops panvk_shader_ops;
+  * A clip distance is exact that way -- the interpolated distance is negative exactly where the
+  * clipped part of the primitive is. A cull distance is not: the primitive goes only when EVERY
+  * vertex is negative, and an interpolated distance is also negative near a single negative
+- * vertex. So the vertex shader writes each cull distance as an indicator instead, 1 for negative
+- * and 0 otherwise. Interpolated with weights that sum to one, it reaches 1 only when all three
+- * vertices are negative, which is the test the fragment shader makes.
++ * vertex. So the vertex shader writes each cull distance as an indicator instead, -1 for negative
++ * and 0 otherwise. Interpolated with weights that sum to one, it reaches -1 only when all three
++ * vertices are negative. So the fragment shader makes the same test for both, with another limit
++ * (panvk_clip_limit).
+  *
+  * A fragment shader compiled without its vertex shader (graphics pipeline libraries) does not
+- * know which slots are which, and tests all 8 as clip distances: an indicator is never negative
+- * and a slot the vertex shader does not write reads as 0, so clipping stays exact and culling
+- * waits for the linked pipeline.
++ * know which slots are which, and one that was not written may read as anything. So each draw
++ * tells it the limits (fs.clip_limits).
+  */
+ static bool
+ panvk_nir_lower_cull_vs(nir_shader *nir, unsigned clip_count)
+@@ -2146,7 +2146,7 @@ panvk_nir_lower_cull_vs(nir_shader *nir, unsigned clip_count)
+             nir_def *index = nir_iadd_imm(&b, d->arr.index.ssa,
+                                           (var->data.location - VARYING_SLOT_CLIP_DIST0) * 4 +
+                                              var->data.location_frac);
+-            nir_def *cull = nir_b2f32(&b, nir_flt_imm(&b, v, 0.0));
++            nir_def *cull = nir_fneg(&b, nir_b2f32(&b, nir_flt_imm(&b, v, 0.0)));
+             nir_def *out = nir_bcsel(&b, nir_uge_imm(&b, index, clip_count), cull, v);
+             nir_src_rewrite(&intr->src[1], out);
+             progress = true;
+@@ -2285,10 +2285,12 @@ gs_builtin_outputs(const nir_shader *nir, struct panvk_shader_variant *variant)
+       variant->gs.outputs_written |= BITFIELD64_BIT(VARYING_SLOT_CLIP_DIST1);
+ }
+ 
++/* Negative counts: unknown here, each draw tells the limits. */
+ static bool
+-panvk_nir_lower_clip_cull_fs(nir_shader *nir, unsigned clip_count, unsigned cull_count)
++panvk_nir_lower_clip_cull_fs(nir_shader *nir, int clip_count, int cull_count)
+ {
+-   const unsigned total = clip_count + cull_count;
++   const bool by_draw = clip_count < 0;
++   const unsigned total = by_draw ? 8 : clip_count + cull_count;
+    if (!total)
+       return false;
+ 
+@@ -2311,8 +2313,10 @@ panvk_nir_lower_clip_cull_fs(nir_shader *nir, unsigned clip_count, unsigned cull
+       if (!vals[i / 4])
+          vals[i / 4] = nir_load_var(&b, in[i / 4]);
+       nir_def *v = nir_channel(&b, vals[i / 4], i % 4);
+-      nir_def *out = i < clip_count ? nir_flt_imm(&b, v, 0.0) : nir_fge_imm(&b, v, 0.9999);
+-      kill = nir_ior(&b, kill, out);
++      nir_def *limit = by_draw
++                          ? load_sysval(&b, graphics, 32, fs.clip_limits[i])
++                          : nir_imm_float(&b, panvk_clip_limit(i, clip_count, cull_count));
++      kill = nir_ior(&b, kill, nir_flt(&b, v, limit));
+    }
+    nir_discard_if(&b, kill);
+ 
+@@ -2606,14 +2610,10 @@ panvk_compile_shader(struct panvk_device *dev,
+                &variant->fs.tile_image_s_read);
+ 
+       /* Clip and cull distances, see panvk_nir_lower_clip_cull_fs. Unknown counts (a fragment
+-       * shader compiled on its own) test all 8 as clip distances, when the application may
+-       * use them at all. */
+-      if (prev_clip_count < 0) {
+-         const bool may_clip = dev->vk.enabled_features.shaderClipDistance ||
+-                               dev->vk.enabled_features.shaderCullDistance;
+-         prev_clip_count = may_clip ? 8 : 0;
+-         prev_cull_count = 0;
+-      }
++       * shader compiled on its own) are left to the draw, when the application may use any. */
++      if (prev_clip_count < 0 && !dev->vk.enabled_features.shaderClipDistance &&
++          !dev->vk.enabled_features.shaderCullDistance)
++         prev_clip_count = prev_cull_count = 0;
+       NIR_PASS(_, nir, panvk_nir_lower_clip_cull_fs, prev_clip_count, prev_cull_count);
+       if (prev_gs_viewport)
+          NIR_PASS(_, nir, panvk_nir_lower_viewport_scissor_fs);
