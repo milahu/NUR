@@ -1,0 +1,171 @@
+error:
+… from call site
+  at <nixpkgs> + /lib/attrsets.nix:1706:11:
+  1705|         zipAttrsWith (
+  1706|           name: values:
+      |           ^
+  1707|           let
+
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/attrsets.nix:1706:17:
+  1705|         zipAttrsWith (
+  1706|           name: values:
+      |                 ^
+  1707|           let
+
+… while calling the 'head' builtin
+  at <nixpkgs> + /lib/attrsets.nix:1711:13:
+  1710|           if length values == 1 || pred here (elemAt values 1) (head values) then
+  1711|             head values
+      |             ^
+  1712|           else
+
+… while calling anonymous lambda
+  at ./lib/default.nix:67:22:
+    66|     pkgs: dir:
+    67|     lib.mapAttrs (_: f: f { }) (
+      |                      ^
+    68|       lib.fix (
+
+… from call site
+  at ./lib/default.nix:67:25:
+    66|     pkgs: dir:
+    67|     lib.mapAttrs (_: f: f { }) (
+      |                         ^
+    68|       lib.fix (
+
+… while calling 'value'
+  at ./lib/default.nix:75:15:
+    74|             value =
+    75|               _:
+      |               ^
+    76|               lib.callPackageWith (lib.recursiveUpdate pkgs (lib.mapAttrs (_: f: f { }) nurPkgs)) (
+
+… from call site
+  at ./lib/default.nix:76:15:
+    75|               _:
+    76|               lib.callPackageWith (lib.recursiveUpdate pkgs (lib.mapAttrs (_: f: f { }) nurPkgs)) (
+      |               ^
+    77|                 lib.concatStringsSep
+
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/customisation.nix:312:19:
+   311|     in
+   312|     autoArgs: fn: args:
+      |                   ^
+   313|     let
+
+… while calling a functor (an attribute set with a '__functor' attribute)
+  at <nixpkgs> + /lib/customisation.nix:327:7:
+   326|     if unpassedArgs == { } || all (value: value) (attrValues unpassedArgs) then
+   327|       makeOverridable f allArgs
+      |       ^
+   328|     else
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:157:9:
+   156|       mirrorArgs = g: {
+   157|         __functor = self: g;
+      |         ^
+   158|         __functionArgs = fArgs;
+
+… while calling 'f''
+  at <nixpkgs> + /lib/customisation.nix:162:9:
+   161|       f' =
+   162|         origArgs:
+      |         ^
+   163|         let
+
+… while evaluating a branch condition
+  at <nixpkgs> + /lib/customisation.nix:178:9:
+   177|         in
+   178|         if isAttrs result then
+      |         ^
+   179|           result
+
+… while calling the 'isAttrs' builtin
+  at <nixpkgs> + /lib/customisation.nix:178:12:
+   177|         in
+   178|         if isAttrs result then
+      |            ^
+   179|           result
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:164:20:
+   163|         let
+   164|           result = f origArgs;
+      |                    ^
+   165|
+
+… while calling anonymous lambda
+  at ./pkgs/lnvda/package.nix:1:1:
+     1| {
+      | ^
+     2|   lib,
+
+… from call site
+  at ./pkgs/lnvda/package.nix:365:2:
+   364| in
+   365| (callPackage "${src}/nix/linda.nix" {
+      |  ^
+   366|   inherit
+
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/customisation.nix:312:19:
+   311|     in
+   312|     autoArgs: fn: args:
+      |                   ^
+   313|     let
+
+… while evaluating a branch condition
+  at <nixpkgs> + /lib/customisation.nix:326:5:
+   325|     # if nonempty, check if the function has defaults for those other args
+   326|     if unpassedArgs == { } || all (value: value) (attrValues unpassedArgs) then
+      |     ^
+   327|       makeOverridable f allArgs
+
+… in the left operand of the OR (||) operator
+  at <nixpkgs> + /lib/customisation.nix:326:28:
+   325|     # if nonempty, check if the function has defaults for those other args
+   326|     if unpassedArgs == { } || all (value: value) (attrValues unpassedArgs) then
+      |                            ^
+   327|       makeOverridable f allArgs
+
+… while calling the 'removeAttrs' builtin
+  at <nixpkgs> + /lib/customisation.nix:322:22:
+   321|       # arguments that weren't passed automatically to the function
+   322|       unpassedArgs = removeAttrs fargs (attrNames allArgs);
+      |                      ^
+   323|
+
+… from call site
+  at <nixpkgs> + /lib/customisation.nix:315:15:
+   314|       f = if isFunction fn then fn else import fn;
+   315|       fargs = functionArgs f;
+      |               ^
+   316|
+
+… while calling anonymous lambda
+  at <nixpkgs> + /lib/trivial.nix:1109:5:
+  1108|     in
+  1109|     f:
+      |     ^
+  1110|     if f ? __functor then
+
+… while evaluating a branch condition
+  at <nixpkgs> + /lib/trivial.nix:1110:5:
+  1109|     f:
+  1110|     if f ? __functor then
+      |     ^
+  1111|       f.__functionArgs or (
+
+… while calling the 'import' builtin
+  at <nixpkgs> + /lib/customisation.nix:314:41:
+   313|     let
+   314|       f = if isFunction fn then fn else import fn;
+      |                                         ^
+   315|       fargs = functionArgs f;
+
+… while realising the context of path '/nix/store/qsq0hy8b87d9kgqkx1p0c2k290517vby-source/nix/linda.nix'
+
+error: path '/nix/store/pyr4fg33nzi1lmr8k79lyzw59mzj71yv-source.drv' is not valid
