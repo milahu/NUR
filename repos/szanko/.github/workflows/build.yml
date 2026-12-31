@@ -35,18 +35,18 @@ jobs:
         cachixName:
           - szanko
         nixPath:
-          - nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/heads/nixpkgs-unstable.tar.gz
-          - nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/heads/nixos-unstable.tar.gz
-          - nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/heads/nixos-25.11.tar.gz
-          - nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/heads/nixos-26.05.tar.gz
-          - nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/heads/nixos-26.11.tar.gz
+          # - nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/heads/nixpkgs-unstable.tar.gz
+          - nixpkgs=https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst
+          - nixpkgs=https://channels.nixos.org/nixos-25.11/nixexprs.tar.xz
+          - nixpkgs=https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst
+          - nixpkgs=https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst
           #- nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/heads/nixos-25.05.tar.gz
     runs-on: ubuntu-latest
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v7
+      uses: actions/checkout@v7.0.1
     - name: Install nix
-      uses: cachix/install-nix-action@v32
+      uses: cachix/install-nix-action@v32.1.1
       with:
         nix_path: "${{ matrix.nixPath }}"
         extra_nix_config: |
