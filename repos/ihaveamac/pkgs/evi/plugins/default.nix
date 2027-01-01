@@ -3,16 +3,16 @@
   callPackage,
   config,
   lib,
-  vimUtils,
-  vim,
+  eviUtils,
+  evi,
   llvmPackages,
   neovimUtils,
 }:
 
 let
 
-  inherit (vimUtils.override { inherit vim; })
-    buildVimPlugin
+  inherit (eviUtils.override { inherit evi; })
+    buildEviPlugin
     ;
 
   inherit (lib) extends;
@@ -20,7 +20,7 @@ let
   initialPackages = self: { };
 
   cocPlugins = callPackage ./cocPlugins.nix {
-    inherit buildVimPlugin;
+    inherit buildEviPlugin;
   };
 
   luaPackagePlugins = callPackage ./luaPackagePlugins.nix {
@@ -40,7 +40,7 @@ let
     ];
 
   plugins = callPackage ./generated.nix {
-    inherit buildVimPlugin;
+    inherit buildEviPlugin;
   };
 
   corePlugins = callPackage ./corePlugins.nix { };
