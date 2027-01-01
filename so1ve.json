@@ -1,16 +1,16 @@
 {
 "name":"so1ve",
-"fetch_time":0.479,
-"eval_time":3.277,
+"fetch_time":0.449,
+"eval_time":3.546,
 "source":{
 "url":"https://github.com/so1ve/nur-packages",
-"rev":"8287601baba6979cf6f68b6f3578eff9d4d746e4",
-"sha256":"0wj09ypw744yb9msjn87nn8is4x9h337hbxniv0ag0l9rsk3ix0n",
+"rev":"c7eb1cdca46ff870ce4eb9aebede433f3e8c1617",
+"sha256":"0dibgwdk3srzfbsghs3cqp1g0s5zzadvwrlss3sambn6lbi7vqkq",
 "date":null
 },
-"source_storepath":"/nix/store/s9wkig91gj4jhiz69xdlcp0ghs7sq87r-source",
-"nixpkgs_storepath":"/nix/store/3h7hddyryr9hpxhv8d6lvbs3k2w04zch-source",
-"nur_combined_rev":"6b94095d849b228dec043be92b21a00b4946598d",
+"source_storepath":"/nix/store/84rhbvsrr818ivfxlqk6029hxy4ikscs-source",
+"nixpkgs_storepath":"/nix/store/cfmvpin3cypi1ydzf24jmmcs4g8wjcyg-source",
+"nur_combined_rev":"652e50c0e3af3b2f1beb9766f06ce3ae53c02705",
 "packages":{
 "ab-download-manager":{
 "drvPath":"/nix/store/21j02547crfx60adqayfjvq1dghgxpy9-ab-download-manager-1.12.0.drv",
@@ -155,7 +155,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/3h7hddyryr9hpxhv8d6lvbs3k2w04zch-source/pkgs/by-name/ag/age/package.nix",
+"file":"/nix/store/cfmvpin3cypi1ydzf24jmmcs4g8wjcyg-source/pkgs/by-name/ag/age/package.nix",
 "line":83
 },
 "name":"age-1.4.0",
@@ -310,14 +310,14 @@
 "version":"2.43.1"
 },
 "antigravity-cli":{
-"name":"antigravity-cli-1.6.7",
+"name":"antigravity-cli-1.6.8",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"antigravity-cli",
 "system":"x86_64-linux",
-"version":"1.6.7"
+"version":"1.6.8"
 },
 "antigravity-ide":{
 "name":"antigravity-ide-2.10.0",
@@ -542,7 +542,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/3h7hddyryr9hpxhv8d6lvbs3k2w04zch-source/pkgs/by-name/bl/bluesky-pds/package.nix",
+"file":"/nix/store/cfmvpin3cypi1ydzf24jmmcs4g8wjcyg-source/pkgs/by-name/bl/bluesky-pds/package.nix",
 "line":107
 },
 "name":"pds-0.4.7001",
@@ -836,7 +836,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/3h7hddyryr9hpxhv8d6lvbs3k2w04zch-source/pkgs/by-name/ca/caddy/package.nix",
+"file":"/nix/store/cfmvpin3cypi1ydzf24jmmcs4g8wjcyg-source/pkgs/by-name/ca/caddy/package.nix",
 "line":116
 },
 "name":"caddy-naive-2.11.9",
@@ -1236,7 +1236,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/3h7hddyryr9hpxhv8d6lvbs3k2w04zch-source/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix",
+"file":"/nix/store/cfmvpin3cypi1ydzf24jmmcs4g8wjcyg-source/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix",
 "line":150
 },
 "name":"firefoxpwa-unwrapped-2.21.0",
@@ -1838,7 +1838,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/3h7hddyryr9hpxhv8d6lvbs3k2w04zch-source/pkgs/by-name/hm/hmcl/package.nix",
+"file":"/nix/store/cfmvpin3cypi1ydzf24jmmcs4g8wjcyg-source/pkgs/by-name/hm/hmcl/package.nix",
 "line":235
 },
 "name":"hmcl-3.17.3",
@@ -2001,11 +2001,11 @@
 "version":"0.0.272"
 },
 "maaend":{
-"drvPath":"/nix/store/nhr7a996a4hb00l641zjq72gfpi9i6ri-maaend-3.7.1.drv",
+"drvPath":"/nix/store/9wsxag25jj6g1c7igwkrbsazf8q1r300-maaend-3.8.0.drv",
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/MaaEnd/MaaEnd/releases/tag/v3.7.1",
+"changelog":"https://github.com/MaaEnd/MaaEnd/releases/tag/v3.8.0",
 "description":"Arknights: Endfield automation assistant powered by MaaFramework",
 "homepage":"https://maaend.com",
 "identifiers":{
@@ -2050,7 +2050,7 @@
 },
 "mainProgram":"maaend",
 "maintainers":[],
-"name":"maaend-3.7.1",
+"name":"maaend-3.8.0",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -2074,21 +2074,21 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"maaend-3.7.1",
+"name":"maaend-3.8.0",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"maaend",
 "system":"x86_64-linux",
-"version":"3.7.1"
+"version":"3.8.0"
 },
 "magpie":{
-"drvPath":"/nix/store/hqm38np4zpky5xxv6wp26dsf57cc41zk-magpie-0.1.8105.drv",
+"drvPath":"/nix/store/4da748pw35w02csm3lsi5pnfbkyxzl1y-magpie-0.1.8185.drv",
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/yetone/magpie-releases/releases/tag/v0.1.8105",
+"changelog":"https://github.com/yetone/magpie-releases/releases/tag/v0.1.8185",
 "description":"One local gateway for the model every coding agent uses",
 "homepage":"https://usemagpie.ai",
 "identifiers":{
@@ -2133,7 +2133,7 @@
 },
 "mainProgram":"magpie",
 "maintainers":[],
-"name":"magpie-0.1.8105",
+"name":"magpie-0.1.8185",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -2152,14 +2152,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"magpie-0.1.8105",
+"name":"magpie-0.1.8185",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"magpie",
 "system":"x86_64-linux",
-"version":"0.1.8105"
+"version":"0.1.8185"
 },
 "niri":{
 "drvPath":"/nix/store/fxc8ilm6acq24qi4kc4dmjixabdkincf-niri-26.12.drv",
@@ -2253,7 +2253,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/3h7hddyryr9hpxhv8d6lvbs3k2w04zch-source/pkgs/by-name/ni/niri/package.nix",
+"file":"/nix/store/cfmvpin3cypi1ydzf24jmmcs4g8wjcyg-source/pkgs/by-name/ni/niri/package.nix",
 "line":144
 },
 "name":"niri-26.12",
@@ -2481,7 +2481,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/3h7hddyryr9hpxhv8d6lvbs3k2w04zch-source/pkgs/by-name/po/pocket-id/package.nix",
+"file":"/nix/store/cfmvpin3cypi1ydzf24jmmcs4g8wjcyg-source/pkgs/by-name/po/pocket-id/package.nix",
 "line":118
 },
 "name":"pocket-id-2.19.3",
@@ -3489,7 +3489,7 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/3h7hddyryr9hpxhv8d6lvbs3k2w04zch-source/pkgs/by-name/te/terracotta/package.nix",
+"file":"/nix/store/cfmvpin3cypi1ydzf24jmmcs4g8wjcyg-source/pkgs/by-name/te/terracotta/package.nix",
 "line":119
 },
 "name":"terracotta-0.4.2",
@@ -3729,7 +3729,7 @@
 "version":"0.9.0-unstable-2026-09-10"
 },
 "xwayland-satellite":{
-"drvPath":"/nix/store/f5cli88kxsphbqi8glh7xdjcsp36h7s9-xwayland-satellite-0.8.2-unstable-2026-12-28.drv",
+"drvPath":"/nix/store/mc0ancp079s7x6p4yg3mzvrix7qx55j2-xwayland-satellite-0.8.2-unstable-2026-12-31.drv",
 "meta":{
 "available":true,
 "badPlatforms":[
@@ -3744,7 +3744,7 @@
 }
 ],
 "broken":false,
-"changelog":"https://github.com/Supreeeme/xwayland-satellite/commits/fbeec711ad2cbd04f926c54ebd9e2c03fc5d1f8a",
+"changelog":"https://github.com/Supreeeme/xwayland-satellite/commits/b07912ded57dfbddfc1621cfafddcf88b4912f07",
 "description":"Xwayland outside your Wayland compositor",
 "homepage":"https://github.com/Supreeeme/xwayland-satellite",
 "identifiers":{
@@ -3818,10 +3818,10 @@
 ],
 "maintainersPosition":{
 "column":5,
-"file":"/nix/store/3h7hddyryr9hpxhv8d6lvbs3k2w04zch-source/pkgs/by-name/xw/xwayland-satellite/package.nix",
+"file":"/nix/store/cfmvpin3cypi1ydzf24jmmcs4g8wjcyg-source/pkgs/by-name/xw/xwayland-satellite/package.nix",
 "line":77
 },
-"name":"xwayland-satellite-0.8.2-unstable-2026-12-28",
+"name":"xwayland-satellite-0.8.2-unstable-2026-12-31",
 "nonTeamMaintainers":[
 {
 "email":"j.sztavi@pm.me",
@@ -3879,7 +3879,7 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"xwayland-satellite-0.8.2-unstable-2026-12-28",
+"name":"xwayland-satellite-0.8.2-unstable-2026-12-31",
 "outputName":"out",
 "outputs":{
 "man":null,
@@ -3887,7 +3887,7 @@
 },
 "pname":"xwayland-satellite",
 "system":"x86_64-linux",
-"version":"0.8.2-unstable-2026-12-28"
+"version":"0.8.2-unstable-2026-12-31"
 },
 "yanhekt-autoslides":{
 "drvPath":"/nix/store/qxsyyhl6mxqq63qm5nkk3k0ks1nykki8-yanhekt-autoslides-5.3.0.drv",
@@ -4359,7 +4359,7 @@
 "version":"0.1.0"
 },
 "yesplaymusic-plugins.netease":{
-"drvPath":"/nix/store/rfxz28q6gvm9g0zpm4i59j8m3cvd07jy-yesplaymusic-plugin-netease-1.3.3.drv",
+"drvPath":"/nix/store/rxn0m5fzfpiqmz1dsh41mw5y1hw2yivc-yesplaymusic-plugin-netease-1.3.3.drv",
 "meta":{
 "available":true,
 "broken":false,
