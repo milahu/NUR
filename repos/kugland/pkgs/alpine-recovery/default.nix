@@ -4,9 +4,7 @@
   lib,
   buildEnv,
   callPackage,
-  pkgsStatic,
   runCommand,
-  binutils-unwrapped,
   writeText,
   cpio,
   kbd,
@@ -15,6 +13,11 @@
   zstd,
   # A name or path that loadkeys accepts.
   keymap ? "us",
+  # The layout in X, for gparted-up: layout, model, variant and options, as in
+  # services.xserver.xkb. Without a layout, it follows the keymap.
+  # extraLayouts has layouts that Alpine does not have, of which only symbolsFile
+  # is used.
+  xkb ? { },
   # A font name or the path of a PSF file, or null to keep the kernel's font.
   font ? null,
   # Where to look for the keymap and font by name, besides kbd.
@@ -50,9 +53,6 @@
   hostName ? "recovery",
   # Where apk downloads packages from in the running system.
   mirror ? "https://dl-cdn.alpinelinux.org/alpine",
-  # Paths of more static programs. Only the programs themselves are copied, to
-  # /opt/static/bin. Alpine's programs of the same name come first in PATH.
-  extraTools ? [ ],
   # wifi-up, with the drivers for common cards. Most cards also need their
   # firmware in extraFirmware.
   wifi ? true,
@@ -64,7 +64,7 @@
   compressionLevel ? 19,
 }:
 let
-  iso = callPackage ./iso.nix { };
+  iso = import ./iso.nix;
   apks = callPackage ./apks.nix { inherit iso; };
   rootfs = callPackage ./rootfs.nix {
     inherit
@@ -95,6 +95,30 @@ let
       VERSION_ID=${iso.version}
     '';
 
+  # In the format of systemd's table, where "-" is an empty field.
+  xkbModelMap =
+    if xkb.layout or null == null then
+      "${systemd}/share/systemd/kbd-model-map"
+    else
+      let
+        field =
+          name:
+          let
+            value = lib.replaceStrings [ " " "\t" "\n" ] [ "" "" "" ] (xkb.${name} or "");
+          in
+          if value == "" then "-" else value;
+      in
+      writeText "kbd-model-map" ''
+        ${keymap} ${
+          lib.concatMapStringsSep " " field [
+            "layout"
+            "model"
+            "variant"
+            "options"
+          ]
+        }
+      '';
+
   consoleEnv = buildEnv {
     name = "alpine-recovery-console-env";
     paths = [ kbd ] ++ consolePackages;
@@ -104,18 +128,9 @@ let
     ];
   };
 
-  # Not on the ISO. Only the programs are copied, since static ones need no
-  # other store paths.
-  tools = [
-    "${pkgsStatic.ddrescue}/bin/ddrescue"
-    "${pkgsStatic.gpm}/bin/gpm"
-    "${pkgsStatic.ntfs3g}/bin/ntfs-3g"
-    "${pkgsStatic.ntfs3g}/bin/ntfsfix"
-    "${pkgsStatic.smartmontools}/bin/smartctl"
-  ]
-  ++ extraTools;
-
   stub = callPackage ./stub.nix { };
+
+  loadCompose = callPackage ./compose.nix { inherit consoleEnv keymap; };
 
   initExtra = writeText "init-extra" extraInitCommands;
 
@@ -123,7 +138,6 @@ let
     runCommand "alpine-recovery-initrd-${iso.version}"
       {
         nativeBuildInputs = [
-          binutils-unwrapped
           cpio
           kbd
           zstd
@@ -132,8 +146,8 @@ let
       ''
         export LOADKEYS_KEYMAP_PATH="${consoleEnv}/share/keymaps/**"
         loadkeys -b -u ${lib.escapeShellArg "${keymap}"} > keymap.bmap
-        # The same layout in X, for gparted-up. Stays empty if systemd does not know
-        # the keymap, or if it is a file.
+        # The layout in X, for gparted-up. Without an explicit one, stays empty if
+        # systemd does not know the keymap, or if it is a file.
         awk -v keymap=${lib.escapeShellArg "${keymap}"} '
           function option(name, value) {
             if (value != "" && value != "-") printf "  Option \"%s\" \"%s\"\n", name, value
@@ -149,7 +163,7 @@ let
             print "EndSection"
             exit
           }
-        ' ${systemd}/share/systemd/kbd-model-map > keyboard.conf
+        ' ${xkbModelMap} > keyboard.conf
 
         font=${lib.escapeShellArg (lib.optionalString (font != null) "${font}")}
         if [ -n "$font" ]; then
@@ -171,30 +185,14 @@ let
           fi
         fi
 
-        declare -A names
-        for tool in ${lib.escapeShellArgs tools}; do
-          if ! [ -f "$tool" ] || ! readelf -hW "$tool" >/dev/null 2>&1 ||
-            readelf -lW "$tool" | grep -q INTERP || readelf -dW "$tool" | grep -q NEEDED; then
-            echo "alpine-recovery: not a static program: $tool" >&2
-            exit 1
-          fi
-          # Without the hash, if the program is a store path itself.
-          name=$(stripHash "$tool")
-          if [ -n "''${names[$name]:-}" ]; then
-            echo "alpine-recovery: duplicate program: $name" >&2
-            exit 1
-          fi
-          names[$name]=$tool
-        done
-
         cp -r ${rootfs}/root root
         chmod -R u+w root
         cd root
-        mkdir -p dev proc sys run mnt root tmp usr/bin opt/static/bin etc/profile.d
+        mkdir -p dev proc sys run mnt root tmp usr/bin etc/profile.d
         chmod 700 root
         chmod 1777 tmp
         rm -f etc/fstab
-        # gpm exits if it cannot write its PID file here.
+        # gpm, from gpm-up, exits if it cannot write its PID file here.
         ln -s /run var/run
 
         install -m 755 ${./files/init} init
@@ -206,6 +204,7 @@ let
         install -m 755 ${./files/net-up} usr/bin/net-up
         ${lib.optionalString wifi "install -m 755 ${./files/wifi-up} usr/bin/wifi-up"}
         install -m 755 ${./files/gparted-up} usr/bin/gparted-up
+        install -m 755 ${./files/gpm-up} usr/bin/gpm-up
         install -m 755 ${./files/nixos-chroot} usr/bin/nixos-chroot
         install -m 755 ${./files/disk-links} usr/bin/disk-links
         install -m 755 ${./files/nixos-unlock} usr/bin/nixos-unlock
@@ -215,13 +214,6 @@ let
         # The scripts skip a last line without a newline.
         install -m 644 ${writeText "nixos-crypttab" "${crypttab}\n"} etc/nixos-crypttab
         install -m 644 ${writeText "nixos-fstab" "${fstab}\n"} etc/nixos-fstab
-        # Apart from Alpine's own directories, so that installing a package with the
-        # same program does not overwrite it. It is last in PATH.
-        for name in "''${!names[@]}"; do
-          install -m 755 "''${names[$name]}" "opt/static/bin/$name"
-        done
-        # mount only looks for helpers in /sbin.
-        ln -s /opt/static/bin/ntfs-3g sbin/mount.ntfs-3g
         install -m 644 ${./files/mdev.conf} etc/mdev.conf
         install -m 644 ${./files/modules-load} etc/modules-load
         install -m 644 ${./files/profile} etc/profile.d/recovery.sh
@@ -230,9 +222,16 @@ let
         install -m 644 ${./files/bashrc} etc/bash/recovery.sh
         sed -i '/^root:/s|/bin/sh$|/bin/bash|' etc/passwd
         install -m 644 ../keymap.bmap etc/keymap.bmap
+        install -m 755 ${loadCompose} usr/bin/load-compose
         if [ -s ../keyboard.conf ]; then
           install -D -m 644 ../keyboard.conf etc/X11/xorg.conf.d/00-keyboard.conf
         fi
+        # gparted-up installs Alpine's own layouts around these.
+        ${lib.concatStrings (
+          lib.mapAttrsToList (name: layout: ''
+            install -D -m 644 ${layout.symbolsFile} usr/share/X11/xkb/symbols/${lib.escapeShellArg name}
+          '') (lib.filterAttrs (_: layout: layout.symbolsFile or null != null) (xkb.extraLayouts or { }))
+        )}
         if [ -e ../font.psf ]; then
           install -m 644 ../font.psf etc/font.psf
         fi
@@ -256,8 +255,8 @@ runCommand "alpine-recovery-${iso.version}"
         rootfs
         stub
         ;
-      # Only for ci.nix, which would otherwise push the image and the 1.5 GB ISO
-      # to the binary cache.
+      # Only for ci.nix, which would otherwise push the image to the binary
+      # cache.
       preferLocalBuild = true;
     };
     meta = {
