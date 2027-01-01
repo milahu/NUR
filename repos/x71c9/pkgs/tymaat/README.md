@@ -1,12 +1,24 @@
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)"
+      srcset="https://raw.githubusercontent.com/x71c9/tymaat/HEAD/.github/logo-dark.svg">
+    <source media="(prefers-color-scheme: light)"
+      srcset="https://raw.githubusercontent.com/x71c9/tymaat/HEAD/.github/logo-light.svg">
+    <img alt="Tymaat logo" width="360"
+      src="https://raw.githubusercontent.com/x71c9/tymaat/HEAD/.github/logo-light.svg">
+  </picture>
+</div>
+
 # tymaat
 
-`tym` develops software with an AI agent from a specification written by
-hand. The specification lives in `.ty` files split into sections, in short
-plain text. The agent writes the code and the tests of the sections that
-changed since the last accepted build, on a separate branch; the developer
-reads the report and accepts, discards or keeps the build. Every test is
-linked to its section; the decisions the specification leaves to the agent
-are recorded as ADRs, and the smaller choices are shown while it works.
+`tym` develops software with an AI agent from a human-written
+specification. The specification lives in `.ty` files split into sections,
+in short plain text. The agent writes the code and the tests of the
+sections that changed since the last accepted build, on a separate branch;
+the developer reads the report and accepts, discards or keeps the build.
+Every test is linked to its section; the decisions the specification leaves
+to the agent are recorded as ADRs, and the smaller choices are shown while
+it works.
 
 Status: 0.1.0, experimental. The commands and the files of a project may
 still change between versions.
@@ -89,6 +101,7 @@ machine, lists what it will write, and applies it after one confirmation:
 | Helix | a block in `~/.config/helix/languages.toml` |
 | Emacs | `tymaat-mode.el` and a line in the init file: colors, and the language server with eglot |
 | JetBrains IDEs | the instruction to install the plugin `tymaat` from the Marketplace |
+| BBEdit | `tymaat.plist` in `~/Library/Application Support/BBEdit/Language Modules/`: colors, sections in the function menu and the language server (BBEdit 14 or later) |
 
 A file that cannot be changed, such as a `.bashrc` written by Nix, is left as
 it is, and the lines to add to its configuration are printed. Before a file
@@ -107,9 +120,9 @@ project in the current folder: the names of `tym run`, the builds of
 mkdir greeter && cd greeter
 tym init                 # creates git, tymaat.ini, spec/main.ty, .gitignore
 $EDITOR spec/main.ty     # write the specification
-git add -A && git commit -m "spec: first draft"
 tym check                # checks the .ty files, lists the sections to build
-tym build                # the agent builds them on a branch; accept, discard or keep
+tym build                # offers to commit the changes, then the agent builds
+                         # the sections on a branch; accept, discard or keep
 tym test                 # runs the tests, each failure linked to its section
 ```
 
@@ -169,6 +182,10 @@ text, data included.
   and `---` alone ends it. `--- examples` holds examples written by the
   developer: the agent turns them into tests, and `tym test` checks that the
   tests depend on them.
+- A line that starts with `;` is a comment for human readers. It belongs to
+  no section: the agent does not read it as specification, it is not part
+  of any fingerprint, and changing it rebuilds nothing. A `;` elsewhere in a
+  line is text.
 
 ## Files of a project
 
@@ -224,7 +241,7 @@ logged in `.git/tym/`: logs and tickets may contain secrets.
 `tym lsp` gives colors, go to definition of `[[...]]`, hover, references,
 completion, diagnostics and formatting to any editor with the Language
 Server Protocol. `tym setup` installs it in the editors found; the files
-for Neovim, Vim, VS Code, the JetBrains IDEs, Helix and Emacs are in
+for Neovim, Vim, VS Code, the JetBrains IDEs, Helix, Emacs and BBEdit are in
 [editors/](editors/README.md).
 
 ## Roadmap
