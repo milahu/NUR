@@ -7,11 +7,11 @@ error:
    422|             drv.drvPath;
 
 … from call site
-  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:983:18:
-   982|       };
-   983|       validity = assertValidity { inherit meta attrs; };
+  at <nixpkgs> + /pkgs/stdenv/generic/make-derivation.nix:954:18:
+   953|       };
+   954|       validity = assertValidity { inherit meta attrs; };
       |                  ^
-   984|
+   955|
 
 … while calling anonymous lambda
   at <nixpkgs> + /pkgs/stdenv/generic/check-meta.nix:664:5:
