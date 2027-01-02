@@ -1,11 +1,12 @@
 {
   callPackage,
   callPackages,
-  codex,
   lib,
   channel,
+  versionCheckHook,
+  writableTmpDirAsHomeHook,
   githubReleaseUpdater ? callPackage ../../lib/github-release-updater.nix { },
-  providerPackages ? [ codex ],
+  providerPackages ? [ ],
   commandLineArgs ? "",
   sources ? (callPackage ./sources.nix { }).${channel},
   cliUnwrapped ? callPackage ./unwrapped.nix {
@@ -44,10 +45,23 @@ let
     ];
   };
 
-  package = cli.overrideAttrs (old: {
+in
+cli.overrideAttrs (
+  finalAttrs: old: {
+    doInstallCheck = true;
+    nativeInstallCheckInputs = (old.nativeInstallCheckInputs or [ ]) ++ [
+      versionCheckHook
+      writableTmpDirAsHomeHook
+    ];
+    versionCheckKeepEnvironment = [ "HOME" ];
+
+    meta = old.meta // {
+      broken = channel == "nightly"; # unmaintained
+    };
+
     passthru = old.passthru // {
       inherit cli desktop mkT3code;
-      tests = callPackages ./tests.nix { t3code = package; };
+      tests = callPackages ./tests.nix { t3code = finalAttrs.finalPackage; };
       updateScript = [
         (lib.getExe githubReleaseUpdater)
         "--owner"
@@ -62,6 +76,5 @@ let
         "--subpackage=desktop"
       ];
     };
-  });
-in
-package
+  }
+)

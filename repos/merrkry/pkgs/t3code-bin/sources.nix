@@ -6,6 +6,7 @@ let
       version,
       cliHash,
       desktopHash,
+      desktopFile ? "T3-Code-${version}-x86_64.AppImage",
     }:
     {
       cli = {
@@ -19,7 +20,7 @@ let
       desktop = {
         inherit version;
         src = fetchurl {
-          url = "https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-${version}-x86_64.AppImage";
+          url = "https://github.com/pingdotgg/t3code/releases/download/v${version}/${desktopFile}";
           hash = desktopHash;
         };
       };
@@ -27,14 +28,15 @@ let
 in
 {
   stable = mkSources {
-    version = "0.0.45";
-    cliHash = "sha256-EFBa50vGpDz6sP3gvwag4NaGL3QDBZG+mUpkDUig1r0=";
-    desktopHash = "sha256-q3sKhtHqZXzMFitgt3LGH3C8fIueJZtGk51Tuzj6oCo=";
+    version = "0.1.18";
+    desktopFile = "T3-Code-x86_64.AppImage";
+    cliHash = "sha256-8OEXyh/ZMZphYdtDL5nbf1HvJtWeHv213TAB6rl/dbI=";
+    desktopHash = "sha256-djVZzTKDLRtku+Kf7s/ayzAKS8UbGieU4XfEWPHB9ow=";
   };
 
   nightly = mkSources {
-    version = "0.0.46-nightly.20261006.2752";
-    cliHash = "sha256-PRDJ+3ygQmR/s8B6CfZGWwvHzsGPEcDDSPW4w6dWp0c=";
-    desktopHash = "sha256-7bX9gGXWWB7fPc/Q3ecU/tDOxwQP+wykxWAkbSduV6A=";
+    version = "0.1.1-nightly.20261018.3335";
+    cliHash = "sha256-cWCwYX98oBi3e6ScJDXTFiDQpjot0SQ4CjF7xxQP2gI=";
+    desktopHash = "sha256-TBKIdwcCDKwkScUEMzMZKfdcgyiPSXl+3bTHHqIYCE8=";
   };
 }

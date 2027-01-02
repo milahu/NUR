@@ -10,16 +10,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "yaasm";
-  version = "0-unstable-2026-09-05";
+  version = "0-unstable-2026-12-01";
 
   src = fetchFromGitHub {
     owner = "merrkry";
     repo = "yaasm";
-    rev = "9ff8e98a04373b92c235c03356ced1f87806c2c9";
-    hash = "sha256-TxWW7/vyeYT3H6Bghb72usQRYjUGQTjEFZEhIt08I0A=";
+    rev = "0c119fce4490907a7835b54056bb6017a8359031";
+    hash = "sha256-vUy2Qzca55pEdbDfbe4gPcEt7IC+pZ2yAl4JwqlMEJ8=";
   };
 
-  cargoHash = "sha256-WDPpCFU5186p1UEdjdnshdVJ4vdHbf7sRYbT9R5i9lY=";
+  cargoHash = "sha256-v9wqVVxdGGIueS5yzdsQPH0HrFkC+iUdFQKGiuh1iII=";
 
   strictDeps = true;
   nativeBuildInputs = [ makeWrapper ];
