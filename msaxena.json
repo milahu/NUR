@@ -1,19 +1,19 @@
 {
 "name":"msaxena",
-"fetch_time":1.158,
-"eval_time":0.963,
+"fetch_time":0.717,
+"eval_time":2.139,
 "source":{
 "url":"https://github.com/MayurSaxena/nurpkgs",
-"rev":"0688b19725f3a06695dc5357501896f195f04e58",
-"sha256":"07lrx850cizv9y4ifc5mlvh59mj1j3p2dvs5j9z2i21j6w717ifa",
+"rev":"5d741d48bb23235ff9d237d66d1d40a62e6e5fa0",
+"sha256":"10byigmycdjhhffbl2vlh4v1pfj9lmp1dmgkrskasn3d8adpqwic",
 "date":null
 },
-"source_storepath":"/nix/store/fx61r4p5ip81k8qby8y3i33ih5ibwhk3-source",
-"nixpkgs_storepath":"/nix/store/4q5n7ijgai8nd387l8m39lzg0nbxrch2-source",
-"nur_combined_rev":"2150cec6a614daf31e393967325b8e71d2f1c175",
+"source_storepath":"/nix/store/hd13j629aby81hmj9p9h0sqyyxzvs78j-source",
+"nixpkgs_storepath":"/nix/store/cfmvpin3cypi1ydzf24jmmcs4g8wjcyg-source",
+"nur_combined_rev":"c40ce82e779d73c8ba908ad9b9ea1fbd57dcb79d",
 "packages":{
 "scrobblex":{
-"drvPath":"/nix/store/2cjbk8vly9l6x6fj6ccihcczg7mlfi0x-scrobblex-1.6.0.drv",
+"drvPath":"/nix/store/fryy2lidkznghyr2hkjmld2m3bhcni1g-scrobblex-1.6.0.drv",
 "meta":{
 "available":true,
 "broken":false,
@@ -114,11 +114,11 @@
 "version":"1.6.0"
 },
 "trek":{
-"drvPath":"/nix/store/jafcngazfa962pzd40fk7if17wvk4ala-trek-5.2.2.drv",
+"drvPath":"/nix/store/d89l3arrx09m8d7bifpvz7hn1lghixxm-trek-5.3.1.drv",
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/liketrek/TREK/releases/tag/v5.2.2",
+"changelog":"https://github.com/liketrek/TREK/releases/tag/v5.3.1",
 "description":"Self-hosted, real-time collaborative travel planner with mapping, budgeting, packing lists and journaling",
 "homepage":"https://github.com/liketrek/TREK",
 "identifiers":{
@@ -164,7 +164,7 @@
 "longDescription":"TREK is a self-hosted travel planning application. It provides\ninteractive trip mapping, collaborative real-time editing, budgeting,\npacking lists, journaling, and OIDC/WebAuthn-backed authentication, all\nbacked by a local SQLite database.\n",
 "mainProgram":"trek",
 "maintainers":[],
-"name":"trek-5.2.2",
+"name":"trek-5.3.1",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -206,21 +206,21 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"trek-5.2.2",
+"name":"trek-5.3.1",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"trek",
 "system":"x86_64-linux",
-"version":"5.2.2"
+"version":"5.3.1"
 },
 "yamtrack":{
-"drvPath":"/nix/store/v0ksjffhib9jgcvdnaa2bs397h60haa5-yamtrack-0.26.3.drv",
+"drvPath":"/nix/store/abpix3nfxib33ikmzn2kki145f562vl4-yamtrack-0.27.0.drv",
 "meta":{
 "available":true,
 "broken":false,
-"changelog":"https://github.com/FuzzyGrim/Yamtrack/releases/tag/v0.26.3",
+"changelog":"https://github.com/FuzzyGrim/Yamtrack/releases/tag/v0.27.0",
 "description":"Self hosted media tracker for movies, TV shows, anime, manga, games, books and more",
 "homepage":"https://github.com/FuzzyGrim/Yamtrack",
 "identifiers":{
@@ -265,7 +265,7 @@
 },
 "longDescription":"Yamtrack is a self-hosted Django application for tracking the media you\nwatch, read and play. It integrates with TMDB, MyAnimeList, IGDB,\nHardcover, ComicVine and other providers for metadata, and supports\nimporting from and scrobbling to Trakt, AniList, SIMKL and others.\n\nThis package builds Yamtrack from source against nixpkgs' Python\npackage set instead of using the upstream Docker image, so it does not\nitself include nginx or supervisord. Use the accompanying\n`nixosModules.yamtrack` NixOS module to run it as systemd services --\nas of the module's `port`/`host` breaking change (see that option's\ndescription), it provides its own co-located Caddy-based equivalent of\nupstream's bundled nginx layer (static-file serving, X-Real-IP), so\nnothing further is required for a working deployment.\n",
 "maintainers":[],
-"name":"yamtrack-0.26.3",
+"name":"yamtrack-0.27.0",
 "nonTeamMaintainers":[],
 "outputsToInstall":[
 "out"
@@ -297,7 +297,7 @@
 "s390x-linux",
 "aarch64-darwin"
 ],
-"position":"./pkgs/yamtrack/default.nix:295",
+"position":"./pkgs/yamtrack/default.nix:304",
 "problems":{
 "maintainerless":{
 "kind":"maintainerless",
@@ -307,14 +307,14 @@
 "unfree":false,
 "unsupported":false
 },
-"name":"yamtrack-0.26.3",
+"name":"yamtrack-0.27.0",
 "outputName":"out",
 "outputs":{
 "out":null
 },
 "pname":"yamtrack",
 "system":"x86_64-linux",
-"version":"0.26.3"
+"version":"0.27.0"
 }
 }
 }
