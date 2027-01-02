@@ -1435,7 +1435,9 @@ pkgs.lib.makeScope pkgs.newScope (self: let inherit (self) callPackage; in rec {
 
   test-fchmodat2 = callPackage ./pkgs/test/test-fchmodat2 { };
 
-  gtk-gnutella = callPackage ./pkgs/tools/networking/p2p/gtk-gnutella { };
+  gtk-gnutella = callPackage ./pkgs/by-name/gt/gtk-gnutella/package.nix {
+    gtk2 = gtk2-broken;
+  };
 
   wireshare = callPackage ./pkgs/applications/networking/p2p/wireshare { };
 
@@ -1729,6 +1731,8 @@ pkgs.lib.makeScope pkgs.newScope (self: let inherit (self) callPackage; in rec {
   epubveri = callPackage ./pkgs/by-name/ep/epubveri/package.nix { };
 
   z-library-desktop = callPackage ./pkgs/by-name/z-/z-library-desktop/package.nix { };
+
+  pnimrp = callPackage ./pkgs/by-name/pn/pnimrp/package.nix { };
 
 }
 
